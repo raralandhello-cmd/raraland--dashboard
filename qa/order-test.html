@@ -135,6 +135,8 @@
   }
   .mv:active{transform:scale(.88); background:#e7e0fb;}
   .mv[disabled]{opacity:.3; background:transparent; cursor:default;}
+  /* ▲▼ + ✕ 는 한 묶음으로 묶어 폰에서 따로 떨어지지 않게 */
+  .q-ctrls,.w-ctrls{display:flex; align-items:center; gap:2px; flex:0 0 auto; margin-left:auto;}
   .add-form{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
   .add-form .row{display:flex; gap:8px;}
   input[type=text],input[type=date]{
@@ -475,7 +477,6 @@
     .card{padding:13px;}
     .quest{flex-wrap:wrap; gap:6px 7px; padding:10px;}
     .quest .qt{flex:1 1 auto; min-width:0;}
-    .quest .pts{margin-left:auto;}
     .quest .mv-pair, .wish .mv-pair{flex-direction:row; gap:3px;}
     .mv{width:28px; height:26px; font-size:10px;}
     .del-x{align-self:center; padding:4px 5px;}
@@ -486,7 +487,6 @@
     .add-form .row{gap:6px;}
     .wish{flex-wrap:wrap; gap:6px 7px; padding:10px;}
     .wish .body{flex:1 1 auto; min-width:0;}
-    .wish .who{margin-left:auto;}
     .wish-filters{flex-wrap:wrap;}
     .kid-id .sub{gap:5px;}
     .shop-sub{font-size:10px; line-height:1.2;}
@@ -1217,11 +1217,13 @@ function renderQuests(){
             <span class="qt">${esc(q.t)}</span>
             <span class="pts">+${q.p}</span>
             <span class="ppts" title="퀘스트를 체크하면 포인트 +${POKE_RULE.questP}P">+${POKE_RULE.questP}P</span>
-            <span class="mv-pair">
-              <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
-              <button class="mv" data-qmove="down" data-qid="${q.id}" ${qi===k.quests.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+            <span class="q-ctrls">
+              <span class="mv-pair">
+                <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
+                <button class="mv" data-qmove="down" data-qid="${q.id}" ${qi===k.quests.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+              </span>
+              <button class="del-x" data-qdel="${q.id}" aria-label="퀘스트 삭제">✕</button>
             </span>
-            <button class="del-x" data-qdel="${q.id}" aria-label="퀘스트 삭제">✕</button>
           </li>`).join("") : `<li class="empty">퀘스트를 추가해 보세요 ✏️</li>`}
       </ul>
       <div class="q-add">
@@ -1542,11 +1544,13 @@ function renderWish(){
         ${w.memo?`<div class="memo">${esc(w.memo)}</div>`:""}
       </span>
       <span class="who ${w.who==="라희"?"rahee":"raeun"}">${esc(w.who)}</span>
-      <span class="mv-pair">
-        <button class="mv" data-wmove="up" data-wid="${w.id}" ${wi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
-        <button class="mv" data-wmove="down" data-wid="${w.id}" ${wi===shown.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+      <span class="w-ctrls">
+        <span class="mv-pair">
+          <button class="mv" data-wmove="up" data-wid="${w.id}" ${wi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
+          <button class="mv" data-wmove="down" data-wid="${w.id}" ${wi===shown.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+        </span>
+        <button class="del-x" data-wdel="${w.id}" aria-label="삭제">✕</button>
       </span>
-      <button class="del-x" data-wdel="${w.id}" aria-label="삭제">✕</button>
     </li>`).join("");
 }
 document.getElementById("wishFilters").addEventListener("click", e=>{
