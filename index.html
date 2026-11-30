@@ -123,6 +123,17 @@
     padding:4px 6px; flex:0 0 auto;
   }
   .del-x:active{color:#e05252;}
+  /* 목록 순서 바꾸기 (▲▼) — 아이패드 Safari에서도 손가락으로 누르기 좋게 */
+  .mv-pair{display:flex; flex-direction:column; gap:2px; flex:0 0 auto; align-self:center;}
+  .mv{
+    display:flex; align-items:center; justify-content:center;
+    width:30px; height:24px; padding:0; border:none; border-radius:9px;
+    background:#f3f1fa; color:#9b8ce0; font-size:9px; font-weight:900; line-height:1;
+    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .mv:active{transform:scale(.88); background:#e7e0fb;}
+  .mv[disabled]{opacity:.3; background:transparent; cursor:default;}
   .add-form{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
   .add-form .row{display:flex; gap:8px;}
   input[type=text],input[type=date]{
@@ -613,16 +624,16 @@ const DEFAULT_STATE = () => ({
    🐣 몬스터 친구(포켓몬) — 포인트로 모으는 도감
    ------------------------------------------------------------
    · 퀘스트 하나 체크 = +10P, 하루 퀘스트 올클리어 = +20P 보너스
-   · 별빛 구슬(30P)  : 바로 열어서 친구 한 마리 (희귀 10%)
-   · 몬스터 알(60P)   : 알을 품고, 퀘스트로 버는 포인트가 그대로
+   · 별빛 구슬(60P)  : 바로 열어서 친구 한 마리 (희귀 10%)
+   · 몬스터 알(100P)  : 알을 품고, 퀘스트로 버는 포인트가 그대로
                         알에 쌓여서 100P가 되면 부화 (희귀 35%)
    · 같은 친구가 또 나오면 포인트를 돌려받고 ×2 로 기록
    ============================================================ */
 const POKE_RULE = {
   questP: 10,       // 퀘스트 하나마다 버는 포인트
   bonusP: 20,       // 하루 올클리어 보너스 포인트
-  orb: { cost:30, rareChance:0.10 },
-  egg: { cost:60, rareChance:0.35, need:100, max:2 },
+  orb: { cost:60, rareChance:0.10 },
+  egg: { cost:100, rareChance:0.35, need:100, max:2 },
   refundCommon: 10, // 중복 보상(일반)
   refundRare: 15    // 중복 보상(희귀)
 };
@@ -1017,26 +1028,86 @@ document.getElementById("calPrev").onclick = ()=>{ calM--; if(calM<1){calM=12;ca
 document.getElementById("calNext").onclick = ()=>{ calM++; if(calM>12){calM=1;calY++;} renderCal(); };
 document.getElementById("calToday").onclick = ()=>{ const n=bkkNow(); calY=n.y; calM=n.m; renderCal(); };
 
+/* ---------- 목록 순서 바꾸기 도우미 ---------- */
+/* arr 에서 id 항목을 dir 방향으로 한 칸 옮깁니다.
+   shownIds 는 화면에 보이는 순서(필터가 걸려 있으면 그 순서)입니다.
+   화면에 보이는 이웃과만 자리를 바꾸므로 다른 항목들의 상대 순서는 그대로입니다. */
+function moveInArray(arr, id, dir, shownIds){
+  if (!Array.isArray(arr)) return false;
+  const i = arr.findIndex(x => x && x.id === id);
+  if (i < 0) return false;
+  const vi = (shownIds || []).indexOf(id);
+  if (vi < 0) return false;
+  const vj = vi + (dir === "up" ? -1 : 1);
+  if (vj < 0 || vj >= shownIds.length) return false;
+  const j = arr.findIndex(x => x && x.id === shownIds[vj]);
+  if (j < 0 || j === i) return false;
+  const [it] = arr.splice(i, 1);
+  arr.splice(j, 0, it);   // 위로: 이웃 바로 앞 / 아래로: 이웃 바로 뒤 (제거 후 인덱스 그대로)
+  return true;
+}
+
 /* ---------- D-Day ---------- */
+/* 날짜(YYYY-MM-DD) 오름차순 = 날짜순. 같은 날짜끼리는 등록한 순서를 그대로 둡니다.
+   날짜가 비었거나 형식이 이상한 항목은 목록이 깨지지 않도록 맨 뒤로 보냅니다. */
+function dateKey(v){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v == null ? "" : v));
+  return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : null;
+}
+function ddaySorted(){
+  return (state.dd || [])
+    .map((x, i) => ({x, i, k: dateKey(x.date)}))
+    .sort((a, b) => {
+      if (a.k === b.k) return a.i - b.i;      // 같은 날짜 → 등록 순서 유지
+      if (a.k === null) return 1;
+      if (b.k === null) return -1;
+      return a.k - b.k;
+    })
+    .map(o => o.x);
+}
+/* 날짜순은 항상 유지하고, 같은 날짜의 D-Day끼리만 ▲▼로 순서를 바꿉니다. */
+function moveDday(id, dir){
+  const arr = state.dd || [];
+  const shown = ddaySorted();
+  const vi = shown.findIndex(x => x && x.id === id);
+  if (vi < 0) return false;
+  const vj = vi + (dir === "up" ? -1 : 1);
+  if (vj < 0 || vj >= shown.length) return false;
+  if (String(shown[vi].date) !== String(shown[vj].date)) return false;  // 다른 날짜와는 못 바꿈
+  const i = arr.indexOf(shown[vi]), j = arr.indexOf(shown[vj]);
+  if (i < 0 || j < 0 || i === j) return false;
+  const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  return true;
+}
 function renderDday(){
   const n = bkkNow();
-  const items = [...state.dd].sort((a,b)=> a.date.localeCompare(b.date));
+  const items = ddaySorted();
   document.getElementById("ddayCount").textContent = `${items.length}개`;
   const ul = document.getElementById("ddayList");
   if (!items.length){ ul.innerHTML = `<div class="empty">등록된 D-Day가 없어요<br>아래에서 새로 추가해 보세요 📅</div>`; return; }
-  ul.innerHTML = items.map(x=>{
+  ul.innerHTML = items.map((x,xi)=>{
     const b = ddayBadge(x.date);
     const [,tm,td] = x.date.split("-").map(Number);
     const dow = ["일","월","화","수","목","금","토"][new Date(x.date+"T00:00:00").getDay()];
+    const sameDay = (y)=> !!y && String(y.date) === String(x.date);   // 같은 날짜끼리만 순서 변경
     return `<li class="dday-item">
       <span class="ico">${esc(x.icon||"📌")}</span>
       <span class="txt"><span class="t">${esc(x.title)}</span><span class="d">${tm}/${td} (${dow})${x.date<n.date?" · 지남":""}</span></span>
       <span class="badge ${b.cls}">${b.label}</span>
+      <span class="mv-pair" title="같은 날짜 안에서 순서 바꾸기">
+        <button class="mv" data-dmove="up" data-did="${x.id}" ${sameDay(items[xi-1])?"":"disabled"} aria-label="위로 이동">▲</button>
+        <button class="mv" data-dmove="down" data-did="${x.id}" ${sameDay(items[xi+1])?"":"disabled"} aria-label="아래로 이동">▼</button>
+      </span>
       <button class="del-x" data-dday="${x.id}" aria-label="삭제">✕</button>
     </li>`;
   }).join("");
 }
 document.getElementById("ddayList").addEventListener("click", e=>{
+  const mv = e.target.closest("[data-dmove]");
+  if (mv){
+    if (!mv.disabled && moveDday(mv.dataset.did, mv.dataset.dmove)){ save(); renderAll(); }
+    return;
+  }
   const id = e.target.closest("[data-dday]")?.dataset.dday;
   if (!id) return;
   state.dd = state.dd.filter(x=>x.id!==id);
@@ -1116,12 +1187,16 @@ function renderQuests(){
         </span>
       </div>
       <ul class="quest-list" data-qkey="${key}">
-        ${k.quests.length ? k.quests.map(q=>`
+        ${k.quests.length ? k.quests.map((q,qi)=>`
           <li class="quest ${q.done?"done":""}">
             <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
             <span class="qt">${esc(q.t)}</span>
             <span class="pts">+${q.p}</span>
             <span class="ppts" title="퀘스트를 체크하면 포인트 +${POKE_RULE.questP}P">+${POKE_RULE.questP}P</span>
+            <span class="mv-pair">
+              <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
+              <button class="mv" data-qmove="down" data-qid="${q.id}" ${qi===k.quests.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+            </span>
             <button class="del-x" data-qdel="${q.id}" aria-label="퀘스트 삭제">✕</button>
           </li>`).join("") : `<li class="empty">퀘스트를 추가해 보세요 ✏️</li>`}
       </ul>
@@ -1357,6 +1432,15 @@ document.getElementById("questArea").addEventListener("click", e=>{
   const card = e.target.closest("[data-kid]"); if (!card) return;
   const key = card.dataset.kid, k = state.kids[key];
 
+  /* ▲▼ 퀘스트 순서 바꾸기 */
+  const qmv = e.target.closest("[data-qmove]");
+  if (qmv){
+    if (!qmv.disabled && moveInArray(k.quests, qmv.dataset.qid, qmv.dataset.qmove, k.quests.map(q=>q.id))){
+      save(); renderAll();
+    }
+    return;
+  }
+
   /* 캐릭터 고르기 */
   const pick = e.target.closest("[data-pick]");
   if (pick){
@@ -1415,13 +1499,18 @@ document.getElementById("questArea").addEventListener("keydown", e=>{
 
 /* ---------- 위시리스트 ---------- */
 let wishFilter = "all";
+/* 필터(전체/라희/라은)에 맞게 화면에 보이는 순서대로 돌려줍니다. */
+function wishShown(){
+  const all = state.wish || [];
+  return wishFilter === "all" ? all.slice() : all.filter(w => w.who === wishFilter);
+}
 function renderWish(){
   const ul = document.getElementById("wishList");
   const all = state.wish || [];
-  const shown = wishFilter==="all" ? all : all.filter(w=>w.who===wishFilter);
+  const shown = wishShown();
   document.getElementById("wishCount").textContent = `${all.filter(w=>!w.done).length}개 남음`;
   if (!shown.length){ ul.innerHTML = `<div class="empty">갖고 싶은 것을 추가해 보세요 🛒</div>`; return; }
-  ul.innerHTML = shown.map(w=>`
+  ul.innerHTML = shown.map((w,wi)=>`
     <li class="wish ${w.done?"done":""}">
       <input type="checkbox" data-w="${w.id}" ${w.done?"checked":""} aria-label="구매 완료">
       <span class="body">
@@ -1429,6 +1518,10 @@ function renderWish(){
         ${w.memo?`<div class="memo">${esc(w.memo)}</div>`:""}
       </span>
       <span class="who ${w.who==="라희"?"rahee":"raeun"}">${esc(w.who)}</span>
+      <span class="mv-pair">
+        <button class="mv" data-wmove="up" data-wid="${w.id}" ${wi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
+        <button class="mv" data-wmove="down" data-wid="${w.id}" ${wi===shown.length-1?"disabled":""} aria-label="아래로 이동" title="아래로">▼</button>
+      </span>
       <button class="del-x" data-wdel="${w.id}" aria-label="삭제">✕</button>
     </li>`).join("");
 }
@@ -1444,6 +1537,14 @@ document.getElementById("wishList").addEventListener("change", e=>{
   w.done = cb.checked; save(); renderWish();
 });
 document.getElementById("wishList").addEventListener("click", e=>{
+  /* ▲▼ 위시리스트 순서 바꾸기 (필터가 걸려 있으면 보이는 이웃과만 자리 교환) */
+  const mv = e.target.closest("[data-wmove]");
+  if (mv){
+    if (!mv.disabled && moveInArray(state.wish || [], mv.dataset.wid, mv.dataset.wmove, wishShown().map(w=>w.id))){
+      save(); renderWish();
+    }
+    return;
+  }
   const del = e.target.closest("[data-wdel]"); if (!del) return;
   state.wish = (state.wish||[]).filter(x=>x.id!==del.dataset.wdel);
   save(); renderWish();
@@ -1484,7 +1585,7 @@ function renderStandby(){
     return `<div class="sb-row"><span>${esc(k.name)} <small style="color:#b9aede">Lv.${k.lv}</small></span><span class="b">${p.done}/${p.total}</span></div>
             <div class="sb-bar"><i style="width:${pct}%"></i></div>`;
   }).join("");
-  const up = [...state.dd].map(x=>({...x, ...{b:ddayBadge(x.date)}})).filter(x=>x.b.cls!=="after").sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  const up = ddaySorted().map(x=>({...x, b:ddayBadge(x.date)})).filter(x=>x.b.cls!=="after").slice(0,4);
   document.getElementById("sbDdays").innerHTML = up.length
     ? up.map(x=>`<div class="sb-row"><span>${esc(x.icon||"📌")} ${esc(x.title)}</span><span class="b">${x.b.label}</span></div>`).join("")
     : `<div class="sb-row"><span>다가오는 일정이 없어요</span></div>`;
