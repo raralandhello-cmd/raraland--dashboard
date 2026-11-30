@@ -2087,6 +2087,8 @@ function tick(){
   if (n.dateStr !== state.lastDate) checkMidnightReset();
 }
 setInterval(tick, 1000);
+/* 화면을 꺼 두었다가 아침에 다시 켰을 때도 바로 확인 */
+document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) checkMidnightReset(); });
 
 /* ---------- 대기화면 ---------- */
 function renderStandby(){
