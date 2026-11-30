@@ -3,7 +3,7 @@
 .wrap{display:flex;gap:14px;padding:10px;align-items:flex-start}
 .col{display:flex;flex-direction:column}
 .cap{font-weight:800;padding:4px 2px}
-iframe{border:0;width:375px;height:1500px;background:none;border-radius:8px;box-shadow:0 6px 20px rgba(90,70,150,.25)}
+iframe{border:0;width:375px;height:900px;background:none;border-radius:8px;box-shadow:0 6px 20px rgba(90,70,150,.25)}
 </style>
 <div class="wrap">
   <div class="col"><div class="cap">iPhone 375px · 대시보드 (실제 데이터)</div><iframe id="a"></iframe></div>
@@ -12,5 +12,5 @@ iframe{border:0;width:375px;height:1500px;background:none;border-radius:8px;box-
 <script>
 const t = Date.now();
 document.getElementById('a').src = '../index.html?v=' + t;
-document.getElementById('b').src = 'notes-test.html?v=' + t;
+document.getElementById('b').src = 'notes-test.html?v=' + t + '#noteCard';
 </script>

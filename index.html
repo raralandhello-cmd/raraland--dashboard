@@ -1833,7 +1833,7 @@ document.getElementById("refreshBtn").onclick = ()=>{
   const b = document.getElementById("refreshBtn");
   if (b){ b.disabled = true; b.textContent = "↻ 새로고침 중…"; }
   try { persistLocal(state); Sync.push(); } catch(e){}
-  const go = ()=>{ location.replace(location.pathname + (location.search ? "&" : "?") + "v=" + Date.now()); };
+  const go = ()=>{ location.replace(location.pathname + "?v=" + Date.now()); };
   setTimeout(go, 350);   // 방금 바꾼 내용이 Firebase에 저장될 잠깐의 시간
 };document.getElementById("standbyExit").onclick = ()=>{ document.getElementById("standby").hidden = true; };
 document.getElementById("standby").addEventListener("click", e=>{
