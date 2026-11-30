@@ -223,8 +223,13 @@
     content:""; position:absolute; left:7px; top:3px; width:7px; height:12px;
     border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(42deg);
   }
-  .quest .qt{flex:1; font-size:13.5px; font-weight:700; min-width:0; word-break:keep-all;}
   .quest .pts{font-size:12px; font-weight:800; color:#ef8aab; flex:0 0 auto;}
+  .quest .ppts{
+    font-size:10.5px; font-weight:900; color:#9a6a1c; flex:0 0 auto;
+    background:linear-gradient(135deg,#fff6dc,#ffe7b0); border-radius:999px; padding:2px 7px;
+    box-shadow:inset 0 0 0 1px #ffe0a0; font-variant-numeric:tabular-nums;
+  }
+  .quest .qt{flex:1; font-size:13.5px; font-weight:700; min-width:0; word-break:keep-all;}
   .q-add{display:flex; gap:8px; margin-top:11px;}
   .q-add input[type=text]{flex:1;}
   .q-add select{
@@ -295,6 +300,147 @@
     background:rgba(255,255,255,.15); color:#fff; font-size:14px; font-weight:700;
   }
 
+  /* ---------- 몬스터 친구 만나기 (포인트 → 포켓몬 도감) ---------- */
+  .poke-box{
+    margin-top:12px; padding:12px 12px 11px; border-radius:18px;
+    background:linear-gradient(150deg,#f8f3ff 0%,#eef6ff 55%,#f2fffa 100%);
+    box-shadow:inset 0 0 0 1px #ece6fb;
+  }
+  .poke-head{display:flex; align-items:center; gap:8px; margin-bottom:9px;}
+  .poke-head .t{font-size:13.5px; font-weight:800; color:#6b5aa8; letter-spacing:-.2px;}
+  .pcoin{
+    margin-left:auto; display:inline-flex; align-items:center; gap:4px;
+    font-size:13px; font-weight:900; color:#9a6a1c; font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#fff6dc,#ffe7b0); border-radius:999px; padding:5px 11px;
+    box-shadow:inset 0 0 0 1px #ffe0a0; white-space:nowrap;
+  }
+  .shop-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .shop{
+    background:#fff; border-radius:16px; padding:10px 7px 9px; text-align:center;
+    box-shadow:0 3px 10px rgba(140,120,200,.10);
+    display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0;
+  }
+  .shop-ico{
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:19px; background:radial-gradient(circle at 32% 28%,#fff,#e6dbff 62%,#cdbdf7);
+    box-shadow:inset 0 0 0 2px #fff, 0 3px 8px rgba(150,120,220,.25);
+  }
+  .shop-ico.egg{background:radial-gradient(circle at 32% 28%,#fff,#fff0cf 62%,#ffdf9e); box-shadow:inset 0 0 0 2px #fff,0 3px 8px rgba(240,190,120,.3);}
+  .shop-name{font-size:12.5px; font-weight:800; letter-spacing:-.3px;}
+  .shop-sub{font-size:10.5px; font-weight:600; color:var(--ink-soft); line-height:1.25; word-break:keep-all;}
+  .shop-btn{
+    margin-top:3px; border:none; border-radius:999px; padding:6px 14px;
+    font-size:12px; font-weight:900; color:#fff;
+    background:linear-gradient(135deg,#b7a8f5,#8f7ce8);
+    box-shadow:0 3px 9px rgba(143,124,232,.35); transition:transform .12s ease;
+  }
+  .shop-btn.egg{background:linear-gradient(135deg,#ffc46b,#ff9f5a); box-shadow:0 3px 9px rgba(255,159,90,.4);}
+  .shop-btn:active{transform:scale(.94);}
+  .shop-btn:disabled{background:#e6e2f0; color:#a9a3bd; box-shadow:none; cursor:default;}
+  .incub{margin-top:9px; display:flex; flex-direction:column; gap:6px;}
+  .incub-head{font-size:11px; font-weight:800; color:#8a7bb8; display:flex; align-items:baseline; gap:5px;}
+  .incub-head small{font-weight:600; color:#b3aacb; font-size:10px;}
+  .egg-slot{
+    display:flex; align-items:center; gap:8px; background:#fff; border-radius:14px; padding:8px 9px;
+    box-shadow:0 3px 10px rgba(140,120,200,.10);
+  }
+  .egg-slot.ready{
+    background:linear-gradient(135deg,#fffbe9,#fff0d6);
+    box-shadow:0 0 0 2px #ffe0a0, 0 4px 14px rgba(255,190,90,.35);
+    animation:readyGlow 1.7s ease-in-out infinite;
+  }
+  @keyframes readyGlow{
+    0%,100%{box-shadow:0 0 0 2px #ffe0a0,0 4px 14px rgba(255,190,90,.30);}
+    50%{box-shadow:0 0 0 4px #ffe9b8,0 6px 22px rgba(255,170,60,.55);}
+  }
+  .egg-ico{font-size:20px; flex:0 0 auto; line-height:1;}
+  .egg-slot.ready .egg-ico{animation:eggWiggle 1.6s ease-in-out infinite;}
+  @keyframes eggWiggle{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .egg-body{flex:1; min-width:0;}
+  .egg-top{display:flex; align-items:baseline; gap:6px;}
+  .egg-lbl{font-size:10.5px; font-weight:800; color:#8a7bb8; white-space:nowrap;}
+  .egg-num{margin-left:auto; font-size:10.5px; font-weight:800; color:#b0722a; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .egg-bar{height:7px; border-radius:999px; background:#efeaf8; overflow:hidden; margin-top:4px;}
+  .egg-bar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#ffd08a,#ffb0c8,#b7a8f5); transition:width .5s ease;}
+  .hatch-btn{
+    flex:0 0 auto; border:none; border-radius:999px; padding:7px 11px;
+    font-size:11.5px; font-weight:900; color:#fff;
+    background:linear-gradient(135deg,#ffb347,#ff7ba8); box-shadow:0 3px 10px rgba(255,123,168,.45);
+    animation:hatchPulse 1.2s ease-in-out infinite; white-space:nowrap;
+  }
+  @keyframes hatchPulse{
+    0%,100%{box-shadow:0 3px 10px rgba(255,123,168,.40);}
+    50%{box-shadow:0 3px 18px rgba(255,140,90,.85), 0 0 0 4px rgba(255,214,150,.55);}
+  }
+  .egg-wait{font-size:10.5px; font-weight:800; color:#c5bcdc; flex:0 0 auto; white-space:nowrap;}
+  .dex-wrap{margin-top:10px;}
+  .dex-head{display:flex; align-items:baseline; gap:6px; margin-bottom:6px;}
+  .dex-head .t{font-size:11.5px; font-weight:800; color:#8a7bb8;}
+  .dex-head .n{margin-left:auto; font-size:11px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+  .dex-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:5px;}
+  .dex-cell{
+    position:relative; background:#fff; border-radius:12px; padding:4px 2px 3px; text-align:center;
+    box-shadow:0 2px 6px rgba(140,120,200,.08); min-width:0;
+  }
+  .dex-cell.miss{background:#f7f5fb; box-shadow:none;}
+  .dex-cell .dex-pic{position:relative; display:block; aspect-ratio:1/1;}
+  .dex-cell .dex-pic img{width:100%; height:100%; object-fit:contain; display:block;}
+  .dex-cell.miss .dex-pic img{filter:grayscale(1) brightness(.55); opacity:.28;}
+  .dex-cell .dex-emo{display:none; font-size:19px; line-height:1;}
+  .dex-cell .dex-nm{
+    display:block; font-size:8.5px; font-weight:800; color:var(--ink); letter-spacing:-.4px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .dex-cell.miss .dex-nm{color:#c9c3d8;}
+  .dex-cell .dex-cnt{
+    position:absolute; top:2px; right:3px; font-size:8.5px; font-weight:900; color:#fff;
+    background:linear-gradient(135deg,#ff9cbd,#e88ad0); border-radius:999px; padding:1px 4px; line-height:1.3;
+  }
+  .dex-cell .dex-star{position:absolute; top:1px; left:3px; font-size:9px; color:#ffb347; line-height:1;}
+  .dex-cell.rare.have{box-shadow:0 0 0 1.5px #ffe0a0, 0 2px 8px rgba(255,190,90,.35);}
+  .rv-pop{
+    position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+    padding:14px; background:rgba(58,44,100,.45);
+    backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fadePop .2s ease;
+  }
+  .rv-card{
+    width:100%; max-width:262px; background:linear-gradient(160deg,#fffdf9,#f6f0ff);
+    border-radius:22px; padding:14px 14px 12px; text-align:center; position:relative;
+    box-shadow:0 14px 34px rgba(70,50,120,.35); animation:rvIn .42s cubic-bezier(.2,1.5,.4,1);
+  }
+  @keyframes rvIn{0%{transform:scale(.62) rotate(-4deg); opacity:0;}100%{transform:scale(1) rotate(0); opacity:1;}}
+  .rv-pop.rare .rv-card{
+    background:linear-gradient(160deg,#fff8e2,#f4e9ff 58%,#e7f6ff);
+    box-shadow:0 0 0 2px #ffe0a0, 0 16px 38px rgba(150,90,200,.4);
+  }
+  .rv-kicker{font-size:11px; font-weight:800; color:#b6a9d6; letter-spacing:.4px;}
+  .rv-title{font-size:12.5px; font-weight:800; color:#8a5cd6; margin-top:2px;}
+  .rv-pic{height:92px; margin:5px 0 2px; display:flex; align-items:center; justify-content:center;}
+  .rv-pic img{max-height:92px; max-width:120px; filter:drop-shadow(0 6px 10px rgba(120,100,180,.3));}
+  .rv-emo{display:none; font-size:54px; line-height:1;}
+  .rv-name{font-size:18.5px; font-weight:900; letter-spacing:-.4px;}
+  .rv-tags{display:flex; gap:6px; justify-content:center; margin:6px 0; flex-wrap:wrap;}
+  .rv-rar{font-size:10.5px; font-weight:800; color:#7a6f96; background:#efeaf8; border-radius:999px; padding:3px 9px;}
+  .rv-rar.rare{color:#a8661a; background:linear-gradient(135deg,#fff2cf,#ffe0a0);}
+  .rv-cnt{font-size:10.5px; font-weight:800; color:#c4548a; background:#ffe9f2; border-radius:999px; padding:3px 9px;}
+  .rv-msg{font-size:11.5px; font-weight:700; color:#7a6f96; line-height:1.45; word-break:keep-all;}
+  .rv-msg b{color:#c58a1e;}
+  .rv-ok{
+    margin-top:10px; width:100%; border:none; border-radius:999px; padding:10px;
+    font-size:13px; font-weight:900; color:#fff;
+    background:linear-gradient(135deg,#b7a8f5,#8f7ce8); box-shadow:0 4px 12px rgba(143,124,232,.4);
+  }
+  .rv-ok:active{transform:scale(.96);}
+  .poke-toast{
+    margin-bottom:8px; border-radius:14px; padding:8px 10px; text-align:center;
+    font-size:11.5px; font-weight:800; color:#a8661a;
+    background:linear-gradient(135deg,#fff6dc,#ffe7b0); box-shadow:inset 0 0 0 1px #ffe0a0;
+    animation:bounceIn .5s cubic-bezier(.2,1.6,.4,1);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .egg-slot.ready,.hatch-btn,.egg-slot.ready .egg-ico{animation:none;}
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:1180px){
     main{grid-template-columns:minmax(250px,300px) minmax(0,1fr); }
@@ -303,6 +449,8 @@
   }
   @media (max-width:760px){
     main{grid-template-columns:1fr; padding:14px;}
+    .dex-grid{grid-template-columns:repeat(6,1fr);}
+    .shop-sub{font-size:10px;}
     main .quest-area{grid-column:1; grid-template-columns:1fr;}
     main .wish-area{grid-column:1;}
     header{padding:12px 14px; flex-wrap:wrap;}
@@ -437,6 +585,7 @@ const DEFAULT_STATE = () => ({
   kids: {
     stella: {
       name:"라희", cls:"Stella · Y5A", avatar:0, lv:1, xp:65, totalXp:65, dex:0, eggs:0,
+      points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
         { id:uid(), t:"영어책 읽기", p:20, done:false },
         { id:uid(), t:"바이올린 연습", p:30, done:false },
@@ -447,6 +596,7 @@ const DEFAULT_STATE = () => ({
     },
     ella: {
       name:"라은", cls:"Ella · FS3 Jaguars", avatar:1, lv:1, xp:55, totalXp:55, dex:0, eggs:0,
+      points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
         { id:uid(), t:"유치원 기분 좋게 등원", p:20, done:false },
         { id:uid(), t:"그림책 보기", p:20, done:false },
@@ -458,6 +608,54 @@ const DEFAULT_STATE = () => ({
   },
   wish: []
 });
+
+/* ============================================================
+   🐣 몬스터 친구(포켓몬) — 포인트로 모으는 도감
+   ------------------------------------------------------------
+   · 퀘스트 하나 체크 = +10P, 하루 퀘스트 올클리어 = +20P 보너스
+   · 별빛 구슬(30P)  : 바로 열어서 친구 한 마리 (희귀 10%)
+   · 몬스터 알(60P)   : 알을 품고, 퀘스트로 버는 포인트가 그대로
+                        알에 쌓여서 100P가 되면 부화 (희귀 35%)
+   · 같은 친구가 또 나오면 포인트를 돌려받고 ×2 로 기록
+   ============================================================ */
+const POKE_RULE = {
+  questP: 10,       // 퀘스트 하나마다 버는 포인트
+  bonusP: 20,       // 하루 올클리어 보너스 포인트
+  orb: { cost:30, rareChance:0.10 },
+  egg: { cost:60, rareChance:0.35, need:100, max:2 },
+  refundCommon: 10, // 중복 보상(일반)
+  refundRare: 15    // 중복 보상(희귀)
+};
+const POKE_ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const POKE_SPR = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+const POKEMON = [
+  { id:1,   ko:"이상해씨", r:"common", emoji:"🌱" },
+  { id:4,   ko:"파이리",   r:"common", emoji:"🔥" },
+  { id:7,   ko:"꼬부기",   r:"common", emoji:"💧" },
+  { id:25,  ko:"피카츄",   r:"common", emoji:"⚡" },
+  { id:39,  ko:"푸린",     r:"common", emoji:"🎤" },
+  { id:54,  ko:"고라파덕", r:"common", emoji:"🦆" },
+  { id:132, ko:"메타몽",   r:"common", emoji:"🫧" },
+  { id:133, ko:"이브이",   r:"common", emoji:"🐾" },
+  { id:143, ko:"잠만보",   r:"common", emoji:"😴" },
+  { id:152, ko:"치코리타", r:"common", emoji:"🌿" },
+  { id:155, ko:"브케인",   r:"common", emoji:"🔥" },
+  { id:158, ko:"리아코",   r:"common", emoji:"💧" },
+  { id:172, ko:"피츄",     r:"common", emoji:"⚡" },
+  { id:175, ko:"토게피",   r:"common", emoji:"🥚" },
+  { id:700, ko:"님피아",   r:"common", emoji:"🎀" },
+  { id:778, ko:"따라큐",   r:"common", emoji:"👻" },
+  { id:906, ko:"냐오하",   r:"common", emoji:"🐱" },
+  { id:909, ko:"뜨아거",   r:"common", emoji:"🔥" },
+  { id:912, ko:"꾸왁스",   r:"common", emoji:"💧" },
+  { id:94,  ko:"팬텀",     r:"rare",   emoji:"👻" },
+  { id:149, ko:"망나뇽",   r:"rare",   emoji:"🐉" },
+  { id:151, ko:"뮤",       r:"rare",   emoji:"✨" },
+  { id:282, ko:"가디안",   r:"rare",   emoji:"🌸" },
+  { id:448, ko:"루카리오", r:"rare",   emoji:"🐺" }
+];
+const POKE_INDEX = {};
+POKEMON.forEach(p => { POKE_INDEX[p.id] = p; });
 
 /* ---------- 유틸 ---------- */
 function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
@@ -491,22 +689,80 @@ const LS_KEY = "lalaland-dashboard-v1";
 let state = load();
 let saveTimer = null;
 
+function numOr(v, d){ const n = Number(v); return Number.isFinite(n) ? n : d; }
+
+/* 예전 데이터(localStorage·Firebase)에도 새 필드가 자연스럽게 붙도록
+   읽어 들일 때마다 모자란 값을 채워 줍니다. (기존 기록은 그대로 유지) */
+function normalizeState(s){
+  s = (s && typeof s === "object") ? s : {};
+  if (!Array.isArray(s.dd)) s.dd = [];
+  s.dd = s.dd.filter(x => x && typeof x === "object");
+  if (!Array.isArray(s.wish)) s.wish = [];
+  s.wish = s.wish.filter(x => x && typeof x === "object");
+  if (!s.kids || typeof s.kids !== "object") s.kids = {};
+  for (const key of Object.keys(s.kids)){
+    const k = s.kids[key];
+    if (!k || typeof k !== "object"){ delete s.kids[key]; continue; }
+    k.name = (k.name === undefined || k.name === null || k.name === "") ? key : String(k.name);
+    k.cls = (k.cls === undefined || k.cls === null) ? "" : String(k.cls);
+    k.lv = Math.max(1, Math.trunc(numOr(k.lv, 1)));
+    k.xp = Math.min(99, Math.max(0, Math.trunc(numOr(k.xp, 0))));
+    k.dex = Math.max(0, Math.trunc(numOr(k.dex, 0)));
+    k.eggs = Math.max(0, Math.trunc(numOr(k.eggs, 0)));
+    /* 🪙 포인트 */
+    k.points = Math.max(0, Math.trunc(numOr(k.points, 0)));
+    /* ⭐ 퀘스트 */
+    if (!Array.isArray(k.quests)) k.quests = [];
+    k.quests = k.quests.filter(q => q && typeof q === "object").map(q => ({
+      id: q.id || uid(),
+      t: String(q.t === undefined || q.t === null ? "퀘스트" : q.t),
+      p: Math.max(0, Math.trunc(numOr(q.p, 10))),
+      done: !!q.done
+    }));
+    /* 🥚 품고 있는 몬스터 알 */
+    if (!Array.isArray(k.pokeEggs)) k.pokeEggs = [];
+    k.pokeEggs = k.pokeEggs.filter(e => e && typeof e === "object")
+      .map(e => ({ id: e.id || uid(), p: Math.min(POKE_RULE.egg.need, Math.max(0, Math.trunc(numOr(e.p, 0)))) }))
+      .slice(0, POKE_RULE.egg.max);
+    /* 📖 모은 친구들 (id → 마리 수) */
+    const pk = {};
+    if (k.pokemon && typeof k.pokemon === "object" && !Array.isArray(k.pokemon)){
+      for (const pid of Object.keys(k.pokemon)){
+        const n = Math.trunc(numOr(k.pokemon[pid], 0));
+        if (POKE_INDEX[pid] && n > 0) pk[pid] = n;
+      }
+    }
+    k.pokemon = pk;
+    /* 🌟 오늘 올클리어 보너스를 받은 날 */
+    if (typeof k.bonusDate !== "string") k.bonusDate = "";
+    if (typeof k.avatar !== "number" && typeof k.avatar !== "string") k.avatar = (key === "ella" ? 1 : 0);
+    delete k._celebrate; delete k._reveal; delete k._bonus;
+  }
+  return s;
+}
+
+/* 화면 전용 표시(_로 시작하는 임시 값)는 저장하지 않습니다 */
+function cleanState(s){
+  try{
+    return JSON.parse(JSON.stringify(s, (key, v) => (typeof key === "string" && key.charAt(0) === "_") ? undefined : v));
+  }catch(e){ return s; }
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(LS_KEY);
     if (raw){
       const s = JSON.parse(raw);
-      if (s && s.kids && s.dd) return s;
+      if (s && s.kids && s.dd) return normalizeState(s);
     }
   }catch(e){}
-  const d = DEFAULT_STATE();
+  const d = normalizeState(DEFAULT_STATE());
   persistLocal(d);
   return d;
 }
 function persistLocal(s){
   try{
-    const clean = JSON.parse(JSON.stringify(s, (k,v)=> k==="_celebrate" ? undefined : v));
-    localStorage.setItem(LS_KEY, JSON.stringify(clean));
+    localStorage.setItem(LS_KEY, JSON.stringify(cleanState(s)));
   }catch(e){}
 }
 /* 로컬 + (설정 시) 클라우드에 저장. 화면 갱신은 호출부에서. */
@@ -530,10 +786,10 @@ const Sync = {
         this.ref = firebase.database().ref(SYNC_PATH);
         this.ref.on("value", snap => {
           const v = snap.val();
-          if (!v){ this.ref.set(state); return; }              // 처음: 로컬 상태를 클라우드로
+          if (!v){ this.ref.set(cleanState(state)); return; }   // 처음: 로컬 상태를 클라우드로
           const json = JSON.stringify(v);
           if (json === this.lastJson) return;                   // 내가 방금 쓴 것
-          state = Object.assign(DEFAULT_STATE(), v);
+          state = normalizeState(Object.assign(DEFAULT_STATE(), v));
           this.lastJson = json;
           persistLocal(state);
           renderAll();
@@ -551,8 +807,9 @@ const Sync = {
   },
   push(){
     if (!this.ref) return;
-    this.lastJson = JSON.stringify(state);
-    this.ref.set(state).catch(() => this.setChip("err"));
+    const data = cleanState(state);
+    this.lastJson = JSON.stringify(data);
+    this.ref.set(data).catch(() => this.setChip("err"));
   },
   setChip(m){
     const chip = document.getElementById("syncChip"), t = document.getElementById("syncText");
@@ -818,7 +1075,8 @@ function renderQuests(){
     const prog = kidProgress(k);
     const allDone = prog.total>0 && prog.done===prog.total;
     return `<div class="card kid-card" data-kid="${key}">
-      ${k._celebrate ? `<div class="level-pop"><span class="emo">🎉✨</span><span class="big">LEVEL UP! Lv.${k.lv}</span><span style="font-weight:700;color:#6d5a9e">도감 +1 · 올클리어 알 +1 🥚</span></div>` : ""}
+      ${k._celebrate ? `<div class="level-pop"><span class="emo">🎉✨</span><span class="big">LEVEL UP! Lv.${k.lv}</span><span style="font-weight:700;color:#6d5a9e">성장 +1 · 올클리어 알 +1 🥚</span></div>` : ""}
+      ${k._reveal ? revealHTML(k._reveal) : ""}
       <div class="avatar-pop" data-pop>
         <button class="pop-close" data-popclose aria-label="닫기">✕</button>
         <div class="pop-title">어떤 고양이로 바꿀까? 🐾</div>
@@ -839,7 +1097,7 @@ function renderQuests(){
           </div>
           <div class="sub">
             <span class="lv">Lv.${k.lv}</span>
-            <span class="dex">도감 ${k.dex}</span>
+            <span class="dex" title="레벨업할 때마다 +1">⭐ 성장 ${k.dex}</span>
             <span class="egg-badge">올클리어 알 ${k.eggs}</span>
             <span class="tot" title="지금까지 모은 점수">🏆 누적 ${getTotalXp(k)}점</span>
             ${allDone ? `<span class="egg-badge" style="background:#e2f7ee;color:#1d7a52">🌟 올클리어!</span>` : ""}
@@ -863,6 +1121,7 @@ function renderQuests(){
             <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
             <span class="qt">${esc(q.t)}</span>
             <span class="pts">+${q.p}</span>
+            <span class="ppts" title="퀘스트를 체크하면 포인트 +${POKE_RULE.questP}P">+${POKE_RULE.questP}P</span>
             <button class="del-x" data-qdel="${q.id}" aria-label="퀘스트 삭제">✕</button>
           </li>`).join("") : `<li class="empty">퀘스트를 추가해 보세요 ✏️</li>`}
       </ul>
@@ -874,8 +1133,171 @@ function renderQuests(){
         </select>
         <button class="add-btn" data-act="addQuest" aria-label="퀘스트 추가">+</button>
       </div>
+      ${pokeBoxHTML(k)}
     </div>`;
   }).join("");
+}
+
+/* ---------- 몬스터 친구 만나기 — 화면 그리기 ---------- */
+function pokeCount(k){ return Object.keys((k && k.pokemon) || {}).length; }
+function spriteImg(p, cls){
+  return `<img class="${cls}" src="${POKE_SPR(p.id)}" alt="${esc(p.ko)}" loading="lazy" decoding="async"
+    onerror="this.style.display='none';var e=this.parentNode.querySelector('.dex-emo,.rv-emo');if(e)e.style.display='block';">`;
+}
+function deckHTML(k){
+  const got = (k && k.pokemon) || {};
+  return POKEMON.map(p=>{
+    const c = got[p.id] || 0;
+    const rare = p.r === "rare";
+    return `<div class="dex-cell ${c ? "have" : "miss"} ${rare ? "rare" : ""}" title="${esc(p.ko)}${rare ? " · 희귀" : ""}${c ? " · " + c + "마리" : ""}">
+      <span class="dex-pic">${spriteImg(p, "")}<span class="dex-emo">${p.emoji}</span></span>
+      <span class="dex-nm">${esc(p.ko)}</span>
+      ${c > 1 ? `<span class="dex-cnt">×${c}</span>` : ""}
+      ${rare ? `<span class="dex-star">★</span>` : ""}
+    </div>`;
+  }).join("");
+}
+function eggSectionHTML(k){
+  const eggs = k.pokeEggs || [];
+  if (!eggs.length) return "";
+  return `<div class="incub">
+    <div class="incub-head">🥚 따뜻하게 품는 중 <small>퀘스트 포인트로 알이 자라요</small></div>
+    ${eggs.map(e=>{
+      const p = Math.min(POKE_RULE.egg.need, Math.max(0, Math.round(numOr(e.p, 0))));
+      const ready = p >= POKE_RULE.egg.need;
+      return `<div class="egg-slot ${ready ? "ready" : ""}">
+        <span class="egg-ico">${ready ? "🐣" : "🥚"}</span>
+        <span class="egg-body">
+          <span class="egg-top">
+            <span class="egg-lbl">${ready ? "부화할 준비 완료!" : "따뜻하게 품는 중"}</span>
+            <span class="egg-num">${p} / ${POKE_RULE.egg.need}P</span>
+          </span>
+          <span class="egg-bar"><i style="width:${p}%"></i></span>
+        </span>
+        ${ready
+          ? `<button class="hatch-btn" data-act="hatch" data-egg="${esc(e.id)}">부화하기!</button>`
+          : `<span class="egg-wait">${POKE_RULE.egg.need - p}P 남음</span>`}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+function pokeBoxHTML(k){
+  const eggs = k.pokeEggs || [];
+  const full = eggs.length >= POKE_RULE.egg.max;
+  return `<div class="poke-box">
+    ${k._bonus ? `<div class="poke-toast">🌟 오늘 퀘스트 올클리어! 보너스 +${POKE_RULE.bonusP}P</div>` : ""}
+    <div class="poke-head">
+      <span class="t">🐣 몬스터 친구 만나기</span>
+      <span class="pcoin" title="지금 쓸 수 있는 포인트">🪙 ${k.points} P</span>
+    </div>
+    <div class="shop-grid">
+      <div class="shop">
+        <span class="shop-ico">🔮</span>
+        <span class="shop-name">별빛 구슬</span>
+        <span class="shop-sub">바로 열어요</span>
+        <button class="shop-btn" data-act="orb" ${k.points < POKE_RULE.orb.cost ? "disabled" : ""}>${POKE_RULE.orb.cost}P</button>
+      </div>
+      <div class="shop">
+        <span class="shop-ico egg">🥚</span>
+        <span class="shop-name">몬스터 알</span>
+        <span class="shop-sub">퀘스트로 ${POKE_RULE.egg.need}P 모으면 부화</span>
+        <button class="shop-btn egg" data-act="buyEgg" ${k.points < POKE_RULE.egg.cost || full ? "disabled" : ""}>${POKE_RULE.egg.cost}P</button>
+      </div>
+    </div>
+    ${full && !eggs.every(e=>e.p >= POKE_RULE.egg.need) ? `<div class="incub-head" style="margin-top:8px">알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요</div>` : ""}
+    ${eggSectionHTML(k)}
+    <div class="dex-wrap">
+      <div class="dex-head"><span class="t">📖 모은 친구들</span><span class="n">${pokeCount(k)} / ${POKEMON.length}</span></div>
+      <div class="dex-grid">${deckHTML(k)}</div>
+    </div>
+  </div>`;
+}
+function revealHTML(rv){
+  const p = POKE_INDEX[rv.pkId];
+  if (!p) return "";
+  const rare = p.r === "rare";
+  return `<div class="rv-pop ${rare ? "rare" : ""}" data-rvpop>
+    <div class="rv-card">
+      <div class="rv-kicker">${rv.from === "egg" ? "🥚 알에서 태어났어요" : "🔮 별빛 구슬을 열었어요"}</div>
+      <div class="rv-title">${rv.isNew ? "새 친구를 만났어요!" : "같은 친구가 또 나왔어요!"}</div>
+      <div class="rv-pic">
+        <img src="${POKE_ART(p.id)}" alt="${esc(p.ko)}"
+          onerror="this.style.display='none';var e=this.parentNode.querySelector('.rv-emo');if(e)e.style.display='block';">
+        <span class="rv-emo">${p.emoji}</span>
+      </div>
+      <div class="rv-name">${esc(p.ko)}</div>
+      <div class="rv-tags">
+        <span class="rv-rar ${rare ? "rare" : ""}">${rare ? "★ 희귀" : "일반"}</span>
+        <span class="rv-cnt">도감 ×${rv.count}</span>
+      </div>
+      <div class="rv-msg">${rv.refund
+        ? `이미 만난 친구라서 <b>+${rv.refund}P</b>를 돌려받았어요 🪙`
+        : `도감에 새로 기록됐어요 📖`}</div>
+      <button class="rv-ok" data-act="rvclose">좋아요!</button>
+    </div>
+  </div>`;
+}
+
+/* ---------- 몬스터 친구 만나기 — 놀이 규칙 ---------- */
+function pickPokemon(rareChance){
+  const isRare = Math.random() < rareChance;
+  const pool = POKEMON.filter(p => p.r === (isRare ? "rare" : "common"));
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function growEggs(k, gain){
+  for (const e of (k.pokeEggs || [])) e.p = Math.min(POKE_RULE.egg.need, numOr(e.p, 0) + gain);
+}
+function givePokemon(k, pk){
+  const have = (k.pokemon && k.pokemon[pk.id]) || 0;
+  k.pokemon = k.pokemon || {};
+  k.pokemon[pk.id] = have + 1;
+  const refund = have > 0 ? (pk.r === "rare" ? POKE_RULE.refundRare : POKE_RULE.refundCommon) : 0;
+  if (refund) k.points = Math.max(0, numOr(k.points, 0) + refund);
+  return { isNew: have === 0, count: have + 1, refund };
+}
+function maybeDailyBonus(k){
+  const prog = kidProgress(k);
+  const today = bkkNow().dateStr;
+  if (!prog.total || prog.done !== prog.total) return false;
+  if (k.bonusDate === today) return false;
+  k.bonusDate = today;
+  k.points = Math.max(0, numOr(k.points, 0) + POKE_RULE.bonusP);
+  growEggs(k, POKE_RULE.bonusP);
+  k._bonus = true;
+  setTimeout(()=>{ k._bonus = false; if (!k._reveal) renderQuests(); }, 2800);
+  return true;
+}
+function openOrb(key){
+  const k = state.kids[key]; if (!k) return;
+  if (numOr(k.points, 0) < POKE_RULE.orb.cost) return;
+  k.points = numOr(k.points, 0) - POKE_RULE.orb.cost;
+  const pk = pickPokemon(POKE_RULE.orb.rareChance);
+  const res = givePokemon(k, pk);
+  k._reveal = { pkId: pk.id, isNew: res.isNew, count: res.count, refund: res.refund, from: "orb" };
+  save(); renderQuests();
+}
+function buyEgg(key){
+  const k = state.kids[key]; if (!k) return;
+  if (numOr(k.points, 0) < POKE_RULE.egg.cost) return;
+  const eggs = k.pokeEggs = k.pokeEggs || [];
+  if (eggs.length >= POKE_RULE.egg.max){
+    alert(`알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요!\n먼저 품고 있는 알을 ${POKE_RULE.egg.need}P까지 키워서 부화시켜 주세요 🥚`);
+    return;
+  }
+  k.points = numOr(k.points, 0) - POKE_RULE.egg.cost;
+  eggs.push({ id: uid(), p: 0 });
+  save(); renderQuests();
+}
+function hatchEgg(key, eggId){
+  const k = state.kids[key]; if (!k) return;
+  const idx = (k.pokeEggs || []).findIndex(e => e.id === eggId);
+  if (idx < 0) return;
+  if (numOr(k.pokeEggs[idx].p, 0) < POKE_RULE.egg.need) return;
+  k.pokeEggs.splice(idx, 1);
+  const pk = pickPokemon(POKE_RULE.egg.rareChance);
+  const res = givePokemon(k, pk);
+  k._reveal = { pkId: pk.id, isNew: res.isNew, count: res.count, refund: res.refund, from: "egg" };
+  save(); renderQuests();
 }
 
 /* 레벨업 축하 표시 자동 정리 */
@@ -894,14 +1316,20 @@ function toggleQuest(key, qid, checked){
   if (checked){
     k.totalXp = getTotalXp(k) + q.p;
     k.xp += q.p;
+    /* 퀘스트 하나 = 포인트 +10P, 품고 있는 알도 같이 자라요 */
+    k.points = Math.max(0, numOr(k.points, 0) + POKE_RULE.questP);
+    growEggs(k, POKE_RULE.questP);
     while (k.xp >= 100){
       k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
       k._celebrate = true;
       setTimeout(()=>{ renderQuests(); }, 10);
     }
+    maybeDailyBonus(k);
   } else {
     k.totalXp = Math.max(0, getTotalXp(k) - q.p);
     k.xp = Math.max(0, k.xp - q.p);
+    /* 체크를 풀면 받았던 포인트도 돌려놓습니다 (0 아래로는 내려가지 않아요) */
+    k.points = Math.max(0, numOr(k.points, 0) - POKE_RULE.questP);
   }
   save(); renderAll();
 }
@@ -947,6 +1375,9 @@ document.getElementById("questArea").addEventListener("click", e=>{
     k.quests.forEach(q=>q.done=false);
     k.xp = 0;
     k.totalXp = keepTotal;
+    k.bonusDate = "";                  // 오늘의 올클리어 보너스도 다시
+    k._bonus = false;
+    k._reveal = null;
     save(); renderAll();
   }
   else if (act === "resetTotal"){
@@ -966,6 +1397,11 @@ document.getElementById("questArea").addEventListener("click", e=>{
     k.quests = k.quests.filter(q=>q.id!==id);
     save(); renderAll();
   }
+  else if (act === "orb"){ openOrb(key); }
+  else if (act === "buyEgg"){ buyEgg(key); }
+  else if (act === "hatch"){ hatchEgg(key, e.target.closest("[data-egg]").dataset.egg); }
+  else if (act === "rvclose"){ k._reveal = null; renderQuests(); }
+  else if (e.target.closest("[data-rvpop]")){ k._reveal = null; renderQuests(); }
 });
 document.getElementById("questArea").addEventListener("keydown", e=>{
   if (e.key !== "Enter") return;
