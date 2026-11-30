@@ -733,16 +733,16 @@ const DEFAULT_STATE = () => ({
    🐣 몬스터 친구(포켓몬) — 포인트로 모으는 도감
    ------------------------------------------------------------
    · 퀘스트 하나 체크 = 그 퀘스트의 점수(q.p)만큼 점수·포인트, 하루 퀘스트 올클리어 = +20P 보너스
-   · 별빛 구슬(60P)  : 바로 열어서 친구 한 마리 (희귀 10%)
-   · 몬스터 알(100P)  : 알을 품고, 퀘스트로 버는 포인트가 그대로
-                        알에 쌓여서 100P가 되면 부화 (희귀 35%)
+   · 별빛 구슬(30P)  : 바로 열어서 친구 한 마리 (희귀 10%)
+   · 몬스터 알(50P)  : 알을 품고, 퀘스트로 버는 포인트가 그대로
+                        알에 쌓여서 50P가 되면 부화 (희귀 35%)
    · 같은 친구가 또 나오면 포인트를 돌려받고 ×2 로 기록
    ============================================================ */
 const POKE_RULE = {
   questP: 5,        // (예전값) 이제는 퀘스트마다 자기 점수(q.p)만큼 벌어요
   bonusP: 20,       // 하루 올클리어 보너스 포인트
-  orb: { cost:60, rareChance:0.10 },
-  egg: { cost:100, rareChance:0.35, need:100, max:2 },
+  orb: { cost:30, rareChance:0.10 },
+  egg: { cost:50, rareChance:0.35, need:50, max:2 },
   refundCommon: 10, // 중복 보상(일반)
   refundRare: 15    // 중복 보상(희귀)
 };
@@ -1581,7 +1581,7 @@ function eggSectionHTML(k){
             <span class="egg-lbl">${ready ? "부화할 준비 완료!" : "따뜻하게 품는 중"}</span>
             <span class="egg-num">${p} / ${POKE_RULE.egg.need}P</span>
           </span>
-          <span class="egg-bar"><i style="width:${p}%"></i></span>
+          <span class="egg-bar"><i style="width:${Math.min(100, Math.round(p / POKE_RULE.egg.need * 100))}%"></i></span>
         </span>
         ${ready
           ? `<button class="hatch-btn" data-act="hatch" data-egg="${esc(e.id)}">부화하기!</button>`
