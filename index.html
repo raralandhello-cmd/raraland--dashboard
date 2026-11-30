@@ -290,6 +290,47 @@
   .wish .who.rahee{background:#ffe3ee; color:#d4548a;}
   .wish .who.raeun{background:#dcecfb; color:#3d7cc9;}
   .empty{font-size:12.5px; color:#c1bbd3; font-weight:600; text-align:center; padding:16px 8px; line-height:1.5;}
+
+  /* ---------- 하고 싶은 말 (D-Day 바로 밑) ---------- */
+  #noteList{
+    list-style:none; margin:0; padding:0;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  /* 1 · 2 · 3 … 페이지 번호 */
+  .note-pages{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px;}
+  .note-pages:empty{display:none;}
+  .note-pages button{
+    border:none; background:#f3f1fa; color:var(--ink-soft);
+    font-size:12.5px; font-weight:800; min-width:34px; padding:6px 10px; border-radius:999px;
+    font-variant-numeric:tabular-nums; transition:transform .12s ease;
+  }
+  .note-pages button.on{
+    background:linear-gradient(135deg,#ff9cbd,#e88ad0); color:#fff;
+    box-shadow:0 3px 9px rgba(232,138,208,.35);
+  }
+  .note-pages button:active{transform:scale(.9);}
+  .note{
+    display:flex; align-items:flex-start; gap:8px; padding:10px 11px;
+    background:linear-gradient(135deg,#fbf5ff,#f2f0fd); border-radius:16px;
+  }
+  .note .body{flex:1 1 auto; min-width:0;}
+  .note .meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:3px;}
+  .note .who{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#f3eaff; color:#8a5cd6;}
+  .note .who.rahee{background:#ffe3ee; color:#d4548a;}
+  .note .who.raeun{background:#dcecfb; color:#3d7cc9;}
+  .note .when{font-size:10.5px; font-weight:600; color:#b9b3cc; font-variant-numeric:tabular-nums;}
+  .note .nt{
+    display:block; font-size:13.5px; font-weight:700; line-height:1.35;
+    word-break:keep-all; overflow-wrap:anywhere; white-space:pre-wrap;
+  }
+  .note .del-x{align-self:flex-start; margin-top:-4px;}
+  .note-add{display:flex; gap:8px; margin-top:12px;}
+  .note-add select{
+    border:2px solid #efeaf8; background:#faf8fe; border-radius:14px;
+    padding:10px 8px; font-size:13px; font-weight:700; flex:0 0 auto; max-width:98px;
+  }
+  .note-add input[type=text]{flex:1 1 0; min-width:0; width:auto;}
+  .note-add .add-btn{flex:0 0 auto;}
   .wish .w-add select{border:2px solid #efeaf8; background:#faf8fe; border-radius:14px; padding:10px 8px; font-size:13px; font-weight:700; flex:0 0 auto;}
 
   /* ---------- Standby ---------- */
@@ -487,6 +528,12 @@
     .wish{flex-wrap:wrap; gap:6px 7px; padding:10px;}
     .wish .body{flex:1 1 auto; min-width:0;}
     .wish-filters{flex-wrap:wrap;}
+    /* 하고 싶은 말: 폰에서 셋이 한 줄에 들어가게 */
+    .note{padding:9px 10px; gap:6px;}
+    .note-add{gap:6px;}
+    .note-add select{padding:9px 4px; font-size:12.5px; max-width:76px;}
+    .note .when{font-size:10px;}
+    .note-pages button{min-width:32px; padding:6px 9px; font-size:12px;}
     .kid-id .sub{gap:5px;}
     .shop-sub{font-size:10px; line-height:1.2;}
     .shop-btn{padding:6px 11px; font-size:11.5px;}
@@ -532,6 +579,21 @@
           <input type="text" id="ddayTitle" placeholder="새 D-Day 추가 (예: 견학일)" aria-label="D-Day 제목">
           <button class="add-btn" id="ddayAdd" aria-label="D-Day 추가">+</button>
         </div>
+      </div>
+    </div>
+
+    <div class="card" id="noteCard">
+      <div class="card-head"><h2>💬 하고 싶은 말</h2><span class="count" id="noteCount"></span></div>
+      <ul id="noteList"></ul>
+      <div class="note-pages" id="notePages"></div>
+      <div class="note-add">
+        <select id="noteWho" aria-label="누가 쓰는지">
+          <option value="엄마">엄마</option>
+          <option value="라희">라희</option>
+          <option value="라은">라은</option>
+        </select>
+        <input type="text" id="noteText" placeholder="하고 싶은 말 적기..." aria-label="하고 싶은 말">
+        <button class="add-btn" id="noteAdd" aria-label="하고 싶은 말 추가">+</button>
       </div>
     </div>
   </div>
@@ -648,6 +710,7 @@ const DEFAULT_STATE = () => ({
       ]
     }
   },
+  notes: [],
   wish: []
 });
 
@@ -741,6 +804,16 @@ function normalizeState(s){
   s.dd = s.dd.filter(x => x && typeof x === "object");
   if (!Array.isArray(s.wish)) s.wish = [];
   s.wish = s.wish.filter(x => x && typeof x === "object");
+  /* 💬 하고 싶은 말 (D-Day 카드 밑 메모장) */
+  if (!Array.isArray(s.notes)) s.notes = [];
+  s.notes = s.notes
+    .filter(n => n && typeof n === "object" && String(n.t == null ? "" : n.t).trim() !== "")
+    .map(n => ({
+      id: n.id || uid(),
+      t: String(n.t),
+      who: (n.who === "라희" || n.who === "라은") ? n.who : "엄마",
+      ts: Math.max(0, Math.trunc(numOr(n.ts, 0)))
+    }));
   if (!s.kids || typeof s.kids !== "object") s.kids = {};
   for (const key of Object.keys(s.kids)){
     const k = s.kids[key];
@@ -1597,6 +1670,82 @@ document.getElementById("wishAdd").onclick = ()=>{
 document.getElementById("wishTitle").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("wishAdd").click(); });
 document.getElementById("wishMemo").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("wishAdd").click(); });
 
+/* ---------- 하고 싶은 말 (한 쪽에 5개씩, 1·2·3 페이지) ---------- */
+const NOTES_PER_PAGE = 5;
+let notesPage = 1;              // 지금 보고 있는 페이지 (1부터)
+function noteWhoClass(who){ return who === "라희" ? "rahee" : who === "라은" ? "raeun" : ""; }
+/* 방콕 시간 기준 "11/30 19:25" */
+function noteWhen(ts){
+  const t = Number(ts) || 0;
+  if (!t) return "";
+  const d = new Date(t);
+  if (!Number.isFinite(d.getTime())) return "";
+  const p = {};
+  new Intl.DateTimeFormat("en-GB", {timeZone:BKK, month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"})
+    .formatToParts(d).forEach(x => { p[x.type] = x.value; });
+  return `${+p.month}/${+p.day} ${p.hour}:${p.minute}`;
+}
+/* 새 글일수록 우선(최신순). 기록은 지우지 않고 계속 쌓입니다. */
+function notesSorted(){
+  return (state.notes || []).slice().sort((a,b) => (Number(b.ts)||0) - (Number(a.ts)||0));
+}
+function renderNotes(){
+  const ul = document.getElementById("noteList");
+  const pagesBox = document.getElementById("notePages");
+  const cnt = document.getElementById("noteCount");
+  const notes = notesSorted();
+  const totalPages = Math.max(1, Math.ceil(notes.length / NOTES_PER_PAGE));
+  if (!Number.isFinite(notesPage) || notesPage < 1) notesPage = 1;
+  if (notesPage > totalPages) notesPage = totalPages;
+  if (cnt) cnt.textContent = notes.length ? `${notes.length}개` : "";
+  if (!notes.length){
+    ul.innerHTML = `<div class="empty">남기고 싶은 말을 적어 보세요 💬</div>`;
+    pagesBox.innerHTML = "";
+    return;
+  }
+  const start = (notesPage - 1) * NOTES_PER_PAGE;
+  ul.innerHTML = notes.slice(start, start + NOTES_PER_PAGE).map(n=>`
+    <li class="note">
+      <span class="body">
+        <span class="meta">
+          <span class="who ${noteWhoClass(n.who)}">${esc(n.who || "엄마")}</span>
+          ${n.ts?`<span class="when">${noteWhen(n.ts)}</span>`:""}
+        </span>
+        <span class="nt">${esc(n.t)}</span>
+      </span>
+      <button class="del-x" data-ndel="${n.id}" aria-label="삭제">✕</button>
+    </li>`).join("");
+  pagesBox.innerHTML = Array.from({length: totalPages}, (_,i)=>{
+    const p = i + 1;
+    return `<button class="${p===notesPage?"on":""}" data-npg="${p}" aria-label="${p}페이지">${p}</button>`;
+  }).join("");
+}
+document.getElementById("noteAdd").onclick = ()=>{
+  const inp = document.getElementById("noteText");
+  const t = inp.value.trim();
+  if (!t) return;
+  const who = document.getElementById("noteWho").value;
+  (state.notes = state.notes || []).push({ id:uid(), t, who, ts:Date.now() });
+  notesPage = 1;                 // 올린 글을 바로 볼 수 있게 첫 페이지로
+  inp.value = "";
+  save(); renderNotes();
+  inp.focus();
+};
+document.getElementById("noteText").addEventListener("keydown", e=>{
+  if (e.key === "Enter") document.getElementById("noteAdd").click();
+});
+document.getElementById("notePages").addEventListener("click", e=>{
+  const b = e.target.closest("[data-npg]"); if (!b) return;
+  notesPage = Number(b.dataset.npg) || 1;
+  renderNotes();                 // 목록만 바뀌어 입력칸·포커스는 그대로
+});
+document.getElementById("noteList").addEventListener("click", e=>{
+  const del = e.target.closest("[data-ndel]"); if (!del) return;
+  if (!confirm("이 글을 지울까요?")) return;
+  state.notes = (state.notes || []).filter(n => n.id !== del.dataset.ndel);
+  save(); renderNotes();
+});
+
 /* ---------- 시계 ---------- */
 function tick(){
   const n = bkkNow();
@@ -1635,13 +1784,13 @@ document.getElementById("standby").addEventListener("click", e=>{
 
 /* ---------- 전체 초기화 ---------- */
 document.getElementById("resetAllBtn").onclick = ()=>{
-  if (!confirm("모든 기록(퀘스트·레벨·D-Day·위시리스트)을 처음 상태로 되돌릴까요?")) return;
+  if (!confirm("모든 기록(퀘스트·레벨·D-Day·위시리스트·하고 싶은 말)을 처음 상태로 되돌릴까요?")) return;
   state = DEFAULT_STATE();
   save(); renderAll();
 };
 
 /* ---------- 렌더 ---------- */
-function renderAll(){ renderCal(); renderDday(); renderQuests(); renderWish(); tick(); }
+function renderAll(){ renderCal(); renderDday(); renderNotes(); renderQuests(); renderWish(); tick(); }
 
 Sync.init();
 renderAll();
