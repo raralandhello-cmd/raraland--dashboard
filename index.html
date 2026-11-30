@@ -166,15 +166,17 @@
 
   /* ---------- 캐릭터 고르기 ---------- */
   .avatar-pop{
-    position:absolute; inset:0; z-index:6; display:none;
-    flex-direction:column; align-items:center; justify-content:flex-start; gap:9px;
-    background:rgba(255,255,255,.95); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-    padding:16px 12px 14px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+    position:absolute; top:8px; left:8px; right:8px; z-index:6; display:none;
+    flex-direction:column; align-items:center; justify-content:flex-start; gap:8px;
+    background:rgba(255,255,255,.97); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    padding:16px 10px 12px; border-radius:20px;
+    box-shadow:0 12px 30px rgba(120,100,180,.22), 0 0 0 2px #f2ecfc;
+    max-height:calc(100% - 16px); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
   }
   .avatar-pop .pop-title{margin-top:2px;}
   .avatar-pop.show{display:flex; animation:fadePop .18s ease;}
   .avatar-pop .pop-title{font-size:12.5px; font-weight:800; color:#8a5cd6;}
-  .avatar-pop .pop-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%; margin:auto 0;}
+  .avatar-pop .pop-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%;}
   .pop-item{
     border:2px solid #f1edf9; background:#fdfcff; border-radius:14px; padding:5px 2px 4px;
     display:flex; flex-direction:column; align-items:center; gap:2px;
@@ -188,6 +190,11 @@
   .pop-close{
     position:absolute; top:7px; right:9px; border:none; background:transparent;
     color:#c1bbd3; font-size:15px; font-weight:800; padding:4px 6px;
+  }
+  @media (max-width:430px){
+    .avatar-pop{top:6px; left:6px; right:6px; padding:14px 8px 10px;}
+    .avatar-pop .pop-grid{gap:5px;}
+    .pop-item .pname{font-size:8.5px;}
   }
   @media (prefers-reduced-motion:reduce){
     .avatar svg,.pop-item .pic svg{animation:none;}
