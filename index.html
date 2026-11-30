@@ -430,7 +430,7 @@
   .dex-head{display:flex; align-items:baseline; gap:6px; margin-bottom:6px;}
   .dex-head .t{font-size:11.5px; font-weight:800; color:#8a7bb8;}
   .dex-head .n{margin-left:auto; font-size:11px; font-weight:800; color:var(--ink-soft); font-variant-numeric:tabular-nums;}
-  .dex-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:5px;}
+  .dex-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:5px;}
   .dex-cell{
     position:relative; background:#fff; border-radius:12px; padding:4px 2px 3px; text-align:center;
     box-shadow:0 2px 6px rgba(140,120,200,.08); min-width:0;
@@ -502,7 +502,7 @@
   }
   @media (max-width:760px){
     main{grid-template-columns:1fr; padding:14px;}
-    .dex-grid{grid-template-columns:repeat(6,1fr);}
+    .dex-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));}
     .shop-sub{font-size:10px;}
     main .quest-area{grid-column:1; grid-template-columns:1fr;}
     main .wish-area{grid-column:1;}
@@ -736,6 +736,7 @@ const POKE_RULE = {
 const POKE_ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 const POKE_SPR = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const POKEMON = [
+  /* ---------- 흔함 (50) ---------- */
   { id:1,   ko:"이상해씨", r:"common", emoji:"🌱" },
   { id:4,   ko:"파이리",   r:"common", emoji:"🔥" },
   { id:7,   ko:"꼬부기",   r:"common", emoji:"💧" },
@@ -755,11 +756,50 @@ const POKEMON = [
   { id:906, ko:"냐오하",   r:"common", emoji:"🐱" },
   { id:909, ko:"뜨아거",   r:"common", emoji:"🔥" },
   { id:912, ko:"꾸왁스",   r:"common", emoji:"💧" },
+  /* 이브이 진화형 🐾 */
+  { id:134, ko:"샤미드",   r:"common", emoji:"🌊" },
+  { id:135, ko:"쥬피썬더", r:"common", emoji:"⚡" },
+  { id:136, ko:"부스터",   r:"common", emoji:"🔥" },
+  { id:196, ko:"에브이",   r:"common", emoji:"🔮" },
+  { id:197, ko:"블래키",   r:"common", emoji:"🌙" },
+  { id:470, ko:"리피아",   r:"common", emoji:"🍃" },
+  { id:471, ko:"글레이시아", r:"common", emoji:"❄️" },
+  /* 귀엽고 예쁜 친구들 💕 */
+  { id:35,  ko:"삐삐",     r:"common", emoji:"🌟" },
+  { id:37,  ko:"식스테일", r:"common", emoji:"🦊" },
+  { id:38,  ko:"나인테일", r:"common", emoji:"✨" },
+  { id:79,  ko:"야돈",     r:"common", emoji:"💤" },
+  { id:113, ko:"럭키",     r:"common", emoji:"💗" },
+  { id:242, ko:"해피너스", r:"common", emoji:"💞" },
+  { id:131, ko:"라프라스", r:"common", emoji:"🐢" },
+  { id:147, ko:"미뇽",     r:"common", emoji:"🐍" },
+  { id:148, ko:"신뇽",     r:"common", emoji:"🐉" },
+  { id:183, ko:"마릴",     r:"common", emoji:"🫧" },
+  { id:255, ko:"아차모",   r:"common", emoji:"🐥" },
+  { id:393, ko:"팽도리",   r:"common", emoji:"🐧" },
+  { id:722, ko:"나몰빼미", r:"common", emoji:"🦉" },
+  { id:417, ko:"파치리스", r:"common", emoji:"⚡" },
+  { id:427, ko:"이어롤",   r:"common", emoji:"🐰" },
+  { id:300, ko:"에나비",   r:"common", emoji:"🐈" },
+  { id:572, ko:"치라미",   r:"common", emoji:"💫" },
+  { id:702, ko:"데덴네",   r:"common", emoji:"⚡" },
+  { id:921, ko:"파모",     r:"common", emoji:"🐾" },
+  { id:869, ko:"마휘핑",   r:"common", emoji:"🍰" },
+  { id:728, ko:"누리공",   r:"common", emoji:"🦭" },
+  { id:587, ko:"에몽가",   r:"common", emoji:"⚡" },
+  { id:280, ko:"랄토스",   r:"common", emoji:"🧚" },
+  { id:468, ko:"토게키스", r:"common", emoji:"🕊️" },
+  /* ---------- 희귀 (10) ---------- */
   { id:94,  ko:"팬텀",     r:"rare",   emoji:"👻" },
   { id:149, ko:"망나뇽",   r:"rare",   emoji:"🐉" },
   { id:151, ko:"뮤",       r:"rare",   emoji:"✨" },
   { id:282, ko:"가디안",   r:"rare",   emoji:"🌸" },
-  { id:448, ko:"루카리오", r:"rare",   emoji:"🐺" }
+  { id:448, ko:"루카리오", r:"rare",   emoji:"🐺" },
+  { id:350, ko:"밀로틱",   r:"rare",   emoji:"💎" },
+  { id:385, ko:"지라치",   r:"rare",   emoji:"⭐" },
+  { id:251, ko:"세레비",   r:"rare",   emoji:"🍀" },
+  { id:492, ko:"쉐이미",   r:"rare",   emoji:"🌷" },
+  { id:490, ko:"마나피",   r:"rare",   emoji:"💙" }
 ];
 const POKE_INDEX = {};
 POKEMON.forEach(p => { POKE_INDEX[p.id] = p; });
