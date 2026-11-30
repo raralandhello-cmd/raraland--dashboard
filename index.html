@@ -734,15 +734,15 @@ const DEFAULT_STATE = () => ({
    ------------------------------------------------------------
    · 퀘스트 하나 체크 = 그 퀘스트의 점수(q.p)만큼 점수·포인트, 하루 퀘스트 올클리어 = +20P 보너스
    · 별빛 구슬(30P)  : 바로 열어서 친구 한 마리 (희귀 10%)
-   · 몬스터 알(50P)  : 알을 품고, 퀘스트로 버는 포인트가 그대로
-                        알에 쌓여서 50P가 되면 부화 (희귀 35%)
+   · 몬스터 알(50P)  : 사면 30분 동안 따뜻하게 품고,
+                        30분이 지나면 부화 (희귀 35%)
    · 같은 친구가 또 나오면 포인트를 돌려받고 ×2 로 기록
    ============================================================ */
 const POKE_RULE = {
   questP: 5,        // (예전값) 이제는 퀘스트마다 자기 점수(q.p)만큼 벌어요
   bonusP: 20,       // 하루 올클리어 보너스 포인트
   orb: { cost:30, rareChance:0.10 },
-  egg: { cost:50, rareChance:0.35, need:50, max:2 },
+  egg: { cost:50, rareChance:0.35, hatchMs:30*60*1000, max:2 },
   refundCommon: 10, // 중복 보상(일반)
   refundRare: 15    // 중복 보상(희귀)
 };
@@ -889,10 +889,19 @@ function normalizeState(s){
       p: Math.max(0, Math.trunc(numOr(q.p, 5))),
       done: !!q.done
     }));
-    /* 🥚 품고 있는 몬스터 알 */
+    /* 🥚 품고 있는 몬스터 알 (사고 나서 30분 뒤 부화) */
     if (!Array.isArray(k.pokeEggs)) k.pokeEggs = [];
     k.pokeEggs = k.pokeEggs.filter(e => e && typeof e === "object")
-      .map(e => ({ id: e.id || uid(), p: Math.min(POKE_RULE.egg.need, Math.max(0, Math.trunc(numOr(e.p, 0)))) }))
+      .map(e => {
+        const hatchAt = Math.trunc(numOr(e.hatchAt, 0));
+        const boughtAt = Math.trunc(numOr(e.boughtAt, 0));
+        return {
+          id: e.id || uid(),
+          boughtAt: boughtAt || Math.max(0, hatchAt - POKE_RULE.egg.hatchMs) || (Date.now() - POKE_RULE.egg.hatchMs),
+          /* 예전 알(p만 있던 알)은 이미 다 됐다고 보고 바로 부화할 수 있게 */
+          hatchAt: hatchAt || Date.now()
+        };
+      })
       .slice(0, POKE_RULE.egg.max);
     /* 📖 모은 친구들 (id → 마리 수) */
     const pk = {};
@@ -1524,7 +1533,7 @@ function renderQuests(){
           <li class="quest ${q.done?"done":""}">
             <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
             <span class="qt">${esc(q.t)}</span>
-            <span class="pts" title="체크하면 누적 점수·포인트·품고 있는 알이 함께 +${q.p}P">+${q.p}P</span>
+            <span class="pts" title="체크하면 누적 점수·포인트가 함께 +${q.p}P">+${q.p}P</span>
             <span class="q-ctrls">
               <span class="mv-pair">
                 <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
@@ -1566,30 +1575,68 @@ function deckHTML(k){
     </div>`;
   }).join("");
 }
+function eggLeftText(ms){
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(s / 60), ss = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+}
+/* 알의 부화 시각(ms). 예전 알처럼 hatchAt 이 없으면 이미 다 된 것으로 봅니다. */
+function eggHatchAt(e){ const t = Math.trunc(numOr(e && e.hatchAt, 0)); return t > 0 ? t : 0; }
+function eggReady(e){ const t = eggHatchAt(e); return !t || Date.now() >= t; }
+function eggPct(e){
+  const t = eggHatchAt(e);
+  if (!t) return 100;
+  return Math.min(100, Math.max(0, Math.round((1 - (t - Date.now()) / POKE_RULE.egg.hatchMs) * 100)));
+}
 function eggSectionHTML(k){
   const eggs = k.pokeEggs || [];
   if (!eggs.length) return "";
   return `<div class="incub">
-    <div class="incub-head">🥚 따뜻하게 품는 중 <small>퀘스트 포인트로 알이 자라요</small></div>
+    <div class="incub-head">🥚 따뜻하게 품는 중 <small>사고 나서 30분이 지나면 부화해요</small></div>
     ${eggs.map(e=>{
-      const p = Math.min(POKE_RULE.egg.need, Math.max(0, Math.round(numOr(e.p, 0))));
-      const ready = p >= POKE_RULE.egg.need;
-      return `<div class="egg-slot ${ready ? "ready" : ""}">
+      const ready = eggReady(e);
+      return `<div class="egg-slot ${ready ? "ready" : ""}" data-eggslot="${esc(e.id)}" data-hatchat="${eggHatchAt(e)}">
         <span class="egg-ico">${ready ? "🐣" : "🥚"}</span>
         <span class="egg-body">
           <span class="egg-top">
-            <span class="egg-lbl">${ready ? "부화할 준비 완료!" : "따뜻하게 품는 중"}</span>
-            <span class="egg-num">${p} / ${POKE_RULE.egg.need}P</span>
+            <span class="egg-lbl" data-egglbl>${ready ? "부화할 준비 완료!" : "따뜻하게 품는 중"}</span>
+            <span class="egg-num" data-eggnum>${ready ? "부화 OK!" : eggLeftText(eggHatchAt(e) - Date.now()) + " 남음"}</span>
           </span>
-          <span class="egg-bar"><i style="width:${Math.min(100, Math.round(p / POKE_RULE.egg.need * 100))}%"></i></span>
+          <span class="egg-bar"><i data-eggbar style="width:${eggPct(e)}%"></i></span>
         </span>
-        ${ready
-          ? `<button class="hatch-btn" data-act="hatch" data-egg="${esc(e.id)}">부화하기!</button>`
-          : `<span class="egg-wait">${POKE_RULE.egg.need - p}P 남음</span>`}
+        <button class="hatch-btn" data-act="hatch" data-egg="${esc(e.id)}"${ready ? "" : " style=\"display:none\""}>부화하기!</button>
       </div>`;
     }).join("")}
   </div>`;
 }
+/* ⏱ 알 카운트다운 — 1초마다 이 부분만 다시 그립니다.
+   (renderQuests 를 다시 돌리지 않아서 입력창 포커스도 안 풀리고,
+    Firebase에도 쓰지 않아요. 부화가 끝나면 초록불이 켜지고 버튼이 나타납니다.) */
+function updateEggTimers(){
+  const slots = document.querySelectorAll("#questArea [data-eggslot]");
+  if (!slots.length) return;
+  const now = Date.now();
+  for (const slot of slots){
+    const hAt = Number(slot.dataset.hatchat) || 0;
+    if (!hAt) continue;
+    const left = hAt - now;
+    const lbl = slot.querySelector("[data-egglbl]");
+    const num = slot.querySelector("[data-eggnum]");
+    const bar = slot.querySelector("[data-eggbar]");
+    if (left > 0){
+      if (num) num.textContent = eggLeftText(left) + " 남음";
+      if (bar) bar.style.width = Math.min(100, Math.max(0, Math.round((1 - left / POKE_RULE.egg.hatchMs) * 100))) + "%";
+    } else if (!slot.classList.contains("ready")){
+      slot.classList.add("ready");
+      if (lbl) lbl.textContent = "부화할 준비 완료!";
+      if (num) num.textContent = "부화 OK!";
+      if (bar) bar.style.width = "100%";
+      const ico = slot.querySelector(".egg-ico"); if (ico) ico.textContent = "🐣";
+      const btn = slot.querySelector(".hatch-btn"); if (btn) btn.style.display = "";
+    }
+  }
+}
+setInterval(updateEggTimers, 1000);
 function pokeBoxHTML(k){
   const eggs = k.pokeEggs || [];
   const full = eggs.length >= POKE_RULE.egg.max;
@@ -1609,11 +1656,11 @@ function pokeBoxHTML(k){
       <div class="shop">
         <span class="shop-ico egg">🥚</span>
         <span class="shop-name">몬스터 알</span>
-        <span class="shop-sub">퀘스트로 ${POKE_RULE.egg.need}P 모으면 부화</span>
+        <span class="shop-sub">${Math.round(POKE_RULE.egg.hatchMs / 60000)}분 뒤 부화</span>
         <button class="shop-btn egg" data-act="buyEgg" ${k.points < POKE_RULE.egg.cost || full ? "disabled" : ""}>${POKE_RULE.egg.cost}P</button>
       </div>
     </div>
-    ${full && !eggs.every(e=>e.p >= POKE_RULE.egg.need) ? `<div class="incub-head" style="margin-top:8px">알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요</div>` : ""}
+    ${full && !eggs.every(eggReady) ? `<div class="incub-head" style="margin-top:8px">알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요</div>` : ""}
     ${eggSectionHTML(k)}
     <div class="dex-wrap">
       <div class="dex-head"><span class="t">📖 모은 친구들</span><span class="n">${pokeCount(k)} / ${POKEMON.length}</span></div>
@@ -1653,9 +1700,6 @@ function pickPokemon(rareChance){
   const pool = POKEMON.filter(p => p.r === (isRare ? "rare" : "common"));
   return pool[Math.floor(Math.random() * pool.length)];
 }
-function growEggs(k, gain){
-  for (const e of (k.pokeEggs || [])) e.p = Math.min(POKE_RULE.egg.need, numOr(e.p, 0) + gain);
-}
 function givePokemon(k, pk){
   const have = (k.pokemon && k.pokemon[pk.id]) || 0;
   k.pokemon = k.pokemon || {};
@@ -1671,7 +1715,6 @@ function maybeDailyBonus(k){
   if (k.bonusDate === today) return false;
   k.bonusDate = today;
   k.points = Math.max(0, numOr(k.points, 0) + POKE_RULE.bonusP);
-  growEggs(k, POKE_RULE.bonusP);
   k._bonus = true;
   setTimeout(()=>{ k._bonus = false; if (!k._reveal) renderQuests(); }, 2800);
   return true;
@@ -1690,18 +1733,19 @@ function buyEgg(key){
   if (numOr(k.points, 0) < POKE_RULE.egg.cost) return;
   const eggs = k.pokeEggs = k.pokeEggs || [];
   if (eggs.length >= POKE_RULE.egg.max){
-    alert(`알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요!\n먼저 품고 있는 알을 ${POKE_RULE.egg.need}P까지 키워서 부화시켜 주세요 🥚`);
+    alert(`알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요!\n먼저 품고 있는 알이 부화하기를 기다려 주세요 🥚`);
     return;
   }
   k.points = numOr(k.points, 0) - POKE_RULE.egg.cost;
-  eggs.push({ id: uid(), p: 0 });
+  const now = Date.now();
+  eggs.push({ id: uid(), boughtAt: now, hatchAt: now + POKE_RULE.egg.hatchMs });
   save(); renderQuests();
 }
 function hatchEgg(key, eggId){
   const k = state.kids[key]; if (!k) return;
   const idx = (k.pokeEggs || []).findIndex(e => e.id === eggId);
   if (idx < 0) return;
-  if (numOr(k.pokeEggs[idx].p, 0) < POKE_RULE.egg.need) return;
+  if (!eggReady(k.pokeEggs[idx])) return;   // 아직 30분이 안 지났으면 부화할 수 없어요
   k.pokeEggs.splice(idx, 1);
   const pk = pickPokemon(POKE_RULE.egg.rareChance);
   const res = givePokemon(k, pk);
@@ -1727,7 +1771,6 @@ function toggleQuest(key, qid, checked){
     k.xp += q.p;
     /* 퀘스트 하나 = 그 퀘스트의 점수(q.p)만큼 포인트도 함께 (5점 퀘스트 = +5P) */
     k.points = Math.max(0, numOr(k.points, 0) + q.p);
-    growEggs(k, q.p);
     while (k.xp >= 100){
       k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
       k._celebrate = true;
@@ -1737,9 +1780,9 @@ function toggleQuest(key, qid, checked){
   } else {
     k.totalXp = Math.max(0, getTotalXp(k) - q.p);
     k.xp = Math.max(0, k.xp - q.p);
-    /* 체크를 풀면 받았던 포인트·알 진행도도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요) */
+    /* 체크를 풀면 받았던 포인트도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요)
+       알은 시간으로 부화하므로 퀘스트 체크와 상관없습니다 */
     k.points = Math.max(0, numOr(k.points, 0) - q.p);
-    for (const e of (k.pokeEggs || [])) e.p = Math.max(0, numOr(e.p, 0) - q.p);
   }
   save(); renderAll();
 }
