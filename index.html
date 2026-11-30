@@ -468,6 +468,29 @@
     #clock{font-size:13px;}
     .brand h1{font-size:17px;}
   }
+  /* ---------- 폰 화면 (아이폰 세로) : 버튼이 화면 밖으로 밀리지 않게 ---------- */
+  @media (max-width:430px){
+    main{padding:12px; gap:14px;}
+    .card{padding:13px;}
+    .quest{flex-wrap:wrap; gap:6px 7px; padding:10px;}
+    .quest .qt{flex:1 1 auto; min-width:0;}
+    .quest .pts{margin-left:auto;}
+    .quest .mv-pair, .wish .mv-pair{flex-direction:row; gap:3px;}
+    .mv{width:28px; height:26px; font-size:10px;}
+    .del-x{align-self:center; padding:4px 5px;}
+    .q-add{gap:6px;}
+    .q-add input[type=text]{flex:1 1 90px; min-width:0;}
+    .q-add select{flex:0 0 auto; padding:9px 6px; font-size:12.5px;}
+    .add-btn{width:42px; flex:0 0 42px;}
+    .add-form .row{gap:6px;}
+    .wish{flex-wrap:wrap; gap:6px 7px; padding:10px;}
+    .wish .body{flex:1 1 auto; min-width:0;}
+    .wish .who{margin-left:auto;}
+    .wish-filters{flex-wrap:wrap;}
+    .kid-id .sub{gap:5px;}
+    .shop-sub{font-size:10px; line-height:1.2;}
+    .shop-btn{padding:6px 11px; font-size:11.5px;}
+  }
 </style>
 </head>
 <body>
@@ -1203,8 +1226,8 @@ function renderQuests(){
       <div class="q-add">
         <input type="text" placeholder="퀘스트 추가" data-qnew aria-label="새 퀘스트">
         <select data-qpts aria-label="점수 선택">
-          <option value="10">+10</option><option value="15">+15</option>
-          <option value="20" selected>+20</option><option value="30">+30</option>
+          <option value="5">+5</option><option value="10" selected>+10</option>
+          <option value="15">+15</option><option value="20">+20</option>
         </select>
         <button class="add-btn" data-act="addQuest" aria-label="퀘스트 추가">+</button>
       </div>
