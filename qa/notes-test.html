@@ -682,7 +682,7 @@ const DEFAULT_STATE = () => ({
   ],
   kids: {
     stella: {
-      name:"라희", cls:"Stella · Y5A", avatar:0, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
+      name:"라희", cls:"Stella", avatar:0, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
       points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
         { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:5, done:false },
@@ -697,7 +697,7 @@ const DEFAULT_STATE = () => ({
       ]
     },
     ella: {
-      name:"라은", cls:"Ella · FS3 Jaguars", avatar:1, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
+      name:"라은", cls:"Ella", avatar:1, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
       points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
         { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:5, done:false },
@@ -712,7 +712,7 @@ const DEFAULT_STATE = () => ({
       ]
     }
   },
-  notes: [{"id": "qa01", "t": "오늘 저녁은 김치찌개 🍲", "who": "엄마", "ts": 1796041474480}, {"id": "qa02", "t": "피아노 숙제 다 했어요!", "who": "라희", "ts": 1796039254480}, {"id": "qa03", "t": "그림 그린 거 봐 주세요 🎨", "who": "라은", "ts": 1796037034480}, {"id": "qa04", "t": "내일 물통 꼭 챙기기", "who": "엄마", "ts": 1796034814480}, {"id": "qa05", "t": "주말에 수영장 가고 싶어요", "who": "라희", "ts": 1796032594480}, {"id": "qa06", "t": "엄마 사랑해요 ❤️", "who": "라은", "ts": 1796030374480}, {"id": "qa07", "t": "라은 머리 묶는 연습 중", "who": "엄마", "ts": 1796028154480}, {"id": "qa08", "t": "이번 주 금요일 친구 집에서 놀아도 돼요?", "who": "라희", "ts": 1796025934480}, {"id": "qa09", "t": "젤리 하나만요 🍬", "who": "라은", "ts": 1796023714480}, {"id": "qa10", "t": "다들 오늘 정말 잘했어 👍", "who": "엄마", "ts": 1796021494480}, {"id": "qa11", "t": "내일 아침 7시에 깨워 주세요", "who": "라희", "ts": 1796019274480}, {"id": "qa12", "t": "인형 어디 갔어요? 🧸", "who": "라은", "ts": 1796017054480}],
+  notes: [{"id": "qa01", "t": "오늘 저녁은 김치찌개 🍲", "who": "엄마", "ts": 1796041538759}, {"id": "qa02", "t": "피아노 숙제 다 했어요!", "who": "라희", "ts": 1796039318759}, {"id": "qa03", "t": "그림 그린 거 봐 주세요 🎨", "who": "라은", "ts": 1796037098759}, {"id": "qa04", "t": "내일 물통 꼭 챙기기", "who": "엄마", "ts": 1796034878759}, {"id": "qa05", "t": "주말에 수영장 가고 싶어요", "who": "라희", "ts": 1796032658759}, {"id": "qa06", "t": "엄마 사랑해요 ❤️", "who": "라은", "ts": 1796030438759}, {"id": "qa07", "t": "라은 머리 묶는 연습 중", "who": "엄마", "ts": 1796028218759}, {"id": "qa08", "t": "이번 주 금요일 친구 집에서 놀아도 돼요?", "who": "라희", "ts": 1796025998759}, {"id": "qa09", "t": "젤리 하나만요 🍬", "who": "라은", "ts": 1796023778759}, {"id": "qa10", "t": "다들 오늘 정말 잘했어 👍", "who": "엄마", "ts": 1796021558759}, {"id": "qa11", "t": "내일 아침 7시에 깨워 주세요", "who": "라희", "ts": 1796019338759}, {"id": "qa12", "t": "인형 어디 갔어요? 🧸", "who": "라은", "ts": 1796017118759}],
   wish: []
 });
 
@@ -1229,6 +1229,11 @@ document.getElementById("ddayAdd").onclick = ()=>{
 };
 
 /* ---------- 퀘스트 카드 ---------- */
+/* 이름 옆 영문 이름 — 예전 데이터에 "Stella · Y5A"처럼 반까지 들어 있어도
+   영문 이름만(Stella / Ella) 보이게 잘라 씁니다. */
+function clsLabel(cls){
+  return String(cls == null ? "" : cls).split("·")[0].replace(/\s+/g, " ").trim();
+}
 function kidProgress(k){
   const total = k.quests.length, done = k.quests.filter(q=>q.done).length;
   return {total, done};
@@ -1270,7 +1275,7 @@ function renderQuests(){
         <div class="kid-id">
           <div class="name-row">
             <span class="name">${esc(k.name)}</span>
-            <span class="cls">${esc(k.cls)}</span>
+            ${clsLabel(k.cls) ? `<span class="cls">${esc(clsLabel(k.cls))}</span>` : ""}
           </div>
           <div class="sub">
             <span class="lv">Lv.${k.lv}</span>
