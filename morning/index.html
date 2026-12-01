@@ -13,7 +13,7 @@
     --green:#3fbf6f; --green-soft:#e9f9ef;
     --blue:#7cc8f5; --sky-1:#cfeeff; --sky-2:#bfe6f7;
     --grass:#8fd694;
-    --illu: clamp(64px, 13vh, 112px);
+    --illu: clamp(66px, 15vh, 126px);
     --radius:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -199,7 +199,7 @@
     padding:1px 7px; border-radius:999px; white-space:nowrap; display:none;
     box-shadow:0 1px 4px rgba(180,150,20,.3); z-index:2;
   }
-  .card .illu{height:var(--illu); width:100%; display:flex; align-items:center; justify-content:center; margin-top:10px;}
+  .card .illu{height:var(--illu); width:100%; display:flex; align-items:center; justify-content:center; margin-top:12px;}
   .card .illu img{max-height:100%; max-width:100%; object-fit:contain; display:block;}
   .card .label{
     font-size:11.5px; font-weight:800; color:#4c5570; line-height:1.15;
@@ -240,7 +240,7 @@
     .tip{max-width:none; flex:1 1 auto;}
   }
   @media (max-width: 760px){
-    :root{ --illu: clamp(46px, 7.4vh, 64px); }
+    :root{ --illu: clamp(48px, 8.6vh, 72px); }
     .app{padding:0 8px 8px; overflow-x:hidden;}
     .topbar{flex-wrap:wrap; row-gap:4px; font-size:10.5px; gap:5px; padding:6px 0 4px;}
     .topbar .tb-hide{display:none;}
@@ -284,7 +284,7 @@
     .card .num{width:13px; height:13px; font-size:8px; top:3px; left:3px;}
     .card .buddy{width:17px; height:17px; top:2px; right:2px;}
     .card .pill{font-size:7px; padding:0 4px; top:16px; left:3px;}
-    .card .illu{margin-top:6px;}
+    .card .illu{margin-top:9px;}
     .card .label{font-size:8.8px; line-height:1.1; letter-spacing:-.4px;}
     .card .check{width:16px; height:16px; font-size:10px;}
   }
