@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#bfe6ff">
-<title>야옹이 모닝 · 라라랜드</title>
+<title>냥모닝 · 라라랜드</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 43 L27 14 L48 29 Z' fill='%23FFE7A8' stroke='%23E3BB66' stroke-width='4'/%3E%3Cpath d='M76 43 L73 14 L52 29 Z' fill='%23FFE7A8' stroke='%23E3BB66' stroke-width='4'/%3E%3Cellipse cx='50' cy='58' rx='31' ry='28' fill='%23FFE7A8' stroke='%23E3BB66' stroke-width='4'/%3E%3Ccircle cx='39' cy='57' r='5' fill='%234A4458'/%3E%3Ccircle cx='61' cy='57' r='5' fill='%234A4458'/%3E%3Cpath d='M47 65 h6 l-3 3 z' fill='%23F0839C'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -48,6 +48,7 @@
   .tb-btn{font-size:11.5px; font-weight:800; color:#556; background:#fff; border:1px solid var(--line);
           padding:4px 10px; border-radius:999px; box-shadow:0 1px 3px rgba(80,100,150,.08);}
   .tb-btn:active{transform:scale(.96);}
+  .rf-short{display:none;}
 
   /* ================= banner ================= */
   .banner{
@@ -69,11 +70,11 @@
   .brand-badge .txt b{font-size:14.5px; letter-spacing:-.3px; color:#3b4a6b;}
   .brand-badge .txt span{font-size:9.5px; font-weight:700; color:#7f93ad; letter-spacing:.2px;}
 
-  .clockwrap{flex:1 1 auto; text-align:center; min-width:0; z-index:3;}
-  .bkk-date{font-size:12px; font-weight:800; color:#4d5f80; letter-spacing:.2px;}
+  .clockwrap{flex:1 1 auto; display:flex; align-items:baseline; justify-content:center; gap:9px; min-width:0; z-index:3;}
+  .bkk-date{font-size:12px; font-weight:800; color:#4d5f80; letter-spacing:.2px; white-space:nowrap;}
   .big-clock{
     display:flex; align-items:baseline; justify-content:center; gap:6px;
-    font-weight:700; line-height:1; margin-top:1px;
+    font-weight:700; line-height:1; margin-top:0;
   }
   .big-clock .ampm{
     font-size:12px; font-weight:800; color:#5b6d8c; letter-spacing:.5px;
@@ -285,8 +286,11 @@
     .brand-badge .txt b{font-size:11.5px;}
     .brand-badge .txt span{display:none;}
     .bkk-date{font-size:10.5px;}
-    .big-clock .digits{font-size:28px; -webkit-text-stroke:1.2px #fdfeff;}
+    .clockwrap{gap:6px;}
+    .big-clock .digits{font-size:24px; -webkit-text-stroke:1.2px #fdfeff;}
     .big-clock .ampm{font-size:10px;}
+    .rf-long{display:none;}
+    .rf-short{display:inline;}
     .weather{gap:5px; padding:4px 6px;}
     .wx-temp{font-size:16px;}
     .wx-ico{font-size:15px;}
@@ -337,13 +341,13 @@
   <div class="topbar">
     <span class="tb-brand" id="tbBrand">
       <span class="tb-cat" style="width:16px;height:16px;display:block" id="tbCat"></span>
-      야옹이 모닝
+      냥모닝
     </span>
     <span class="tb-sep">·</span>
     <a class="tb-link" href="../">← 라라랜드 대시보드</a>
     <span class="tb-right">
       <span class="chip" id="syncChip"><span class="dot"></span><span id="syncText">연결 중…</span></span>
-      <button class="tb-btn tb-hide" id="refreshBtn">↻ 새로고침</button>
+      <button class="tb-btn" id="refreshBtn" aria-label="새로고침"><span class="rf-short">↻</span><span class="rf-long">↻ 새로고침</span></button>
       <button class="tb-btn" id="resetBtn">오늘 초기화</button>
     </span>
   </div>
@@ -354,7 +358,7 @@
     <span class="paw" style="right:23%; bottom:14px;">🐾</span>
     <div class="brand-badge">
       <span class="catface" id="brandCat"></span>
-      <span class="txt"><b>야옹이 모닝</b><span>라희 · 라은 아침 준비</span></span>
+      <span class="txt"><b>냥모닝</b><span>라희 · 라은 아침 준비</span></span>
     </div>
 
     <div class="clockwrap">
@@ -394,7 +398,7 @@
           <div class="bar"><div class="fill" id="fill-stella"></div></div>
           <span class="bubble" id="bub-stella">라희, 같이 준비하자!</span>
           <div class="runner" id="run-stella">
-            <img id="rimg-stella" alt="달려가는 고양이" src="assets/cat-run.png">
+            <img id="rimg-stella" alt="라희 달려가는 고양이" src="assets/stella-cat-run.png">
           </div>
         </div>
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
@@ -415,7 +419,7 @@
           <div class="bar"><div class="fill" id="fill-ella"></div></div>
           <span class="bubble" id="bub-ella">라은, 같이 준비하자!</span>
           <div class="runner" id="run-ella">
-            <img id="rimg-ella" alt="달려가는 고양이" src="assets/cat-run.png">
+            <img id="rimg-ella" alt="라은 달려가는 고양이" src="assets/ella-cat-run.png">
           </div>
         </div>
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
@@ -442,8 +446,10 @@ const SYNC_PATH = "lalaland-morning";
 
 const KIDS = [
   { key:"stella", name:"라희", en:"Stella",
+    catRun:"assets/stella-cat-run.png", catSalute:"assets/stella-cat-salute.png",
     buddies:["cheese","calico","strawberry","tuxedo","snow"] },
   { key:"ella",   name:"라은", en:"Ella",
+    catRun:"assets/ella-cat-run.png", catSalute:"assets/ella-cat-salute.png",
     buddies:["peach","matcha","soda","starry","lavender"] }
 ];
 const STEP_LABELS = ["기분 좋게 일어나기", "옷 입기", "아침 먹기", "양치하기", "로션 바르고 양말 신기"];
@@ -549,10 +555,11 @@ function renderKid(kid){
   runner.style.left = left + "%";
   runner.classList.toggle("done", finished);
   const rimg = document.getElementById("rimg-" + kid.key);
-  const wantSrc = finished ? "assets/cat-salute.png" : "assets/cat-run.png";
+  const wantSrc = finished ? kid.catSalute : kid.catRun;
   if (!rimg.getAttribute("src").endsWith(wantSrc)){
     rimg.src = wantSrc;
-    rimg.alt = finished ? "씩씩하게 경례하는 고양이" : "달려가는 고양이";
+    if (finished) rimg.alt = "씩씩하게 경례하는 고양이";
+    else rimg.alt = `${kid.name} 달려가는 고양이`;
   }
 
   const bub = document.getElementById("bub-" + kid.key);
@@ -831,7 +838,11 @@ function init(){
   loadWeather();
   setInterval(loadWeather, 15 * 60 * 1000);
 
-  document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
+  document.getElementById("refreshBtn").addEventListener("click", () => {
+    const u = new URL(location.href);
+    u.searchParams.set("r", Date.now().toString());
+    location.replace(u.toString());
+  });
   document.getElementById("resetBtn").addEventListener("click", () => {
     if (!confirm("라희·라은 오늘 준비를 모두 처음으로 되돌릴까요?")) return;
     for (const k of KIDS) state.kids[k.key].steps = emptySteps();
