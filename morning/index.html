@@ -20,6 +20,7 @@
   html,body{margin:0; height:100%;}
   body{
     color:var(--ink);
+    overflow-x:hidden;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
     background:
       radial-gradient(circle at 12% -10%, #ffffff 0%, rgba(255,255,255,0) 45%),
@@ -164,10 +165,10 @@
   }
   .pika img{height:30px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,60,.28));}
   .bubble{
-    position:absolute; bottom:17px; left:0;
+    position:absolute; bottom:1px; left:0;
     background:#fff; border:2px solid #ffd84d; color:#7a5b00;
     font-size:10.5px; font-weight:800; white-space:nowrap;
-    padding:2px 8px; border-radius:999px;
+    padding:1px 8px; border-radius:999px;
     box-shadow:0 2px 6px rgba(160,140,40,.18); z-index:2;
     transition:left .45s cubic-bezier(.3,.9,.4,1), right .45s cubic-bezier(.3,.9,.4,1);
   }
@@ -240,36 +241,42 @@
   }
   @media (max-width: 760px){
     :root{ --illu: clamp(46px, 7.4vh, 64px); }
-    .app{padding:0 8px 8px;}
-    .topbar{font-size:11px; gap:6px; padding:6px 0 4px;}
+    .app{padding:0 8px 8px; overflow-x:hidden;}
+    .topbar{flex-wrap:wrap; row-gap:4px; font-size:10.5px; gap:5px; padding:6px 0 4px;}
     .topbar .tb-hide{display:none;}
+    .tb-sep{display:none;}
+    .tb-right{margin-left:auto; gap:4px;}
+    .chip{font-size:9.5px; padding:3px 7px;}
+    .tb-btn{font-size:10px; padding:3px 8px;}
     .banner{border-radius:15px; row-gap:6px;}
     .brand-badge .ball{width:26px; height:26px;}
     .brand-badge .txt b{font-size:11.5px;}
     .brand-badge .txt span{display:none;}
     .bkk-date{font-size:10.5px;}
-    .big-clock .digits{font-size:30px; -webkit-text-stroke:1.2px #fdfeff;}
+    .big-clock .digits{font-size:28px; -webkit-text-stroke:1.2px #fdfeff;}
     .big-clock .ampm{font-size:10px;}
-    .weather{gap:5px;}
+    .weather{gap:5px; padding:4px 6px;}
     .wx-temp{font-size:16px;}
     .wx-ico{font-size:15px;}
     .wx-meta{display:none;}
-    .slot{min-width:29px; padding:2px 3px;}
-    .slot span{font-size:7.5px;} .slot b{font-size:9.5px;} .slot em{font-size:7px;}
-    .tip{font-size:8.5px; padding:3px 6px;}
+    .aqi{font-size:8px; padding:2px 4px;}
+    .slot{min-width:27px; padding:2px 2px;}
+    .slot span{font-size:7px;} .slot b{font-size:9px;} .slot em{font-size:6.5px;}
+    .tip{font-size:8px; padding:3px 5px;}
     main{gap:6px; padding-top:6px;}
     .kid{padding:6px 7px 7px; border-radius:14px;}
-    .kid-name{font-size:12px; padding:2px 8px;}
+    .kid-head{gap:5px;}
+    .kid-name{font-size:11.5px; padding:2px 8px;}
     .kid-name em{font-size:8.5px;}
-    .cd-label{font-size:9px;}
-    .cd-big{font-size:15px;}
-    .kid-count{font-size:9px; padding:2px 7px;}
+    .cd-label{display:none;}
+    .cd-big{font-size:13px; letter-spacing:-.5px;}
+    .kid-count{font-size:8.5px; padding:2px 6px;}
     .track{height:38px; gap:5px;}
     .barwrap{height:12px;}
     .bar{height:12px;}
     .pika{bottom:10px;}
     .pika img{height:23px;}
-    .bubble{font-size:8.5px; padding:1px 5px; bottom:13px; border-width:1.5px;}
+    .bubble{font-size:8px; padding:0 5px; bottom:0; border-width:1.5px;}
     .school .em{font-size:14px;}
     .school em{font-size:7.5px;}
     .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
