@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#bfe6ff">
+<title>아침 등교 준비 · 포켓몬 월드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23222' stroke-width='2'/%3E%3Cpath d='M2 16h28' stroke='%23222' stroke-width='2'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23ee6a5f'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23fff' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#3f415c; --ink-soft:#8286a3; --line:#e6e6f2;
+    --gold:#f7b500; --gold-soft:#fff2c2;
+    --green:#3fbf6f; --green-soft:#e9f9ef;
+    --blue:#7cc8f5; --sky-1:#cfeeff; --sky-2:#bfe6f7;
+    --grass:#8fd694;
+    --illu: clamp(58px, 10vh, 92px);
+    --radius:16px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; height:100%;}
+  body{
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:
+      radial-gradient(circle at 12% -10%, #ffffff 0%, rgba(255,255,255,0) 45%),
+      linear-gradient(160deg,#eaf7ff 0%, #e6f4ff 40%, #f0fbf2 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit; color:inherit; cursor:pointer; border:none; background:none;}
+
+  .app{max-width:1500px; margin:0 auto; padding:0 12px 10px; display:flex; flex-direction:column; min-height:100%;}
+
+  /* ================= top bar ================= */
+  .topbar{
+    display:flex; align-items:center; gap:8px; padding:7px 2px 6px;
+    font-size:12px; font-weight:700; color:#5a6b86; white-space:nowrap;
+  }
+  .tb-brand{display:flex; align-items:center; gap:5px; color:#37426b;}
+  .tb-brand svg{width:14px; height:14px; display:block;}
+  .tb-sep{color:#c8d2e2;}
+  .tb-link{color:#4a7ec9; text-decoration:none; background:#eaf3ff; padding:4px 9px; border-radius:999px;}
+  .tb-link:hover{background:#ddecff;}
+  .tb-right{margin-left:auto; display:flex; align-items:center; gap:6px;}
+  .chip{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#7b839c;
+        background:#f0f3fa; border-radius:999px; padding:4px 9px;}
+  .chip .dot{width:7px; height:7px; border-radius:50%; background:#b9c0d2;}
+  .chip.on{background:#e6f8ee; color:#1c7a51;} .chip.on .dot{background:#2fb871;}
+  .chip.err{background:#fdeaea; color:#b23a3a;} .chip.err .dot{background:#e05252;}
+  .tb-btn{font-size:11.5px; font-weight:800; color:#556; background:#fff; border:1px solid var(--line);
+          padding:4px 10px; border-radius:999px; box-shadow:0 1px 3px rgba(80,100,150,.08);}
+  .tb-btn:active{transform:scale(.96);}
+
+  /* ================= banner ================= */
+  .banner{
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; gap:12px;
+    padding:8px 14px; border-radius:18px;
+    background:linear-gradient(180deg,#d7f1ff 0%, #c3e7fb 55%, #b6e2f6 100%);
+    border:2px solid #eef9ff;
+    box-shadow:0 6px 18px rgba(90,140,190,.18), inset 0 -22px 0 -8px rgba(143,214,148,.55);
+  }
+  .banner::after{ /* grass strip */
+    content:""; position:absolute; left:0; right:0; bottom:0; height:9px;
+    background:linear-gradient(180deg,#a6e0a1,#79c97f);
+  }
+  .brand-badge{display:flex; align-items:center; gap:8px; flex:0 0 auto;}
+  .brand-badge .ball{width:34px; height:34px; flex:0 0 auto; filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));}
+  .brand-badge .txt{display:flex; flex-direction:column; line-height:1.12;}
+  .brand-badge .txt b{font-size:14px; letter-spacing:-.3px; color:#3b4a6b;}
+  .brand-badge .txt span{font-size:9.5px; font-weight:700; color:#7f93ad; letter-spacing:.3px;}
+
+  .clockwrap{flex:1 1 auto; text-align:center; min-width:0;}
+  .bkk-date{font-size:12px; font-weight:800; color:#4d5f80; letter-spacing:.2px;}
+  .big-clock{
+    display:flex; align-items:baseline; justify-content:center; gap:6px;
+    font-family:"Courier New",ui-monospace,"SFMono-Regular",monospace;
+    font-weight:700; line-height:1; margin-top:1px;
+  }
+  .big-clock .ampm{
+    font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;
+    font-size:12px; font-weight:800; color:#5b6d8c; letter-spacing:.5px;
+  }
+  .big-clock .digits{
+    font-size:clamp(30px, 5.4vh, 46px); letter-spacing:2px; color:#2f3c5c;
+    text-shadow:0 2px 0 #fff, 0 0 0 #fff;
+    -webkit-text-stroke:1.6px #fdfeff;
+    paint-order:stroke fill;
+  }
+
+  /* ---- weather ---- */
+  .weather{
+    flex:0 0 auto; display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,.82); border:1.5px solid #fff;
+    border-radius:14px; padding:6px 9px;
+    box-shadow:0 3px 10px rgba(90,140,190,.14);
+    max-width:100%;
+  }
+  .wx-top{display:flex; align-items:center; gap:7px;}
+  .aqi{font-size:9.5px; font-weight:800; border-radius:8px; padding:3px 6px; text-align:center; line-height:1.15; white-space:nowrap;}
+  .aqi.good{background:#d9f7e4; color:#177a4a;}
+  .aqi.normal{background:#e4f4ff; color:#2670a8;}
+  .aqi.bad{background:#ffe6d6; color:#b8541f;}
+  .aqi.verybad{background:#ffdede; color:#b03030;}
+  .wx-ico{font-size:18px; line-height:1;}
+  .wx-temp{font-size:20px; font-weight:900; letter-spacing:-.5px; color:#2f3c5c;}
+  .wx-meta{display:flex; flex-direction:column; line-height:1.2; font-size:9.5px; font-weight:700; color:#77859e;}
+  .wx-meta b{color:#4e5c78; font-size:10.5px;}
+  .slots{display:flex; gap:3px;}
+  .slot{display:flex; flex-direction:column; align-items:center; gap:1px; background:#f4f9ff;
+        border-radius:8px; padding:3px 4px; min-width:36px;}
+  .slot span{font-size:8.5px; font-weight:800; color:#8393ad;}
+  .slot b{font-size:10.5px; font-weight:800; color:#3b4a6b;}
+  .slot em{font-size:8px; font-style:normal; font-weight:700; color:#5b9bd5;}
+  .tip{font-size:9.5px; font-weight:800; color:#4a6fa5; background:#eef7ff; border-radius:8px;
+       padding:4px 7px; max-width:150px; line-height:1.2;}
+  .tip:empty{display:none;}
+
+  /* ================= kid section ================= */
+  main{display:flex; flex-direction:column; gap:8px; padding-top:8px; flex:1 1 auto;}
+  .kid{
+    background:rgba(255,255,255,.92);
+    border:2px solid #eaf3ea;
+    border-radius:var(--radius);
+    padding:7px 10px 8px;
+    box-shadow:0 4px 14px rgba(90,120,160,.10);
+  }
+  .kid[data-kid="ella"]{border-color:#eaf0fb;}
+  .kid-head{display:flex; align-items:center; gap:8px; min-width:0;}
+  .kid-name{
+    flex:0 0 auto; font-size:14px; font-weight:900; color:#fff; letter-spacing:-.2px;
+    background:linear-gradient(135deg,#ffb64d,#ff8f5e);
+    padding:3px 11px; border-radius:999px; box-shadow:0 2px 6px rgba(255,150,80,.35);
+  }
+  .kid[data-kid="ella"] .kid-name{background:linear-gradient(135deg,#8ecbf7,#6fa8ef); box-shadow:0 2px 6px rgba(110,160,240,.35);}
+  .kid-name em{font-style:normal; font-size:10px; font-weight:800; opacity:.85; margin-left:2px;}
+  .cd-label{font-size:10.5px; font-weight:800; color:#8b93ab; white-space:nowrap;}
+  .cd-big{font-size:clamp(17px, 2.6vh, 23px); font-weight:900; color:#2f8f5b; letter-spacing:-.6px; white-space:nowrap;}
+  .cd-big.late{color:#e07b3c;}
+  .kid-count{margin-left:auto; font-size:10.5px; font-weight:800; color:#8b93ab; background:#f4f7fb;
+             border-radius:999px; padding:3px 9px; white-space:nowrap;}
+
+  /* ---- progress track ---- */
+  .track{position:relative; display:flex; align-items:flex-end; gap:7px; height:44px; margin-top:2px;}
+  .bar{
+    flex:1 1 auto; position:relative; height:15px; border-radius:999px;
+    background:linear-gradient(180deg,#e7edf4,#dbe4ee);
+    box-shadow:inset 0 2px 4px rgba(80,110,150,.14);
+    overflow:hidden;
+  }
+  .fill{
+    position:absolute; inset:0 auto 0 0; width:0%;
+    background:linear-gradient(180deg,#7be08f 0%, #3fbf6f 55%, #2ea75c 100%);
+    border-radius:999px; transition:width .45s cubic-bezier(.3,.9,.4,1);
+  }
+  .fill::after{
+    content:""; position:absolute; inset:0; border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);
+  }
+  .pika{
+    position:absolute; bottom:8px; left:0; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center;
+    transition:left .45s cubic-bezier(.3,.9,.4,1);
+    pointer-events:none; z-index:3;
+  }
+  .pika img{height:30px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,60,.28));}
+  .bubble{
+    position:absolute; bottom:31px; left:50%; transform:translateX(-50%);
+    background:#fff; border:2px solid #ffd84d; color:#7a5b00;
+    font-size:10.5px; font-weight:800; white-space:nowrap;
+    padding:2px 8px; border-radius:999px;
+    box-shadow:0 2px 6px rgba(160,140,40,.18);
+  }
+  .pika .bubble{position:absolute;}
+  .school{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; line-height:1; padding-bottom:1px;}
+  .school .em{font-size:17px;}
+  .school em{font-style:normal; font-size:8.5px; font-weight:800; color:#8b93ab; margin-top:2px; white-space:nowrap;}
+
+  /* ---- cards ---- */
+  .cards{display:grid; grid-template-columns:repeat(5,1fr); gap:7px; margin-top:5px;}
+  .card{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:2px;
+    background:#fff; border:2px solid #e9ecf5; border-radius:13px;
+    padding:5px 5px 4px; text-align:center;
+    box-shadow:0 2px 6px rgba(90,110,160,.07);
+    transition:transform .12s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .card:active{transform:scale(.975);}
+  .card .num{
+    position:absolute; top:4px; left:5px; width:16px; height:16px; border-radius:50%;
+    background:#eef3fb; color:#6a7f9f; font-size:9.5px; font-weight:900;
+    display:grid; place-items:center; line-height:1;
+  }
+  .card .buddy{position:absolute; top:2px; right:3px; width:24px; height:24px; display:none;}
+  .card .buddy img{width:100%; height:100%; object-fit:contain;}
+  .card .pill{
+    position:absolute; top:21px; left:5px;
+    background:#ffe066; color:#7a5b00; font-size:8.5px; font-weight:900;
+    padding:1px 7px; border-radius:999px; white-space:nowrap; display:none;
+    box-shadow:0 1px 4px rgba(180,150,20,.3); z-index:2;
+  }
+  .card .illu{height:var(--illu); width:100%; display:flex; align-items:center; justify-content:center; margin-top:10px;}
+  .card .illu img{max-height:100%; max-width:100%; object-fit:contain; display:block;}
+  .card .label{
+    font-size:11.5px; font-weight:800; color:#4c5570; line-height:1.15;
+    letter-spacing:-.3px; word-break:keep-all; margin-top:1px;
+  }
+  .card .check{
+    position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%;
+    background:linear-gradient(135deg,#54d98c,#2fb46b); color:#fff; font-size:12px; font-weight:900;
+    display:none; place-items:center; box-shadow:0 2px 5px rgba(47,180,107,.45); z-index:2;
+  }
+  .card.active{
+    border-color:var(--gold); background:linear-gradient(180deg,#fffdf3,#fffaf0);
+    box-shadow:0 0 0 3px var(--gold-soft), 0 5px 14px rgba(240,180,0,.22);
+  }
+  .card.active .pill{display:block;}
+  .card.active .buddy{display:block;}
+  .card.done{background:var(--green-soft); border-color:#a8e3bd;}
+  .card.done .illu img{opacity:.9;}
+  .card.done .label{color:#2b8c58;}
+  .card.done .check{display:grid;}
+  .card.pop{animation:pop .35s ease;}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+  .footnote{
+    text-align:center; font-size:9.5px; font-weight:700; color:#a3abbd; padding:6px 0 2px;
+  }
+
+  /* ================= responsive ================= */
+  @media (max-width: 1120px){
+    .tip{max-width:120px;}
+    .slot{min-width:32px;}
+  }
+  @media (max-width: 860px){
+    .banner{flex-wrap:wrap; gap:8px; padding:8px 10px;}
+    .brand-badge .txt b{font-size:13px;}
+    .clockwrap{order:2;}
+    .weather{order:3; width:100%; justify-content:space-between; gap:6px; padding:5px 7px;}
+    .tip{max-width:none; flex:1 1 auto;}
+  }
+  @media (max-width: 760px){
+    :root{ --illu: clamp(46px, 7.4vh, 64px); }
+    .app{padding:0 8px 8px;}
+    .topbar{font-size:11px; gap:6px; padding:6px 0 4px;}
+    .topbar .tb-hide{display:none;}
+    .banner{border-radius:15px; row-gap:6px;}
+    .brand-badge .ball{width:26px; height:26px;}
+    .brand-badge .txt b{font-size:11.5px;}
+    .brand-badge .txt span{display:none;}
+    .bkk-date{font-size:10.5px;}
+    .big-clock .digits{font-size:30px; -webkit-text-stroke:1.2px #fdfeff;}
+    .big-clock .ampm{font-size:10px;}
+    .weather{gap:5px;}
+    .wx-temp{font-size:16px;}
+    .wx-ico{font-size:15px;}
+    .wx-meta{display:none;}
+    .slot{min-width:29px; padding:2px 3px;}
+    .slot span{font-size:7.5px;} .slot b{font-size:9.5px;} .slot em{font-size:7px;}
+    .tip{font-size:8.5px; padding:3px 6px;}
+    main{gap:6px; padding-top:6px;}
+    .kid{padding:6px 7px 7px; border-radius:14px;}
+    .kid-name{font-size:12px; padding:2px 8px;}
+    .kid-name em{font-size:8.5px;}
+    .cd-label{font-size:9px;}
+    .cd-big{font-size:15px;}
+    .kid-count{font-size:9px; padding:2px 7px;}
+    .track{height:36px; gap:5px;}
+    .bar{height:12px;}
+    .pika img{height:23px;}
+    .bubble{font-size:8.5px; padding:1px 5px; bottom:24px; border-width:1.5px;}
+    .school .em{font-size:14px;}
+    .school em{font-size:7.5px;}
+    .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
+    .card{padding:4px 3px 3px; border-radius:11px; border-width:1.5px;}
+    .card .num{width:13px; height:13px; font-size:8px; top:3px; left:3px;}
+    .card .buddy{width:17px; height:17px; top:2px; right:2px;}
+    .card .pill{font-size:7px; padding:0 4px; top:16px; left:3px;}
+    .card .illu{margin-top:6px;}
+    .card .label{font-size:8.8px; line-height:1.1; letter-spacing:-.4px;}
+    .card .check{width:16px; height:16px; font-size:10px;}
+  }
+  @media (max-height: 640px){
+    :root{ --illu: 48px; }
+    .track{height:34px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== top bar ===== -->
+  <div class="topbar">
+    <span class="tb-brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#2f3c5c" stroke-width="2.4"/><path d="M2 16h28" stroke="#2f3c5c" stroke-width="2.4"/><path d="M3.2 16a12.8 12.8 0 0 1 25.6 0z" fill="#ee6a5f"/><circle cx="16" cy="16" r="4.4" fill="#fff" stroke="#2f3c5c" stroke-width="2.4"/></svg>
+      포켓몬 월드
+    </span>
+    <span class="tb-sep">·</span>
+    <a class="tb-link" href="../">← 라라랜드 대시보드</a>
+    <span class="tb-right">
+      <span class="chip" id="syncChip"><span class="dot"></span><span id="syncText">연결 중…</span></span>
+      <button class="tb-btn tb-hide" id="refreshBtn">↻ 새로고침</button>
+      <button class="tb-btn" id="resetBtn">오늘 초기화</button>
+    </span>
+  </div>
+
+  <!-- ===== banner ===== -->
+  <header class="banner">
+    <div class="brand-badge">
+      <svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#2f3c5c" stroke-width="2.2"/><path d="M2.3 16h27.4" stroke="#2f3c5c" stroke-width="2.2"/><path d="M3.3 16a12.7 12.7 0 0 1 25.4 0z" fill="#ee6a5f"/><circle cx="16" cy="16" r="4.4" fill="#fff" stroke="#2f3c5c" stroke-width="2.2"/></svg>
+      <span class="txt"><b>포켓몬 월드</b><span>아침 등교 준비</span></span>
+    </div>
+
+    <div class="clockwrap">
+      <div class="bkk-date" id="bkkDate">불러오는 중…</div>
+      <div class="big-clock"><span class="ampm" id="ampm">오전</span><span class="digits" id="digits">0:00</span></div>
+    </div>
+
+    <div class="weather" id="weather">
+      <div class="wx-top">
+        <span class="aqi normal" id="aqiPill">미세먼지<br>—</span>
+        <span class="wx-ico" id="wxIco">🌤️</span>
+        <span class="wx-temp" id="wxTemp">--°</span>
+        <span class="wx-meta">
+          <b id="wxCond">날씨 불러오는 중…</b>
+          <span id="wxHL">최고 --° · 최저 --°</span>
+          <span id="wxDust">미세 -- · 초미세 --</span>
+        </span>
+      </div>
+      <div class="slots" id="wxSlots"></div>
+      <div class="tip" id="wxTip"></div>
+    </div>
+  </header>
+
+  <!-- ===== kid sections ===== -->
+  <main>
+    <section class="kid" data-kid="stella">
+      <div class="kid-head">
+        <span class="kid-name">라희 <em>Stella</em></span>
+        <span class="cd-label">학교 출발까지</span>
+        <span class="cd-big" id="cd-stella">--</span>
+        <span class="kid-count" id="cnt-stella">0 / 5</span>
+      </div>
+      <div class="track">
+        <div class="bar"><div class="fill" id="fill-stella"></div></div>
+        <div class="pika" id="pika-stella">
+          <span class="bubble" id="bub-stella">라희, 같이 준비하자!</span>
+          <img id="pimg-stella" alt="피카츄"
+               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+        </div>
+        <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
+      </div>
+      <div class="cards" id="cards-stella"></div>
+    </section>
+
+    <section class="kid" data-kid="ella">
+      <div class="kid-head">
+        <span class="kid-name">라은 <em>Ella</em></span>
+        <span class="cd-label">학교 출발까지</span>
+        <span class="cd-big" id="cd-ella">--</span>
+        <span class="kid-count" id="cnt-ella">0 / 5</span>
+      </div>
+      <div class="track">
+        <div class="bar"><div class="fill" id="fill-ella"></div></div>
+        <div class="pika" id="pika-ella">
+          <span class="bubble" id="bub-ella">라은, 같이 준비하자!</span>
+          <img id="pimg-ella" alt="피카츄"
+               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+        </div>
+        <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
+      </div>
+      <div class="cards" id="cards-ella"></div>
+    </section>
+  </main>
+
+  <div class="footnote">카드를 누르면 하나씩 체크돼요 · 매일 자정에 새로 시작</div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   동기화 설정 — 기존 대시보드(/lalaland-dashboard)와 완전히 분리된 노드
+   ========================================================= */
+const FIREBASE_CONFIG = { databaseURL: "https://raraland-default-rtdb.firebaseio.com" };
+const SYNC_PATH = "lalaland-morning";
+
+const KIDS = [
+  { key:"stella", name:"라희", en:"Stella", buddy:1, buddyName:"이상해씨" },
+  { key:"ella",   name:"라은", en:"Ella",   buddy:133, buddyName:"이브이" }
+];
+const STEP_LABELS = ["기분 좋게 일어나기", "옷 입기", "아침 먹기", "양치하기", "로션 바르고 양말 신기"];
+const STEP_COUNT = STEP_LABELS.length;
+
+const SPRITE = n => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${n}.png`;
+const DEPART = { h:7, m:0 };   // 방콕 시간 오전 7:00 출발
+
+/* ---------- 방콕 시간 ---------- */
+function bkk(){
+  const f = new Intl.DateTimeFormat("en-GB", {
+    timeZone:"Asia/Bangkok", year:"numeric", month:"2-digit", day:"2-digit",
+    hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
+  });
+  const o = {};
+  for (const p of f.formatToParts(new Date())) o[p.type] = p.value;
+  return {
+    y:+o.year, mo:+o.month, d:+o.day, h:+o.hour, mi:+o.minute, s:+o.second,
+    date:`${o.year}-${o.month}-${o.day}`
+  };
+}
+const WEEK_KO = ["일","월","화","수","목","금","토"];
+function todayStr(){ return bkk().date; }
+
+/* ---------- 상태 ---------- */
+const LS_KEY = "lalaland-morning-v1";
+const emptySteps = () => Array.from({ length: STEP_COUNT }, () => false);
+function defaultState(){
+  return { lastDate: todayStr(), kids: { stella:{ steps:emptySteps() }, ella:{ steps:emptySteps() } } };
+}
+function normalize(raw){
+  const s = defaultState();
+  if (!raw || typeof raw !== "object") return s;
+  if (typeof raw.lastDate === "string") s.lastDate = raw.lastDate;
+  for (const k of KIDS){
+    const src = raw.kids && raw.kids[k.key] && raw.kids[k.key].steps;
+    if (Array.isArray(src)){
+      s.kids[k.key].steps = Array.from({ length: STEP_COUNT }, (_, i) => src[i] === true);
+    }
+  }
+  return s;
+}
+function cleanState(st){
+  const out = { lastDate: st.lastDate, kids:{} };
+  for (const k of KIDS) out.kids[k.key] = { steps: st.kids[k.key].steps.map(v => v === true) };
+  out.updatedAt = Date.now();
+  return out;
+}
+
+let state = defaultState();
+let cloudReady = false;
+
+function loadLocal(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) state = normalize(JSON.parse(raw));
+  }catch(e){}
+}
+function saveLocal(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(cleanState(state))); }catch(e){}
+}
+function save(){
+  saveLocal();
+  Sync.push();
+}
+
+/* ---------- 화면 그리기 ---------- */
+function cardHTML(kid, i){
+  const img = `assets/${kid.key}-step${i + 1}.png`;
+  return `<button class="card" data-kid="${kid.key}" data-i="${i}" aria-pressed="false" aria-label="${STEP_LABELS[i]}">
+      <span class="num">${i + 1}</span>
+      <span class="buddy"><img src="${SPRITE(kid.buddy)}" alt="${kid.buddyName}" loading="lazy"></span>
+      <span class="pill">같이 하자!</span>
+      <span class="check">✓</span>
+      <span class="illu"><img src="${img}" alt="" loading="lazy"></span>
+      <span class="label">${STEP_LABELS[i]}</span>
+    </button>`;
+}
+function buildCards(){
+  for (const k of KIDS){
+    const box = document.getElementById("cards-" + k.key);
+    box.innerHTML = STEP_LABELS.map((_, i) => cardHTML(k, i)).join("");
+  }
+}
+
+function bubbleText(kidName, done){
+  if (done === 0) return `${kidName}, 같이 준비하자!`;
+  if (done === 1) return "좋아! 다음은 옷 입기!";
+  if (done === 2) return "잘하고 있어! 이제 아침!";
+  if (done === 3) return "우와! 이제 양치하자!";
+  if (done === 4) return "마지막! 양말 신고 가자!";
+  return `${kidName}, 준비 완료! 최고야! 🎉`;
+}
+
+function renderKid(kid){
+  const steps = state.kids[kid.key].steps;
+  const done = steps.filter(Boolean).length;
+  const pct = Math.round(done / STEP_COUNT * 100);
+
+  const fill = document.getElementById("fill-" + kid.key);
+  fill.style.width = pct + "%";
+
+  const pika = document.getElementById("pika-" + kid.key);
+  const left = Math.max(3, Math.min(95, pct));
+  pika.style.left = left + "%";
+
+  const bub = document.getElementById("bub-" + kid.key);
+  bub.textContent = bubbleText(kid.name, done);
+  // 말풍선이 오른쪽으로 넘치지 않게
+  bub.style.left = left > 62 ? "-30%" : "0%";
+
+  document.getElementById("cnt-" + kid.key).textContent = `${done} / ${STEP_COUNT}`;
+
+  const active = steps.indexOf(false);
+  const cards = document.querySelectorAll(`#cards-${kid.key} .card`);
+  cards.forEach((el, i) => {
+    el.classList.toggle("done", steps[i] === true);
+    el.classList.toggle("active", i === active && steps[i] !== true);
+    el.setAttribute("aria-pressed", steps[i] ? "true" : "false");
+  });
+}
+
+function renderAll(){ for (const k of KIDS) renderKid(k); }
+
+/* ---------- 카드 토글 ---------- */
+document.addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const key = card.dataset.kid, i = +card.dataset.i;
+  const steps = state.kids[key].steps;
+  steps[i] = !steps[i];
+  save();
+  renderAll();
+  card.classList.remove("pop");
+  void card.offsetWidth;
+  card.classList.add("pop");
+});
+
+/* ---------- 시간 표시 ---------- */
+let lastDate = "";
+function tick(){
+  const t = bkk();
+  const now = `${t.y}-${String(t.mo).padStart(2,"0")}-${String(t.d).padStart(2,"0")}`;
+  if (now !== lastDate){
+    lastDate = now;
+    const dow = WEEK_KO[new Date(`${now}T12:00:00+07:00`).getDay()];
+    document.getElementById("bkkDate").textContent = `${t.mo}월 ${t.d}일 ${dow}요일`;
+  }
+  document.getElementById("ampm").textContent = t.h < 12 ? "오전" : "오후";
+  document.getElementById("digits").textContent = `${t.h % 12 === 0 ? 12 : t.h % 12}:${String(t.mi).padStart(2,"0")}`;
+
+  // 출발까지 남은 시간
+  const nowSec = t.h * 3600 + t.mi * 60 + t.s;
+  const depSec = DEPART.h * 3600 + DEPART.m * 60;
+  const rem = depSec - nowSec;
+  let text, late = false;
+  if (rem > 0){
+    const totalMin = Math.ceil(rem / 60);
+    text = totalMin >= 60
+      ? `${Math.floor(totalMin / 60)}시간 ${totalMin % 60}분 남았어요`
+      : `${totalMin}분 남았어요`;
+  } else {
+    text = "출발 시간이에요! 오늘도 화이팅!";
+    late = true;
+  }
+  for (const k of KIDS){
+    const el = document.getElementById("cd-" + k.key);
+    if (el.textContent !== text) el.textContent = text;
+    el.classList.toggle("late", late);
+  }
+
+  ensureToday();
+}
+
+/* ---------- 자정 지나면 새로 시작 ---------- */
+function ensureToday(){
+  const today = todayStr();
+  if (state.lastDate !== today){
+    for (const k of KIDS) state.kids[k.key].steps = emptySteps();
+    state.lastDate = today;
+    save();
+    renderAll();
+    return true;
+  }
+  return false;
+}
+
+/* =========================================================
+   날씨 · 미세먼지 (Open-Meteo, 방콕 에까마이)
+   ========================================================= */
+const LAT = 13.7196, LON = 100.5850;
+const W_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}`
+  + `&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation_probability,weather_code`
+  + `&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBangkok`;
+const A_URL = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}`
+  + `&current=pm2_5,pm10&timezone=Asia%2FBangkok`;
+
+const WMO = {
+  0:["맑음","☀️"], 1:["대체로 맑음","🌤️"], 2:["구름 조금","⛅"], 3:["흐림","☁️"],
+  45:["안개","🌫️"], 48:["안개","🌫️"],
+  51:["약한 이슬비","🌦️"], 53:["이슬비","🌦️"], 55:["강한 이슬비","🌦️"],
+  56:["어는 이슬비","🌧️"], 57:["어는 이슬비","🌧️"],
+  61:["약한 비","🌧️"], 63:["비","🌧️"], 65:["강한 비","🌧️"],
+  66:["어는 비","🌧️"], 67:["어는 비","🌧️"],
+  71:["약한 눈","🌨️"], 73:["눈","🌨️"], 75:["강한 눈","🌨️"], 77:["싸락눈","🌨️"],
+  80:["약한 소나기","🌦️"], 81:["소나기","🌦️"], 82:["강한 소나기","⛈️"],
+  85:["소낙눈","🌨️"], 86:["소낙눈","🌨️"],
+  95:["천둥번개","⛈️"], 96:["천둥번개·우박","⛈️"], 99:["천둥번개·우박","⛈️"]
+};
+const wmo = c => WMO[c] || ["—","🌤️"];
+
+function dustGradePM25(v){
+  if (v == null) return { label:"—", cls:"normal", level:0 };
+  if (v <= 15) return { label:"좋음", cls:"good", level:1 };
+  if (v <= 35) return { label:"보통", cls:"normal", level:2 };
+  if (v <= 75) return { label:"나쁨", cls:"bad", level:3 };
+  return { label:"매우나쁨", cls:"verybad", level:4 };
+}
+
+function hourIndex(times, dayStr, hour){
+  const key = `${dayStr}T${String(hour).padStart(2,"0")}:00`;
+  return times.indexOf(key);
+}
+
+function renderWeather(w, a){
+  const cur = w.current || {};
+  const temp = cur.temperature_2m;
+  const [cond, ico] = wmo(cur.weather_code);
+  document.getElementById("wxIco").textContent = ico;
+  document.getElementById("wxTemp").textContent = temp != null ? Math.round(temp) + "°" : "--°";
+  document.getElementById("wxCond").textContent = cond;
+
+  const dmax = w.daily && w.daily.temperature_2m_max && w.daily.temperature_2m_max[0];
+  const dmin = w.daily && w.daily.temperature_2m_min && w.daily.temperature_2m_min[0];
+  document.getElementById("wxHL").textContent =
+    `최고 ${dmax != null ? Math.round(dmax) + "°" : "--"} · 최저 ${dmin != null ? Math.round(dmin) + "°" : "--"}`;
+
+  const pm25 = a && a.current ? a.current.pm2_5 : null;
+  const pm10 = a && a.current ? a.current.pm10 : null;
+  const g = dustGradePM25(pm25);
+  const pill = document.getElementById("aqiPill");
+  pill.className = "aqi " + g.cls;
+  pill.innerHTML = `미세먼지<br>${g.label}`;
+  document.getElementById("wxDust").textContent =
+    `미세 ${pm10 != null ? Math.round(pm10) : "--"} · 초미세 ${pm25 != null ? Math.round(pm25) : "--"}`;
+
+  // 시간대별 (7·12·16·20시)
+  const t = bkk();
+  const day = `${t.y}-${String(t.mo).padStart(2,"0")}-${String(t.d).padStart(2,"0")}`;
+  const times = (w.hourly && w.hourly.time) || [];
+  const slots = [[7,"7시"],[12,"12시"],[16,"16시"],[20,"20시"]];
+  const box = document.getElementById("wxSlots");
+  box.innerHTML = slots.map(([h, label]) => {
+    const idx = hourIndex(times, day, h);
+    const tt = idx >= 0 ? w.hourly.temperature_2m[idx] : null;
+    const pp = idx >= 0 ? w.hourly.precipitation_probability[idx] : null;
+    return `<div class="slot"><span>${label}</span><b>${tt != null ? Math.round(tt) + "°" : "--"}</b>`
+         + `<em>${pp != null ? Math.round(pp) + "%" : "--"}</em></div>`;
+  }).join("");
+
+  // 나갈 때 팁
+  const i7 = hourIndex(times, day, 7);
+  const t7 = i7 >= 0 ? w.hourly.temperature_2m[i7] : null;
+  const r7 = i7 >= 0 ? w.hourly.precipitation_probability[i7] : null;
+  const rNow = i7 >= 0 ? w.hourly.precipitation_probability[i7] : null;
+  const tips = [];
+  if (rNow != null && rNow >= 50) tips.push("우산 챙기기");
+  if (g.level >= 3) tips.push("마스크 챙기기");
+  if (t7 != null && t7 <= 20) tips.push("겉옷 챙기기");
+  if (!tips.length) tips.push("물통 챙기기");
+  document.getElementById("wxTip").textContent = "나갈 때 " + tips.join(" · ");
+}
+
+async function loadWeather(){
+  try{
+    const [wr, ar] = await Promise.all([
+      fetch(W_URL, { cache:"no-store" }),
+      fetch(A_URL, { cache:"no-store" }).catch(() => null)
+    ]);
+    if (!wr.ok) throw new Error("weather " + wr.status);
+    const w = await wr.json();
+    let a = null;
+    try{ if (ar && ar.ok) a = await ar.json(); }catch(e){ a = null; }
+    renderWeather(w, a);
+  }catch(e){
+    document.getElementById("wxCond").textContent = "날씨 정보를 불러오지 못했어요";
+    document.getElementById("wxTip").textContent = "";
+  }
+}
+
+/* =========================================================
+   실시간 동기화 (Firebase RTDB · /lalaland-morning)
+   ========================================================= */
+const Sync = {
+  mode:"local", lastJson:"", ref:null, gotSnapshot:false,
+  init(){
+    const url = (FIREBASE_CONFIG.databaseURL || "").trim();
+    if (!url){ this.setChip("local"); return; }
+    this.setChip("loading");
+    const appDb = document.createElement("script");
+    appDb.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js";
+    const dbDb = document.createElement("script");
+    dbDb.src = "https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js";
+    const go = () => {
+      try{
+        firebase.initializeApp({ databaseURL: url });
+        this.ref = firebase.database().ref(SYNC_PATH);
+        this.ref.on("value", snap => {
+          const v = snap.val();
+          if (!v){ this.ref.set(cleanState(state)); this.setChip("on"); return; }
+          const json = JSON.stringify(v);
+          if (json === this.lastJson) return;
+          state = normalize(v);
+          this.lastJson = json;
+          this.gotSnapshot = true;
+          cloudReady = true;
+          saveLocal();
+          ensureToday();
+          renderAll();
+          this.setChip("on");
+        }, err => {
+          console.warn("RTDB:", err && err.message);
+          this.setChip("err");
+        });
+        this.setChip("on");
+      }catch(e){ console.warn("RTDB init:", e); this.setChip("err"); }
+    };
+    let loaded = 0;
+    const done = () => { if (++loaded === 2) go(); };
+    appDb.onload = done; dbDb.onload = done;
+    appDb.onerror = () => this.setChip("err");
+    dbDb.onerror = () => this.setChip("err");
+    document.head.appendChild(appDb);
+    document.head.appendChild(dbDb);
+  },
+  push(){
+    saveLocal();
+    if (!this.ref) return;
+    const data = cleanState(state);
+    this.lastJson = JSON.stringify(data);
+    this.ref.set(data).catch(() => this.setChip("err"));
+  },
+  setChip(m){
+    const chip = document.getElementById("syncChip");
+    const txt = document.getElementById("syncText");
+    chip.classList.remove("on","err");
+    if (m === "on"){ chip.classList.add("on"); txt.textContent = "실시간 동기화"; }
+    else if (m === "err"){ chip.classList.add("err"); txt.textContent = "로컬 저장 중"; }
+    else if (m === "loading"){ txt.textContent = "연결 중…"; }
+    else { txt.textContent = "로컬 저장 중"; }
+  }
+};
+
+/* =========================================================
+   시작
+   ========================================================= */
+function init(){
+  loadLocal();
+  buildCards();
+  ensureToday();
+  renderAll();
+  tick();
+  setInterval(tick, 1000);
+
+  // 다른 탭/앱으로 갔다 돌아오면 날짜 확인
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden){ ensureToday(); renderAll(); tick(); }
+  });
+
+  Sync.init();
+  loadWeather();
+  setInterval(loadWeather, 15 * 60 * 1000);
+
+  document.getElementById("refreshBtn").addEventListener("click", () => location.reload());
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("라희·라은 오늘 준비를 모두 처음으로 되돌릴까요?")) return;
+    for (const k of KIDS) state.kids[k.key].steps = emptySteps();
+    state.lastDate = todayStr();
+    save();
+    renderAll();
+  });
+
+  // 피카츄 그림이 안 뜨면 픽셀 스프라이트로
+  for (const k of KIDS){
+    const img = document.getElementById("pimg-" + k.key);
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png";
+    };
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
