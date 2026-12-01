@@ -551,7 +551,7 @@ function renderKid(kid){
   document.getElementById("fill-" + kid.key).style.width = pct + "%";
 
   const runner = document.getElementById("run-" + kid.key);
-  const left = Math.max(3, Math.min(95, pct));
+  const left = Math.max(3, Math.min(93, pct));
   runner.style.left = left + "%";
   runner.classList.toggle("done", finished);
   const rimg = document.getElementById("rimg-" + kid.key);
