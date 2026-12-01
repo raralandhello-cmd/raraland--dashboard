@@ -470,10 +470,10 @@ function cardHTML(kid, i){
   const img = `assets/${kid.key}-step${i + 1}.png`;
   return `<button class="card" data-kid="${kid.key}" data-i="${i}" aria-pressed="false" aria-label="${STEP_LABELS[i]}">
       <span class="num">${i + 1}</span>
-      <span class="buddy"><img src="${SPRITE(kid.buddy)}" alt="${kid.buddyName}" loading="lazy"></span>
+      <span class="buddy"><img src="${SPRITE(kid.buddy)}" alt="${kid.buddyName}"></span>
       <span class="pill">같이 하자!</span>
       <span class="check">✓</span>
-      <span class="illu"><img src="${img}" alt="" loading="lazy"></span>
+      <span class="illu"><img src="${img}" alt=""></span>
       <span class="label">${STEP_LABELS[i]}</span>
     </button>`;
 }
