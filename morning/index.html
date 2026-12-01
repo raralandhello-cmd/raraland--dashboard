@@ -174,6 +174,18 @@
   }
   .runner img{height:38px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,80,.22));}
   @keyframes runbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-2.5px)}}
+  /* 5/5 완료 — 씩씩하게 경례하는 고양이 */
+  .runner.done{animation:salutepop 1.7s cubic-bezier(.3,.9,.4,1) infinite;}
+  .runner.done img{
+    height:44px;
+    filter:drop-shadow(0 2px 3px rgba(120,110,80,.24)) drop-shadow(0 0 7px rgba(255,214,110,.55));
+  }
+  @keyframes salutepop{
+    0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg) scale(1)}
+    30%{transform:translateX(-50%) translateY(-4px) rotate(-4deg) scale(1.07)}
+    55%{transform:translateX(-50%) translateY(0) rotate(0deg) scale(1)}
+    75%{transform:translateX(-50%) translateY(-1.5px) rotate(2deg) scale(1.02)}
+  }
   .bubble{
     position:absolute; bottom:1px; left:0;
     background:#fff; border:2px solid #ffd0e0; color:#a8536f;
@@ -183,6 +195,11 @@
     transition:left .45s cubic-bezier(.3,.9,.4,1), right .45s cubic-bezier(.3,.9,.4,1);
   }
   .bubble::before{content:"🐾"; margin-right:3px; font-size:9px; opacity:.7;}
+  .bubble.done{
+    background:linear-gradient(180deg,#fffaf0,#fff3d8); border-color:#ffd35e; color:#a9711b;
+    box-shadow:0 2px 8px rgba(220,170,40,.28);
+  }
+  .bubble.done::before{content:"✨"; opacity:1; font-size:10px;}
   .school{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; line-height:1; padding-bottom:1px;}
   .school .em{font-size:19px;}
   .school em{font-style:normal; font-size:8.5px; font-weight:800; color:#8b93ab; margin-top:2px; white-space:nowrap;}
@@ -293,6 +310,8 @@
     .runner img{height:27px;}
     .bubble{font-size:8px; padding:0 5px; bottom:0; border-width:1.5px;}
     .bubble::before{content:""; margin:0;}
+    .bubble.done::before{content:"✨"; margin-right:2px; font-size:8px;}
+    .runner.done img{height:31px;}
     .school .em{font-size:14px;}
     .school em{font-size:7.5px;}
     .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
@@ -514,12 +533,13 @@ function bubbleText(kidName, done){
   if (done === 2) return "잘하고 있어! 이제 아침!";
   if (done === 3) return "우와! 이제 양치하자!";
   if (done === 4) return "마지막! 양말 신고 가자!";
-  return `${kidName}, 준비 완료! 야옹~ 🎉`;
+  return "오늘도 좋은 일만 있어라 얍!";
 }
 
 function renderKid(kid){
   const steps = state.kids[kid.key].steps;
   const done = steps.filter(Boolean).length;
+  const finished = done === STEP_COUNT;
   const pct = Math.round(done / STEP_COUNT * 100);
 
   document.getElementById("fill-" + kid.key).style.width = pct + "%";
@@ -527,8 +547,16 @@ function renderKid(kid){
   const runner = document.getElementById("run-" + kid.key);
   const left = Math.max(3, Math.min(95, pct));
   runner.style.left = left + "%";
+  runner.classList.toggle("done", finished);
+  const rimg = document.getElementById("rimg-" + kid.key);
+  const wantSrc = finished ? "assets/cat-salute.png" : "assets/cat-run.png";
+  if (!rimg.getAttribute("src").endsWith(wantSrc)){
+    rimg.src = wantSrc;
+    rimg.alt = finished ? "씩씩하게 경례하는 고양이" : "달려가는 고양이";
+  }
 
   const bub = document.getElementById("bub-" + kid.key);
+  bub.classList.toggle("done", finished);
   bub.textContent = bubbleText(kid.name, done);
   if (left > 72){
     bub.style.left = "auto";
