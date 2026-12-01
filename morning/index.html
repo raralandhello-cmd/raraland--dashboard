@@ -89,8 +89,10 @@
   /* decorative cats */
   .peek{position:absolute; pointer-events:none; z-index:1; opacity:.95;}
   .peek svg{width:100%; height:100%; display:block;}
-  .peek.banner-cat{width:34px; height:34px; right:16px; bottom:-8px; transform:rotate(-8deg);}
-  .peek.kid-cat{width:26px; height:26px; bottom:-9px; transform:rotate(6deg);}
+  .peek.grass-cat{width:34px; height:34px; bottom:-2px; z-index:3;}
+  .peek.grass-cat.one{left:30%;}
+  .peek.grass-cat.two{right:24%; transform:rotate(6deg);}
+  .peek.kid-cat{width:26px; height:26px; top:-14px; z-index:0;}
   .paw{position:absolute; opacity:.28; pointer-events:none; font-size:13px; z-index:1;}
 
   /* ---- weather ---- */
@@ -171,7 +173,7 @@
     transition:left .45s cubic-bezier(.3,.9,.4,1);
     animation:runbob .9s ease-in-out infinite;
   }
-  .runner img{height:36px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,80,.22));}
+  .runner img{height:38px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,80,.22));}
   @keyframes runbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-2.5px)}}
   .bubble{
     position:absolute; bottom:1px; left:0;
@@ -201,7 +203,7 @@
     background:#eef3fb; color:#6a7f9f; font-size:9.5px; font-weight:900;
     display:grid; place-items:center; line-height:1;
   }
-  .card .buddy{position:absolute; top:1px; right:2px; width:26px; height:26px; display:none;}
+  .card .buddy{position:absolute; top:0; right:2px; width:30px; height:30px; display:none;}
   .card .buddy svg{width:100%; height:100%; display:block;}
   .card .pill{
     position:absolute; top:21px; left:5px;
@@ -209,7 +211,7 @@
     padding:1px 7px; border-radius:999px; white-space:nowrap; display:none;
     box-shadow:0 1px 4px rgba(180,150,20,.3); z-index:2;
   }
-  .card .pill::before{content:"🐱"; margin-right:2px;}
+  
   .card .illu{height:var(--illu); width:100%; display:flex; align-items:center; justify-content:center; margin-top:12px;}
   .card .illu img{max-height:100%; max-width:100%; object-fit:contain; display:block;}
   .card .label{
@@ -251,7 +253,7 @@
     .clockwrap{order:2;}
     .weather{order:3; width:100%; justify-content:space-between; gap:6px; padding:5px 7px;}
     .tip{max-width:none; flex:1 1 auto;}
-    .peek.banner-cat{width:28px; height:28px;}
+    .peek.grass-cat{width:28px; height:28px;}
   }
   @media (max-width: 760px){
     :root{ --illu: clamp(52px, 10.5vh, 86px); }
@@ -297,12 +299,12 @@
     .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
     .card{padding:4px 3px 3px; border-radius:11px; border-width:1.5px;}
     .card .num{width:13px; height:13px; font-size:8px; top:3px; left:3px;}
-    .card .buddy{width:18px; height:18px; top:1px; right:1px;}
+    .card .buddy{width:21px; height:21px; top:0; right:1px;}
     .card .pill{font-size:7px; padding:0 4px; top:16px; left:3px;}
     .card .illu{margin-top:9px;}
     .card .label{font-size:9.4px; line-height:1.12; letter-spacing:-.4px;}
     .card .check{width:16px; height:16px; font-size:10px;}
-    .peek.kid-cat{width:20px; height:20px; bottom:-7px;}
+    .peek.kid-cat{width:20px; height:20px; top:-11px;}
   }
   @media (max-height: 640px){
     :root{ --illu: 56px; }
@@ -357,7 +359,8 @@
       <div class="tip" id="wxTip"></div>
     </div>
 
-    <span class="peek banner-cat" id="bannerCat"></span>
+    <span class="peek grass-cat one" id="bannerCat"></span>
+    <span class="peek grass-cat two" id="bannerCat2"></span>
   </header>
 
   <!-- ===== kid sections ===== -->
@@ -380,7 +383,7 @@
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
       </div>
       <div class="cards" id="cards-stella"></div>
-      <span class="peek kid-cat" id="kidCat1" style="left:16px;"></span>
+      <span class="peek kid-cat" id="kidCat1" style="right:64px;"></span>
     </section>
 
     <section class="kid" data-kid="ella">
@@ -401,7 +404,7 @@
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
       </div>
       <div class="cards" id="cards-ella"></div>
-      <span class="peek kid-cat" id="kidCat2" style="right:16px;"></span>
+      <span class="peek kid-cat" id="kidCat2" style="right:112px;"></span>
     </section>
   </main>
 
@@ -780,6 +783,7 @@ function placeCats(){
   document.getElementById("brandCat").innerHTML = catSVG("cheese");
   document.getElementById("tbCat").innerHTML = catSVG("snow");
   document.getElementById("bannerCat").innerHTML = catSVG("calico");
+  document.getElementById("bannerCat2").innerHTML = catSVG("tuxedo");
   document.getElementById("kidCat1").innerHTML = catSVG("strawberry");
   document.getElementById("kidCat2").innerHTML = catSVG("matcha");
   document.getElementById("sleepCat").innerHTML = catSVG("gray");
