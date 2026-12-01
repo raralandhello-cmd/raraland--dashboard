@@ -53,7 +53,7 @@
   .banner{
     position:relative; overflow:hidden;
     display:flex; align-items:center; gap:12px;
-    padding:8px 14px 12px; border-radius:18px;
+    padding:8px 14px 15px; border-radius:18px;
     background:linear-gradient(180deg,#d9f2ff 0%, #c8e9fb 58%, #bde4f6 100%);
     border:2px solid #eef9ff;
     box-shadow:0 6px 18px rgba(90,140,190,.18);
@@ -89,9 +89,9 @@
   /* decorative cats */
   .peek{position:absolute; pointer-events:none; z-index:1; opacity:.95;}
   .peek svg{width:100%; height:100%; display:block;}
-  .peek.grass-cat{width:34px; height:34px; bottom:-2px; z-index:3;}
-  .peek.grass-cat.one{left:30%;}
-  .peek.grass-cat.two{right:24%; transform:rotate(6deg);}
+  .peek.grass-cat{width:32px; height:32px; bottom:-3px; z-index:1;}
+  .peek.grass-cat.one{left:18px; z-index:3; transform:rotate(-6deg);}
+  .peek.grass-cat.two{right:12px; transform:rotate(5deg);}
   .peek.kid-cat{width:26px; height:26px; top:-14px; z-index:0;}
   .paw{position:absolute; opacity:.28; pointer-events:none; font-size:13px; z-index:1;}
 
@@ -248,12 +248,13 @@
     .slot{min-width:32px;}
   }
   @media (max-width: 860px){
-    .banner{flex-wrap:wrap; gap:8px; padding:8px 10px 12px;}
+    .banner{flex-wrap:wrap; gap:8px; padding:8px 10px 14px;}
     .brand-badge .txt b{font-size:13px;}
     .clockwrap{order:2;}
     .weather{order:3; width:100%; justify-content:space-between; gap:6px; padding:5px 7px;}
     .tip{max-width:none; flex:1 1 auto;}
-    .peek.grass-cat{width:28px; height:28px;}
+    .peek.grass-cat{width:26px; height:26px;}
+    .peek.grass-cat.two{display:none;}
   }
   @media (max-width: 760px){
     :root{ --illu: clamp(52px, 10.5vh, 86px); }
