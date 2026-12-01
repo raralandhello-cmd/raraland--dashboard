@@ -91,7 +91,6 @@
   .peek svg{width:100%; height:100%; display:block;}
   .peek.grass-cat{width:32px; height:32px; bottom:-3px; z-index:1;}
   .peek.grass-cat.one{left:18px; z-index:3; transform:rotate(-6deg);}
-  .peek.grass-cat.two{right:12px; transform:rotate(5deg);}
   .peek.kid-cat{width:26px; height:26px; top:-14px; z-index:0;}
   .paw{position:absolute; opacity:.28; pointer-events:none; font-size:13px; z-index:1;}
 
@@ -185,7 +184,7 @@
   }
   .bubble::before{content:"🐾"; margin-right:3px; font-size:9px; opacity:.7;}
   .school{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; line-height:1; padding-bottom:1px;}
-  .school .em{font-size:17px;}
+  .school .em{font-size:19px;}
   .school em{font-style:normal; font-size:8.5px; font-weight:800; color:#8b93ab; margin-top:2px; white-space:nowrap;}
 
   /* ---- cards ---- */
@@ -253,8 +252,7 @@
     .clockwrap{order:2;}
     .weather{order:3; width:100%; justify-content:space-between; gap:6px; padding:5px 7px;}
     .tip{max-width:none; flex:1 1 auto;}
-    .peek.grass-cat{width:26px; height:26px;}
-    .peek.grass-cat.two{display:none;}
+    .peek.grass-cat{display:none;}
   }
   @media (max-width: 760px){
     :root{ --illu: clamp(52px, 10.5vh, 86px); }
@@ -361,7 +359,6 @@
     </div>
 
     <span class="peek grass-cat one" id="bannerCat"></span>
-    <span class="peek grass-cat two" id="bannerCat2"></span>
   </header>
 
   <!-- ===== kid sections ===== -->
@@ -784,7 +781,6 @@ function placeCats(){
   document.getElementById("brandCat").innerHTML = catSVG("cheese");
   document.getElementById("tbCat").innerHTML = catSVG("snow");
   document.getElementById("bannerCat").innerHTML = catSVG("calico");
-  document.getElementById("bannerCat2").innerHTML = catSVG("tuxedo");
   document.getElementById("kidCat1").innerHTML = catSVG("strawberry");
   document.getElementById("kidCat2").innerHTML = catSVG("matcha");
   document.getElementById("sleepCat").innerHTML = catSVG("gray");
