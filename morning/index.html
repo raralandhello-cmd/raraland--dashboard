@@ -178,7 +178,7 @@
   /* 5/5 완료 — 씩씩하게 경례하는 고양이 */
   .runner.done{animation:salutepop 1.7s cubic-bezier(.3,.9,.4,1) infinite;}
   .runner.done img{
-    height:44px;
+    height:50px;
     filter:drop-shadow(0 2px 3px rgba(120,110,80,.24)) drop-shadow(0 0 7px rgba(255,214,110,.55));
   }
   @keyframes salutepop{
@@ -315,7 +315,7 @@
     .bubble{font-size:8px; padding:0 5px; bottom:0; border-width:1.5px;}
     .bubble::before{content:""; margin:0;}
     .bubble.done::before{content:"✨"; margin-right:2px; font-size:8px;}
-    .runner.done img{height:31px;}
+    .runner.done img{height:34px;}
     .school .em{font-size:14px;}
     .school em{font-size:7.5px;}
     .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
@@ -567,10 +567,10 @@ function renderKid(kid){
   bub.textContent = bubbleText(kid.name, done);
   if (left > 72){
     bub.style.left = "auto";
-    bub.style.right = `calc(${100 - left}% + 16px)`;
+    bub.style.right = `calc(${100 - left}% + 28px)`;
   } else {
     bub.style.right = "auto";
-    bub.style.left = `calc(${left}% + 16px)`;
+    bub.style.left = `calc(${left}% + 28px)`;
   }
 
   document.getElementById("cnt-" + kid.key).textContent = `${done} / ${STEP_COUNT}`;
