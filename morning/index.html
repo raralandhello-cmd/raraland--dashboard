@@ -13,7 +13,7 @@
     --green:#3fbf6f; --green-soft:#e9f9ef;
     --blue:#7cc8f5; --sky-1:#cfeeff; --sky-2:#bfe6f7;
     --grass:#8fd694;
-    --illu: clamp(58px, 10vh, 92px);
+    --illu: clamp(64px, 13vh, 112px);
     --radius:16px;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -140,9 +140,10 @@
              border-radius:999px; padding:3px 9px; white-space:nowrap;}
 
   /* ---- progress track ---- */
-  .track{position:relative; display:flex; align-items:flex-end; gap:7px; height:44px; margin-top:2px;}
+  .track{position:relative; display:flex; align-items:flex-end; gap:7px; height:48px; margin-top:2px;}
+  .barwrap{position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:flex-end;}
   .bar{
-    flex:1 1 auto; position:relative; height:15px; border-radius:999px;
+    width:100%; position:relative; height:15px; border-radius:999px;
     background:linear-gradient(180deg,#e7edf4,#dbe4ee);
     box-shadow:inset 0 2px 4px rgba(80,110,150,.14);
     overflow:hidden;
@@ -157,20 +158,19 @@
     background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);
   }
   .pika{
-    position:absolute; bottom:8px; left:0; transform:translateX(-50%);
-    display:flex; flex-direction:column; align-items:center;
+    position:absolute; bottom:13px; left:3%; transform:translateX(-50%);
+    display:block; pointer-events:none; z-index:3;
     transition:left .45s cubic-bezier(.3,.9,.4,1);
-    pointer-events:none; z-index:3;
   }
   .pika img{height:30px; width:auto; display:block; filter:drop-shadow(0 2px 2px rgba(120,110,60,.28));}
   .bubble{
-    position:absolute; bottom:31px; left:50%; transform:translateX(-50%);
+    position:absolute; bottom:17px; left:0;
     background:#fff; border:2px solid #ffd84d; color:#7a5b00;
     font-size:10.5px; font-weight:800; white-space:nowrap;
     padding:2px 8px; border-radius:999px;
-    box-shadow:0 2px 6px rgba(160,140,40,.18);
+    box-shadow:0 2px 6px rgba(160,140,40,.18); z-index:2;
+    transition:left .45s cubic-bezier(.3,.9,.4,1), right .45s cubic-bezier(.3,.9,.4,1);
   }
-  .pika .bubble{position:absolute;}
   .school{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; line-height:1; padding-bottom:1px;}
   .school .em{font-size:17px;}
   .school em{font-style:normal; font-size:8.5px; font-weight:800; color:#8b93ab; margin-top:2px; white-space:nowrap;}
@@ -264,10 +264,12 @@
     .cd-label{font-size:9px;}
     .cd-big{font-size:15px;}
     .kid-count{font-size:9px; padding:2px 7px;}
-    .track{height:36px; gap:5px;}
+    .track{height:38px; gap:5px;}
+    .barwrap{height:12px;}
     .bar{height:12px;}
+    .pika{bottom:10px;}
     .pika img{height:23px;}
-    .bubble{font-size:8.5px; padding:1px 5px; bottom:24px; border-width:1.5px;}
+    .bubble{font-size:8.5px; padding:1px 5px; bottom:13px; border-width:1.5px;}
     .school .em{font-size:14px;}
     .school em{font-size:7.5px;}
     .cards{grid-template-columns:repeat(5,1fr); gap:4px; margin-top:4px;}
@@ -280,8 +282,8 @@
     .card .check{width:16px; height:16px; font-size:10px;}
   }
   @media (max-height: 640px){
-    :root{ --illu: 48px; }
-    .track{height:34px;}
+    :root{ --illu: 56px; }
+    .track{height:38px;}
   }
 </style>
 </head>
@@ -341,11 +343,13 @@
         <span class="kid-count" id="cnt-stella">0 / 5</span>
       </div>
       <div class="track">
-        <div class="bar"><div class="fill" id="fill-stella"></div></div>
-        <div class="pika" id="pika-stella">
+        <div class="barwrap">
+          <div class="bar"><div class="fill" id="fill-stella"></div></div>
           <span class="bubble" id="bub-stella">라희, 같이 준비하자!</span>
-          <img id="pimg-stella" alt="피카츄"
-               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+          <div class="pika" id="pika-stella">
+            <img id="pimg-stella" alt="피카츄"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+          </div>
         </div>
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
       </div>
@@ -360,11 +364,13 @@
         <span class="kid-count" id="cnt-ella">0 / 5</span>
       </div>
       <div class="track">
-        <div class="bar"><div class="fill" id="fill-ella"></div></div>
-        <div class="pika" id="pika-ella">
+        <div class="barwrap">
+          <div class="bar"><div class="fill" id="fill-ella"></div></div>
           <span class="bubble" id="bub-ella">라은, 같이 준비하자!</span>
-          <img id="pimg-ella" alt="피카츄"
-               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+          <div class="pika" id="pika-ella">
+            <img id="pimg-ella" alt="피카츄"
+                 src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+          </div>
         </div>
         <div class="school"><span class="em">🏫</span><em>출발 오전 7:00</em></div>
       </div>
@@ -492,10 +498,16 @@ function renderKid(kid){
   const left = Math.max(3, Math.min(95, pct));
   pika.style.left = left + "%";
 
+  // 말풍선: 피카츄 옆에 붙되 끝으로 몰리면 왼쪽에
   const bub = document.getElementById("bub-" + kid.key);
   bub.textContent = bubbleText(kid.name, done);
-  // 말풍선이 오른쪽으로 넘치지 않게
-  bub.style.left = left > 62 ? "-30%" : "0%";
+  if (left > 72){
+    bub.style.left = "auto";
+    bub.style.right = `calc(${100 - left}% + 16px)`;
+  } else {
+    bub.style.right = "auto";
+    bub.style.left = `calc(${left}% + 16px)`;
+  }
 
   document.getElementById("cnt-" + kid.key).textContent = `${done} / ${STEP_COUNT}`;
 
