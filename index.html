@@ -750,12 +750,12 @@ const DEFAULT_STATE = () => ({
    🐣 몬스터 친구(포켓몬) — 적립금(원)으로 모으는 도감
    ------------------------------------------------------------
    · 퀘스트 하나 체크 = 그 퀘스트의 적립금(q.p)만큼 보유 적립금이 쌓이고,
-     지금까지 모은 돈(누적 적립금)도 함께 늘어납니다.
+     다이소 이용권(지금까지 모은 돈)도 함께 늘어납니다.
      하루 퀘스트 올클리어 = +200원 보너스
    · 별빛 구슬(600원)  : 바로 열어서 친구 한 마리 (희귀 10%)
    · 몬스터 알(1,000원) : 사면 30분 동안 따뜻하게 품고,
                           30분이 지나면 부화 (희귀 35%)
-   · 포켓몬을 바꿔도 **보유 적립금만** 줄고, 누적 적립금은 그대로 쌓여 있어요.
+   · 포켓몬을 바꿔도 **보유 적립금만** 줄고, 다이소 이용권은 그대로 쌓여 있어요.
    · 같은 친구가 또 나오면 보유 적립금을 돌려받고 ×2 로 기록
    ============================================================ */
 const POKE_RULE = {
@@ -1624,7 +1624,7 @@ function renderQuests(){
             <span class="lv">Lv.${k.lv}</span>
             <span class="dex" title="레벨업할 때마다 +1">⭐ 성장 ${k.dex}</span>
             <span class="egg-badge">올클리어 알 ${k.eggs}</span>
-            <span class="tot" title="지금까지 모은 돈 — 포켓몬을 바꿔도 줄지 않아요">💰 누적 ${fmtWon(getTotalXp(k))}</span>
+            <span class="tot" title="지금까지 모은 다이소 이용권 — 포켓몬을 바꿔도 줄지 않아요">🎫 다이소 이용권 ${fmtWon(getTotalXp(k))}</span>
             ${allDone ? `<span class="egg-badge" style="background:#e2f7ee;color:#1d7a52">🌟 올클리어!</span>` : ""}
           </div>
           <div class="xp-wrap">
@@ -1636,7 +1636,7 @@ function renderQuests(){
       <div class="q-head">
         <span class="t">⭐ 오늘의 퀘스트 <b>${prog.done}/${prog.total}</b></span>
         <span class="q-actions">
-          <button class="reset-total" data-act="resetTotal" title="누적 적립금만 0원으로 초기화">누적 초기화</button>
+          <button class="reset-total" data-act="resetTotal" title="다이소 이용권 금액만 0원으로 초기화">이용권 초기화</button>
           <button class="reset-day" data-act="resetDay">하루 초기화</button>
         </span>
       </div>
@@ -1645,7 +1645,7 @@ function renderQuests(){
           <li class="quest ${q.done?"done":""}">
             <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
             <span class="qt">${esc(q.t)}</span>
-            <span class="pts" title="체크하면 적립금 +${q.p}원 (누적에도 함께 쌓여요)">+${fmtWon(q.p)}</span>
+            <span class="pts" title="체크하면 적립금 +${q.p}원 (다이소 이용권도 함께 쌓여요)">+${fmtWon(q.p)}</span>
             <span class="q-ctrls">
               <span class="mv-pair">
                 <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
@@ -1756,7 +1756,7 @@ function pokeBoxHTML(k){
     ${k._bonus ? `<div class="poke-toast">🌟 오늘 퀘스트 올클리어! 보너스 +${fmtWon(POKE_RULE.bonusP)}</div>` : ""}
     <div class="poke-head">
       <span class="t">🐣 몬스터 친구 만나기</span>
-      <span class="ptot" title="지금까지 모은 돈 — 포켓몬을 바꿔도 줄지 않아요">💰 누적 ${fmtWon(getTotalXp(k))}</span>
+      <span class="ptot" title="지금까지 모은 다이소 이용권 — 포켓몬을 바꿔도 줄지 않아요">🎫 다이소 이용권 ${fmtWon(getTotalXp(k))}</span>
       <span class="pcoin" title="지금 쓸 수 있는 적립금">🪙 보유 ${fmtWon(k.points)}</span>
     </div>
     <div class="shop-grid">
@@ -1956,7 +1956,7 @@ document.getElementById("questArea").addEventListener("click", e=>{
     save(); renderAll();
   }
   else if (act === "resetTotal"){
-    if (!confirm(`${k.name}의 누적 적립금을 0원으로 초기화할까요?`)) return;
+    if (!confirm(`${k.name}의 다이소 이용권 금액을 0원으로 초기화할까요?\n(보유 적립금·포켓몬·레벨은 그대로예요)`)) return;
     k.totalXp = 0;
     save(); renderAll();
   }
