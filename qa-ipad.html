@@ -15,11 +15,17 @@
 <script>
 const p = new URLSearchParams(location.search);
 const W = Number(p.get("w") || 0), H = Number(p.get("h") || 0);
+const LIVE = p.get("live") === "1";
 const frame = document.getElementById("frame"), st = document.getElementById("status");
 if (W){ frame.style.width = W + "px"; frame.style.height = (H || 844) + "px"; }
 else { frame.style.width = "100vw"; frame.style.height = "100vh"; }
 const KEY = "lalaland-dashboard-v1";
 const URL_DB = "https://raraland-default-rtdb.firebaseio.com/lalaland-dashboard.json";
+if (LIVE){
+  /* 실제 배포본(index.html)을 그대로 띄웁니다 — 읽기만 합니다. */
+  st.textContent = "라이브 index.html";
+  frame.src = "index.html?v=" + Date.now();
+} else {
 /* 실제 가족 데이터를 읽기(READ)만 해서 화면에 그대로 띄웁니다. 쓰기는 하지 않습니다. */
 fetch(URL_DB, { cache: "no-store" })
   .then(r => r.json())
@@ -37,6 +43,7 @@ frame.addEventListener("load", () => {
     st.textContent = "저장 무력화됨 (DB 무변경)";
   }catch(e){ st.textContent = "저장 무력화 실패: " + e.message; }
 });
+}
 </script>
 </body>
 </html>
