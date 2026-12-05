@@ -601,10 +601,12 @@
     .quest .qt{grid-area:t;}
     .quest .pts{grid-area:p; justify-self:start;}
     .quest .q-ctrls{grid-area:m; margin-left:0; align-self:end; justify-self:end;}
-    /* 카운터·이동 버튼은 한 단계 작게 */
+    /* 카운터·이동 버튼은 한 단계 작게 (▲▼✕는 2줄째 오른쪽에 나란히) */
     .ctr button{width:25px; height:25px; font-size:15px;}
     .ctr .n{min-width:19px; font-size:13px;}
-    .mv{width:27px; height:22px;}
+    .quest .mv-pair{flex-direction:row; gap:2px;}
+    .mv{width:26px; height:23px;}
+    .quest .del-x{padding:4px 4px; font-size:15px;}
 
     /* 카드 헤더 — 좁은 폭에서 깜끔하게 줄바꿈 */
     .kid-id .name{font-size:17px;}
