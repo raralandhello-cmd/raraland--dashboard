@@ -250,6 +250,17 @@
     box-shadow:inset 0 0 0 1px #ffd0e2; font-variant-numeric:tabular-nums;
   }
   .quest .qt{flex:1; font-size:13.5px; font-weight:700; min-width:0; word-break:keep-all;}
+  /* 순서 번호 — 위아래로 옮기거나 추가·삭제하면 1, 2, 3… 으로 저절로 다시 매겨져요 */
+  .quest .qnum{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:20px; height:20px; padding:0 6px; margin-right:7px;
+    border-radius:8px; vertical-align:middle;
+    font-size:11px; font-weight:900; line-height:1; letter-spacing:0;
+    color:#8b7cb8; background:#f3efff; box-shadow:inset 0 0 0 1.5px #e7dff9;
+    font-variant-numeric:tabular-nums; text-decoration:none; flex:0 0 auto;
+  }
+  .quest.done .qnum{color:#a6b9ac; background:#eef7f1; box-shadow:inset 0 0 0 1.5px #ddf0e4;}
+  .quest.neg .qnum{color:#c4887d; background:#fff1ee; box-shadow:inset 0 0 0 1.5px #ffdbd4;}
 
   /* ---------- 여러 번 적립( − N + ) 퀘스트 ----------
      빨래통에 넣기·정리·10분 공부처럼 하루에 여러 번 하는 일은
@@ -1812,7 +1823,7 @@ function renderQuests(){
                   <button class="plus" data-qplus="${q.id}" aria-label="${neg ? "한 번 기록" : "하나 더 적립"}" title="${neg ? `한 번 기록하면 적립금 ${fmtWon(-q.p)} 차감` : `한 번 더 하면 적립금 +${fmtWon(q.p)}`}">+</button>
                 </span>`
               : `<input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">`}
-            <span class="qt">${esc(q.t)}</span>
+            <span class="qt"><span class="qnum" aria-hidden="true">${qi + 1}</span>${esc(q.t)}</span>
             <span class="pts" title="${ptsTitle}">${ptsTxt}</span>
             <span class="q-ctrls">
               <span class="mv-pair">
