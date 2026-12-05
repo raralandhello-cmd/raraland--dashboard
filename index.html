@@ -1044,7 +1044,11 @@ function normalizeState(s){
       /* 마이너스 항목에서 실제로 깎인 금액 기록(− 로 되돌릴 때 정확히 복구) */
       let taken = Array.isArray(q.taken) ? q.taken
         .filter(x => x && typeof x === "object")
-        .map(x => ({ p: Math.max(0, Math.trunc(numOr(x.p, 0))), t: Math.max(0, Math.trunc(numOr(x.t, 0))) }))
+        .map(x => ({
+          p: Math.max(0, Math.trunc(numOr(x.p, 0))),
+          t: Math.max(0, Math.trunc(numOr(x.t, 0))),
+          x: Math.max(0, Math.trunc(numOr(x.x, 0)))
+        }))
         : [];
       if (taken.length > count) taken = taken.slice(0, count);
       return {
@@ -2054,12 +2058,13 @@ function takeNegPoints(k, q){
   const want = -numOr(q.p, 0);
   const baseP = Math.max(0, numOr(k.points, 0));
   const baseT = getTotalXp(k);
+  const baseX = Math.max(0, numOr(k.xp, 0));
   k.points = Math.max(0, baseP - want);
   k.totalXp = Math.max(0, baseT - want);
   /* 레벨은 깎지 않고, 경험치도 0 아래로는 내려가지 않게만 */
-  k.xp = Math.max(0, k.xp - wonToXp(want));
+  k.xp = Math.max(0, baseX - wonToXp(want));
   q.taken = (Array.isArray(q.taken) ? q.taken : [])
-    .concat([{ p: baseP - k.points, t: baseT - k.totalXp }]);
+    .concat([{ p: baseP - k.points, t: baseT - k.totalXp, x: baseX - k.xp }]);
 }
 function giveBackNegPoints(k, q){
   const arr = Array.isArray(q.taken) ? q.taken : [];
@@ -2067,9 +2072,10 @@ function giveBackNegPoints(k, q){
   const want = -numOr(q.p, 0);
   const backP = last ? Math.max(0, Math.trunc(numOr(last.p, 0))) : want;
   const backT = last ? Math.max(0, Math.trunc(numOr(last.t, 0))) : want;
+  const backX = last ? Math.max(0, Math.trunc(numOr(last.x, 0))) : wonToXp(want);
   k.points = Math.max(0, numOr(k.points, 0) + backP);
   k.totalXp = Math.max(0, getTotalXp(k) + backT);
-  k.xp = Math.min(99, k.xp + wonToXp(backP));
+  k.xp = Math.min(99, Math.max(0, numOr(k.xp, 0)) + backX);
 }
 
 function toggleQuest(key, qid, checked){
