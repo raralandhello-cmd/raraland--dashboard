@@ -652,8 +652,6 @@
     .q-add input[type=text]{flex:1 1 100%; min-width:0;}
     .q-add select{padding:9px 7px; font-size:12.5px;}
     .q-add .add-btn{margin-left:auto;}
-
-    /* 오른쪽 위시리스트 — 이름·가격이 쪼개지지 않게 */
     .wish{gap:7px; padding:9px 10px;}
     .wish .body{flex:1 1 auto; min-width:84px;}
     .wish .wt{font-size:12.5px;}
@@ -664,6 +662,25 @@
     .wish-filters button{font-size:11px; padding:4px 9px;}
     .w-add{gap:5px; flex-wrap:wrap;}
     .w-add input[type=text]{flex:1 1 100%;}
+  }
+  /* ---------- 퀘스트 줄 2단 구조 (아이패드 ~ 작은 노트북 폭) ----------
+     이 폭대에서는 카드가 좌우로 몫을 나눠 쓰면서 퀘스트 칸이 좁아지므로,
+     체크·번호·제목을 첫 줄에, 보상 배지와 ▲▼✕를 둘째 줄에 두어
+     제목이 짜부라지지 않게 합니다. (넓은 화면은 기존 한 줄 그대로) */
+  @media (min-width:861px) and (max-width:1480px){
+    .quest, .quest.multi{
+      display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+      grid-template-areas:"c t t" "p p m";
+      column-gap:9px; row-gap:4px; padding:10px 11px; align-items:center;
+    }
+    .quest input[type=checkbox]{grid-area:c; align-self:center;}
+    .quest.multi .ctr{grid-area:c; align-self:center;}
+    .quest .qt{grid-area:t;}
+    .quest .pts{grid-area:p; justify-self:start; white-space:nowrap;}
+    .quest .q-ctrls{grid-area:m; margin-left:0; align-self:end; justify-self:end;}
+    .quest .mv-pair{flex-direction:row; gap:2px;}
+    .mv{width:26px; height:23px;}
+    .quest .del-x{padding:4px 4px; font-size:15px;}
   }
   @media (max-width:760px){
     main{grid-template-columns:1fr; padding:14px;}
