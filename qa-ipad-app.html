@@ -585,13 +585,11 @@
     main{
       padding:13px 13px 26px; gap:12px;
       grid-template-columns:240px minmax(0,1fr) minmax(0,1fr);
-      grid-template-rows:auto auto;
     }
-    /* 1열 1행: 달력 · D-Day · 하고 싶은 말 */
+    /* 1열: 달력 · D-Day · 하고 싶은 말 (+ 엄마 이거 사주세요 — 아래 스크립트가 이 사이드바 안으로 옮깁니다) */
     main > .col{grid-column:1; grid-row:1;}
-    /* 1열 2행: 엄마 이거 사주세요 — 하고 싶은 말 바로 밑에 붙임 */
-    main .wish-area{grid-column:1; grid-row:2;}
-    /* 2·3열: 라희 · 라은 — 달력 카드 높이에 밀리지 않고 꼭대기부터 나란히 */
+    main .wish-area{grid-column:1;}
+    /* 2·3열: 라희 · 라은 — 위에서부터 빈틈없이 나란히 */
     main .quest-area{grid-column:2/4; grid-row:1; grid-template-columns:1fr 1fr; gap:12px;}
     .col{gap:12px;}
     .card{padding:12px;}
@@ -2582,6 +2580,31 @@ document.getElementById("resetAllBtn").onclick = ()=>{
 
 /* ---------- 렌더 ---------- */
 function renderAll(){ renderCal(); renderDday(); renderNotes(); renderQuests(); renderWish(); tick(); }
+
+/* ---------- 구형 아이패드 가로(861~1240px) 3컬럼 ----------
+   이 폭에서는 왼쪽 1열에 달력 → D-Day → 하고 싶은 말 → 엄마 이거 사주세요 순서로 쌓고,
+   오른쪽 두 칸은 라희·라은이 꼭대기부터 나란히 씁니다.
+   그리드에 그냥 두면 라희·라은 카드가 길어서 위시 카드가 화면 저 아래로 밀리므로,
+   위시 카드를 사이드바 칸 안으로 넣었다가(넓은 화면에서는 다시 원래 자리로) 배치합니다. */
+const ipad3colMQ = window.matchMedia("(min-width:861px) and (max-width:1240px)");
+function layoutIpad3col(){
+  const main = document.querySelector("main");
+  if (!main) return;
+  let side = null, wish = null;
+  for (const el of main.children){
+    if (el.classList.contains("wish-area")) wish = el;
+    else if (!side && el.classList.contains("col")) side = el;
+  }
+  if (!side || !wish) return;
+  if (ipad3colMQ.matches){
+    if (wish.parentElement !== side) side.appendChild(wish);
+  } else if (wish.parentElement !== main){
+    main.appendChild(wish);
+  }
+}
+if (ipad3colMQ.addEventListener) ipad3colMQ.addEventListener("change", layoutIpad3col);
+else if (ipad3colMQ.addListener) ipad3colMQ.addListener(layoutIpad3col);
+layoutIpad3col();
 
 Sync.init();
 renderAll();
