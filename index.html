@@ -576,6 +576,49 @@
     main .quest-area{grid-column:2; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;}
     main .wish-area{grid-column:1 / -1;}
   }
+  /* ---------- 아이패드 가로(≈1024×768) ~ 노트북: 4컬럼 유지 + 퀘스트 2줄 ----------
+     사이드바(달력/D-Day·위시)를 줄여 가운데 라희·라은 컬럼 폭을 넓히고,
+     퀘스트 한 줄은 1줄째 [체크/−0+] + 번호 + 이모지·제목 / 2줄째 [+100원] … [▲▼✕]
+     로 나눠 제목이 여러 줄로 짜부라지지 않게 합니다. */
+  @media (min-width:861px) and (max-width:1240px){
+    main{
+      padding:14px 14px 26px; gap:14px;
+      grid-template-columns:clamp(158px,18.5vw,202px) minmax(0,1fr) minmax(0,1fr) clamp(158px,18.5vw,202px);
+    }
+    main .quest-area{grid-column:2/4; grid-template-columns:1fr 1fr; gap:14px;}
+    main .wish-area{grid-column:4;}
+    .col{gap:14px;}
+    .card{padding:13px;}
+
+    /* 퀘스트 행 — 좁은 컬럼에서도 제목이 찌그러지지 않는 2단 구조 */
+    .quest, .quest.multi{
+      display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+      grid-template-areas:"c t t" ". p m";
+      column-gap:9px; row-gap:4px; padding:10px 11px; align-items:center;
+    }
+    .quest input[type=checkbox]{grid-area:c; align-self:center;}
+    .quest.multi .ctr{grid-area:c; align-self:center; gap:1px; padding:2px;}
+    .quest .qt{grid-area:t;}
+    .quest .pts{grid-area:p; justify-self:start;}
+    .quest .q-ctrls{grid-area:m; margin-left:0; align-self:end; justify-self:end;}
+    /* 카운터·이동 버튼은 한 단계 작게 */
+    .ctr button{width:25px; height:25px; font-size:15px;}
+    .ctr .n{min-width:19px; font-size:13px;}
+    .mv{width:27px; height:22px;}
+
+    /* 카드 헤더 — 좁은 폭에서 깜끔하게 줄바꿈 */
+    .kid-id .name{font-size:17px;}
+    .kid-id .sub{gap:5px; margin-top:5px;}
+    .kid-id .sub .lv, .kid-id .dex, .egg-badge, .tot{font-size:10.5px; padding:3px 7px;}
+    .q-head{flex-wrap:wrap; row-gap:2px; margin:12px 2px 7px;}
+    .q-head .t{font-size:13px;}
+    .reset-total{font-size:10.5px; padding:4px 8px;}
+    .reset-day{font-size:11.5px;}
+    .q-add{gap:6px; flex-wrap:wrap;}
+    .q-add input[type=text]{flex:1 1 100%; min-width:0;}
+    .q-add select{padding:9px 7px; font-size:12.5px;}
+    .q-add .add-btn{margin-left:auto;}
+  }
   @media (max-width:760px){
     main{grid-template-columns:1fr; padding:14px;}
     .dex-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));}
