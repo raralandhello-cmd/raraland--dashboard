@@ -582,13 +582,40 @@
      로 나눠 제목이 여러 줄로 짜부라지지 않게 합니다. */
   @media (min-width:861px) and (max-width:1240px){
     main{
-      padding:14px 14px 26px; gap:14px;
-      grid-template-columns:clamp(158px,18.5vw,202px) minmax(0,1fr) minmax(0,1fr) clamp(158px,18.5vw,202px);
+      padding:13px 13px 26px; gap:12px;
+      grid-template-columns:clamp(190px,20vw,210px) minmax(0,1fr) minmax(0,1fr) clamp(190px,20vw,210px);
     }
-    main .quest-area{grid-column:2/4; grid-template-columns:1fr 1fr; gap:14px;}
+    main .quest-area{grid-column:2/4; grid-template-columns:1fr 1fr; gap:12px;}
     main .wish-area{grid-column:4;}
-    .col{gap:14px;}
-    .card{padding:13px;}
+    .col{gap:12px;}
+    .card{padding:12px;}
+
+    /* 왼쪽 달력·D-Day·하고 싶은 말도 좁은 사이드바 폭에 맞춰 압축 */
+    .cal-top{gap:4px; margin-bottom:6px;}
+    .cal-top h2{font-size:14.5px; white-space:nowrap;}
+    .cal-top button{width:28px; height:28px; font-size:13px; border-radius:10px;}
+    .cal-top .today-btn{padding:0 8px; font-size:10.5px;}
+    .cal-grid{gap:1px;}
+    .cal-dow{font-size:9.5px; padding:3px 0;}
+    .cal-cell{font-size:11.5px; border-radius:9px;}
+    .cal-cell .dots{bottom:2px;}
+    .card-head h2{font-size:14.5px;}
+    .card-head .count{font-size:11px; padding:3px 8px;}
+    #ddayList{gap:6px;}
+    .dday-item{flex-wrap:wrap; gap:4px 6px; padding:8px 9px; border-radius:13px;}
+    .dday-item .ico{font-size:16px;}
+    .dday-item .txt{flex:1 1 100px; min-width:0;}
+    .dday-item .t{font-size:12px; line-height:1.25;}
+    .dday-item .d{font-size:10px; margin-top:1px;}
+    .dday-item .badge{font-size:10.5px; padding:3px 7px; margin-left:auto;}
+    .dday-item .mv-pair{flex-direction:row; gap:2px;}
+    .dday-item .mv{width:24px; height:21px;}
+    .note{gap:6px; padding:9px 10px; border-radius:13px;}
+    .note .nt{font-size:12.5px;}
+    .note-add{gap:5px; flex-wrap:wrap;}
+    .note-add input[type=text]{flex:1 1 100%;}
+    .note-add select{max-width:none; padding:9px 6px;}
+    .note-add .add-btn{margin-left:auto;}
 
     /* 퀘스트 행 — 좁은 컬럼에서도 제목이 찌그러지지 않는 2단 구조 */
     .quest, .quest.multi{
@@ -609,7 +636,11 @@
     .quest .del-x{padding:4px 4px; font-size:15px;}
 
     /* 카드 헤더 — 좁은 폭에서 깜끔하게 줄바꿈 */
-    .kid-id .name{font-size:17px;}
+    .kid-top{gap:9px;}
+    .avatar{width:56px; height:56px; border-radius:17px;}
+    .avatar-name{font-size:9.5px;}
+    .kid-id .name{font-size:16.5px;}
+    .kid-id .cls{font-size:10.5px; padding:2px 7px;}
     .kid-id .sub{gap:5px; margin-top:5px;}
     .kid-id .sub .lv, .kid-id .dex, .egg-badge, .tot{font-size:10.5px; padding:3px 7px;}
     .q-head{flex-wrap:wrap; row-gap:2px; margin:12px 2px 7px;}
@@ -620,6 +651,18 @@
     .q-add input[type=text]{flex:1 1 100%; min-width:0;}
     .q-add select{padding:9px 7px; font-size:12.5px;}
     .q-add .add-btn{margin-left:auto;}
+
+    /* 오른쪽 위시리스트 — 이름·가격이 쪼개지지 않게 */
+    .wish{gap:7px; padding:9px 10px;}
+    .wish .body{flex:1 1 auto; min-width:84px;}
+    .wish .wt{font-size:12.5px;}
+    .wish .memo{font-size:11px;}
+    .wish .who{font-size:10px; padding:2px 6px;}
+    .wish .mv-pair{flex-direction:row; gap:2px;}
+    .wish-filters{gap:4px;}
+    .wish-filters button{font-size:11px; padding:4px 9px;}
+    .w-add{gap:5px; flex-wrap:wrap;}
+    .w-add input[type=text]{flex:1 1 100%;}
   }
   @media (max-width:760px){
     main{grid-template-columns:1fr; padding:14px;}
