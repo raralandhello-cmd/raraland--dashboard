@@ -2590,10 +2590,10 @@ const ipad3colMQ = window.matchMedia("(min-width:861px) and (max-width:1240px)")
 function layoutIpad3col(){
   const main = document.querySelector("main");
   if (!main) return;
-  let side = null, wish = null;
+  const wish = main.querySelector(".wish-area");
+  let side = null;
   for (const el of main.children){
-    if (el.classList.contains("wish-area")) wish = el;
-    else if (!side && el.classList.contains("col")) side = el;
+    if (el.classList.contains("col") && !el.classList.contains("wish-area")){ side = el; break; }
   }
   if (!side || !wish) return;
   if (ipad3colMQ.matches){
