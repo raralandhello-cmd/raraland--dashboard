@@ -250,12 +250,47 @@
     box-shadow:inset 0 0 0 1px #ffd0e2; font-variant-numeric:tabular-nums;
   }
   .quest .qt{flex:1; font-size:13.5px; font-weight:700; min-width:0; word-break:keep-all;}
+
+  /* ---------- 여러 번 적립( − N + ) 퀘스트 ----------
+     빨래통에 넣기·정리·10분 공부처럼 하루에 여러 번 하는 일은
+     체크박스 대신 카운터로 세고, 한 번 누를 때마다 보상이 쌓여요.
+     (폰에서도 버튼이 겹치거나 잘리지 않게 2줄 그리드로 배치) */
+  .quest.multi{
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"c t m" "c p m"; align-items:center;
+    column-gap:10px; row-gap:3px;
+  }
+  .quest.multi .ctr{grid-area:c;}
+  .quest.multi .qt{grid-area:t; text-decoration:none; color:var(--ink);}
+  .quest.multi .pts{grid-area:p; justify-self:start;}
+  .quest.multi .q-ctrls{grid-area:m; margin-left:0; align-self:center;}
+  /* 한 번이라도 하면 은은한 완료 배경만 (계속 누를 수 있으니 취소선은 없음) */
+  .quest.multi.has-count{background:#f4fbf7; border-color:#ddf1e6;}
+  .ctr{
+    display:flex; align-items:center; gap:2px; flex:0 0 auto;
+    background:#f6f3fe; border:2px solid #ece6f8; border-radius:999px; padding:2px;
+  }
+  .ctr button{
+    display:flex; align-items:center; justify-content:center;
+    width:29px; height:29px; padding:0; border:none; border-radius:999px;
+    font-size:17px; font-weight:900; line-height:1;
+    touch-action:manipulation; user-select:none; -webkit-user-select:none;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .ctr .minus{background:#fff; color:#b0a4cf; box-shadow:0 1px 4px rgba(120,100,180,.14);}
+  .ctr .minus:active{transform:scale(.88); background:#efe9fb;}
+  .ctr .minus[disabled]{opacity:.32; box-shadow:none; cursor:default;}
+  .ctr .plus{background:linear-gradient(135deg,#b7a8f5,#8f7ce8); color:#fff; box-shadow:0 3px 9px rgba(143,124,232,.42);}
+  .ctr .plus:active{transform:scale(.88);}
+  .ctr .n{min-width:24px; text-align:center; font-size:14px; font-weight:900; color:#a99cd6; font-variant-numeric:tabular-nums;}
+  .ctr .n.on{color:#1f8a5c;}
   .q-add{display:flex; gap:8px; margin-top:11px;}
   .q-add input[type=text]{flex:1;}
   .q-add select{
     border:2px solid #efeaf8; background:#faf8fe; border-radius:14px;
     padding:10px 8px; font-size:13px; font-weight:700; flex:0 0 auto;
   }
+  .q-add select.mode{color:#8a5cd6; border-color:#e6dcfa; background:#f8f4ff;}
   .level-pop{
     position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
     background:rgba(255,255,255,.88); backdrop-filter:blur(4px);
@@ -539,9 +574,14 @@
     .quest .mv-pair, .wish .mv-pair{flex-direction:row; gap:3px;}
     .mv{width:28px; height:26px; font-size:10px;}
     .del-x{align-self:center; padding:4px 5px;}
-    .q-add{gap:6px;}
-    .q-add input[type=text]{flex:1 1 90px; min-width:0;}
+    .q-add{gap:6px; flex-wrap:wrap;}
+    .q-add input[type=text]{flex:1 1 100%; min-width:0;}
     .q-add select{flex:0 0 auto; padding:9px 6px; font-size:12.5px;}
+    .q-add .add-btn{margin-left:auto;}
+    /* 여러 번 적립 행: 폰에서는 카운터·이름·보상이 겹치지 않게 */
+    .quest.multi{column-gap:8px;}
+    .ctr button{width:27px; height:27px; font-size:16px;}
+    .ctr .n{min-width:22px; font-size:13.5px;}
     .add-btn{width:42px; flex:0 0 42px;}
     .add-form .row{gap:6px;}
     .wish{flex-wrap:wrap; gap:6px 7px; padding:10px;}
@@ -709,14 +749,14 @@ const DEFAULT_STATE = () => ({
         { id:uid(), t:"🪥 세수&양치질하기", p:100, done:false },
         { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:100, done:false },
         { id:uid(), t:"🥤 물통 꺼내놓기", p:100, done:false },
-        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false },
-        { id:uid(), t:"🎹 피아노/바이올린 10분", p:100, done:false },
+        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"🎹 피아노/바이올린 10분", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"🎒 내일 가방 준비하기", p:100, done:false },
         { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:100, done:false },
-        { id:uid(), t:"👟 신발 정리", p:100, done:false },
-        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false },
-        { id:uid(), t:"📚 책상 정리", p:100, done:false },
-        { id:uid(), t:"✏️ 공부 10분", p:100, done:false }
+        { id:uid(), t:"👟 신발 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"📚 책상 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 }
       ]
     },
     ella: {
@@ -729,14 +769,14 @@ const DEFAULT_STATE = () => ({
         { id:uid(), t:"🪥 세수&양치질하기", p:100, done:false },
         { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:100, done:false },
         { id:uid(), t:"🥤 물통 꺼내놓기", p:100, done:false },
-        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false },
-        { id:uid(), t:"🎨 그림그리기 10분", p:100, done:false },
+        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"🎨 그림그리기 10분", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"🎒 내일 가방 준비하기", p:100, done:false },
         { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:100, done:false },
-        { id:uid(), t:"👟 신발 정리", p:100, done:false },
-        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false },
-        { id:uid(), t:"📚 책상 정리", p:100, done:false },
-        { id:uid(), t:"✏️ 공부 10분", p:100, done:false }
+        { id:uid(), t:"👟 신발 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"📚 책상 정리", p:100, done:false, multi:true, count:0 },
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 }
       ]
     }
   },
@@ -872,6 +912,30 @@ function ddayBadge(dateStr){
 const LS_KEY = "lalaland-dashboard-v1";
 /* 데이터 버전 (2 = 적립금 원 단위) — load() 가 가장 먼저 쓰기 때문에 맨 위에 둡니다 */
 const STATE_VER = 2;
+
+/* ============================================================
+   🔁 여러 번 적립(− N +) 퀘스트
+   ------------------------------------------------------------
+   · 빨래통에 넣기·정리·10분 공부처럼 하루에 여러 번 할 수 있는 일은
+     체크박스 대신 카운터로 세고, 할 때마다 그 퀘스트의 적립금(q.p)이 쌓입니다.
+   · 예전 데이터(multi 값이 없는 퀘스트)에 아래 이름이 있으면 자동으로
+     여러 번 적립으로 바꿔 주고, 이미 체크돼 있었다면 1회로 남겨 둡니다.
+   ※ load() 가 STATE_VER 보다 먼저 실행되므로 이 목록도 그 위에 있어야 합니다.
+   ============================================================ */
+const MULTI_QUEST_TEXTS = [
+  "🧺 입었던 옷 빨래통에 넣기",
+  "🎹 피아노/바이올린 10분",
+  "🎨 그림그리기 10분",
+  "👟 신발 정리",
+  "🛏️ 이불 정리",
+  "📚 책상 정리",
+  "✏️ 공부 10분"
+];
+/* 이모지 변형 선택자(️)나 띄어쓰기 차이 때문에 못 알아보지 않도록 다듬어 비교 */
+function questKey(t){ return String(t == null ? "" : t).replace(/[\uFE0E\uFE0F]/g, "").replace(/\s+/g, " ").trim(); }
+const MULTI_QUEST_KEYS = MULTI_QUEST_TEXTS.map(questKey);
+function isMultiQuestText(t){ return MULTI_QUEST_KEYS.indexOf(questKey(t)) >= 0; }
+
 let state = load();
 let saveTimer = null;
 
@@ -904,6 +968,7 @@ function migrateToWon(s){
 }
 /* "1,700원" 처럼 보기 좋게 */
 function fmtWon(n){ return Math.max(0, Math.trunc(numOr(n, 0))).toLocaleString("ko-KR") + "원"; }
+
 
 /* 예전 데이터(localStorage·Firebase)에도 새 필드가 자연스럽게 붙도록
    읽어 들일 때마다 모자란 값을 채워 줍니다. (기존 기록은 그대로 유지) */
@@ -940,12 +1005,25 @@ function normalizeState(s){
     k.points = Math.max(0, Math.trunc(numOr(k.points, 0)));
     /* ⭐ 퀘스트 */
     if (!Array.isArray(k.quests)) k.quests = [];
-    k.quests = k.quests.filter(q => q && typeof q === "object").map(q => ({
-      id: q.id || uid(),
-      t: String(q.t === undefined || q.t === null ? "퀘스트" : q.t),
-      p: Math.max(0, Math.trunc(numOr(q.p, 100))),
-      done: !!q.done
-    }));
+    k.quests = k.quests.filter(q => q && typeof q === "object").map(q => {
+      const t = String(q.t === undefined || q.t === null ? "퀘스트" : q.t);
+      /* 여러 번 적립: 예전 기록(multi 값이 없던 퀘스트)은 이름을 보고 알아서 바꿔 줍니다 */
+      const multi = (q.multi === undefined || q.multi === null) ? isMultiQuestText(t) : !!q.multi;
+      const done = !!q.done;
+      let count = Math.max(0, Math.trunc(numOr(q.count, 0)));
+      /* 이미 체크해 둔 기록이 있으면 1회로 남겨서 오늘 받은 적립금이 날아가지 않게 */
+      if (multi && done && count === 0) count = 1;
+      if (!multi) count = 0;
+      return {
+        id: q.id || uid(),
+        t,
+        p: Math.max(0, Math.trunc(numOr(q.p, 100))),
+        /* 여러 번 적립 퀘스트는 count 가 기준 (한 번이라도 했으면 오늘 완료) */
+        done: multi ? count > 0 : done,
+        multi,
+        count
+      };
+    });
     /* 🥚 품고 있는 몬스터 알 (사고 나서 30분 뒤 부화) */
     if (!Array.isArray(k.pokeEggs)) k.pokeEggs = [];
     k.pokeEggs = k.pokeEggs.filter(e => e && typeof e === "object")
@@ -1036,7 +1114,7 @@ function checkMidnightReset(){
     const k = state.kids[key];
     if (!k || !Array.isArray(k.quests)) continue;
     const keepTotal = getTotalXp(k);   // 누적 적립금은 그대로 이어서
-    k.quests.forEach(q => { q.done = false; });
+    k.quests.forEach(q => { q.done = false; q.count = 0; });
     k.xp = 0;
     k.totalXp = keepTotal;
     k.bonusDate = "";                  // 오늘의 올클리어 보너스도 새로
@@ -1580,9 +1658,15 @@ function clsLabel(cls){
   return String(cls == null ? "" : cls).split("·")[0].replace(/\s+/g, " ").trim();
 }
 function kidProgress(k){
-  const total = k.quests.length, done = k.quests.filter(q=>q.done).length;
+  /* 여러 번 적립 퀘스트는 한 번이라도 했으면(count>0) 오늘 완료로 칩니다 */
+  const total = k.quests.length, done = k.quests.filter(isQuestDone).length;
   return {total, done};
 }
+function isQuestDone(q){
+  if (!q) return false;
+  return q.multi ? Math.max(0, Math.trunc(numOr(q.count, 0))) > 0 : !!q.done;
+}
+function questCount(q){ return Math.max(0, Math.trunc(numOr(q && q.count, 0))); }
 /* 누적 적립금 — totalXp가 아직 없는 예전 데이터(Firebase·localStorage)는
    지금 레벨·경험치에서 자연스럽게 이어서 계산합니다. */
 function getTotalXp(k){
@@ -1644,10 +1728,16 @@ function renderQuests(){
       </div>
       <ul class="quest-list" data-qkey="${key}">
         ${k.quests.length ? k.quests.map((q,qi)=>`
-          <li class="quest ${q.done?"done":""}">
-            <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
+          <li class="${q.multi ? `quest multi${questCount(q)>0?" has-count":""}` : `quest${q.done?" done":""}`}">
+            ${q.multi
+              ? `<span class="ctr" role="group" aria-label="${esc(q.t)} 횟수">
+                  <button class="minus" data-qminus="${q.id}"${questCount(q)===0?" disabled":""} aria-label="하나 빼기" title="하나 빼기">−</button>
+                  <span class="n${questCount(q)>0?" on":""}" data-qcount>${questCount(q)}</span>
+                  <button class="plus" data-qplus="${q.id}" aria-label="하나 더 적립" title="한 번 더 하면 적립금 +${q.p}원">+</button>
+                </span>`
+              : `<input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">`}
             <span class="qt">${esc(q.t)}</span>
-            <span class="pts" title="체크하면 적립금 +${q.p}원 (다이소 이용권도 함께 쌓여요)">+${fmtWon(q.p)}</span>
+            <span class="pts" title="${q.multi ? `한 번 할 때마다 적립금 +${q.p}원` : `체크하면 적립금 +${q.p}원`} (다이소 이용권도 함께 쌓여요)">+${fmtWon(q.p)}</span>
             <span class="q-ctrls">
               <span class="mv-pair">
                 <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
@@ -1662,6 +1752,9 @@ function renderQuests(){
         <select data-qpts aria-label="적립금 선택">
           <option value="100" selected>+100원</option><option value="200">+200원</option>
           <option value="300">+300원</option><option value="500">+500원</option>
+        </select>
+        <select class="mode" data-qmode aria-label="적립 방식" title="한 번만 하는 일은 1회, 여러 번 할 수 있는 일은 여러 번">
+          <option value="once" selected>1회</option><option value="multi">여러 번</option>
         </select>
         <button class="add-btn" data-act="addQuest" aria-label="퀘스트 추가">+</button>
       </div>
@@ -1881,6 +1974,7 @@ function toggleQuest(key, qid, checked){
   const k = state.kids[key];
   const q = k.quests.find(x=>x.id===qid);
   if (!q) return;
+  if (q.multi) return;          // 여러 번 적립 퀘스트는 − N + 카운터로만 (bumpQuest)
   if (q.done === checked) return;
   q.done = checked;
   if (checked){
@@ -1900,6 +1994,40 @@ function toggleQuest(key, qid, checked){
     /* 체크를 풀면 받았던 적립금도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요)
        알은 시간으로 부화하므로 퀘스트 체크와 상관없습니다 */
     k.points = Math.max(0, numOr(k.points, 0) - q.p);
+  }
+  save(); renderAll();
+}
+
+/* ============================================================
+   🔁 여러 번 적립 — − N + 카운터
+   ------------------------------------------------------------
+   · +  : 한 번 더! 횟수 +1, 보유 적립금·다이소 이용권(누적)도 q.p 만큼 증가
+   · −  : 잘못 눌렀을 때 되돌리기. 0회일 때는 눌리지 않음
+   · 0시가 지나면 횟수는 0으로 돌아가고, 쌓인 적립금·이용권은 그대로
+   ============================================================ */
+function bumpQuest(key, qid, dir){
+  const k = state.kids[key]; if (!k) return;
+  const q = k.quests.find(x => x.id === qid); if (!q || !q.multi) return;
+  const cur = questCount(q);
+  if (dir > 0){
+    q.count = cur + 1;
+    q.done = true;
+    k.totalXp = getTotalXp(k) + q.p;
+    k.points = Math.max(0, numOr(k.points, 0) + q.p);
+    k.xp += wonToXp(q.p);
+    while (k.xp >= 100){
+      k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
+      k._celebrate = true;
+      setTimeout(()=>{ renderQuests(); }, 10);
+    }
+    maybeDailyBonus(k);
+  } else {
+    if (cur <= 0) return;
+    q.count = cur - 1;
+    q.done = q.count > 0;
+    k.totalXp = Math.max(0, getTotalXp(k) - q.p);
+    k.points = Math.max(0, numOr(k.points, 0) - q.p);
+    k.xp = Math.max(0, k.xp - wonToXp(q.p));
   }
   save(); renderAll();
 }
@@ -1927,6 +2055,12 @@ document.getElementById("questArea").addEventListener("click", e=>{
   const card = e.target.closest("[data-kid]"); if (!card) return;
   const key = card.dataset.kid, k = state.kids[key];
 
+  /* 🔁 여러 번 적립 카운터 — − / + */
+  const qplus = e.target.closest("[data-qplus]");
+  if (qplus){ bumpQuest(key, qplus.dataset.qplus, +1); return; }
+  const qminus = e.target.closest("[data-qminus]");
+  if (qminus){ if (!qminus.disabled) bumpQuest(key, qminus.dataset.qminus, -1); return; }
+
   /* ▲▼ 퀘스트 순서 바꾸기 */
   const qmv = e.target.closest("[data-qmove]");
   if (qmv){
@@ -1951,7 +2085,7 @@ document.getElementById("questArea").addEventListener("click", e=>{
   if (act === "avatar"){ openAvatarPicker(card); }
   else if (act === "resetDay"){
     const keepTotal = getTotalXp(k);   // 오늘 번 돈도 누적에는 그대로 남깁니다
-    k.quests.forEach(q=>q.done=false);
+    k.quests.forEach(q=>{ q.done=false; q.count=0; });
     k.xp = 0;
     k.totalXp = keepTotal;
     k.bonusDate = "";                  // 오늘의 올클리어 보너스도 다시
@@ -1968,7 +2102,8 @@ document.getElementById("questArea").addEventListener("click", e=>{
     const inp = card.querySelector("[data-qnew]");
     const t = inp.value.trim(); if (!t) return;
     const p = +card.querySelector("[data-qpts]").value;
-    k.quests.push({id:uid(), t, p, done:false});
+    const multi = card.querySelector("[data-qmode]").value === "multi";
+    k.quests.push({id:uid(), t, p, done:false, multi, count:0});
     save(); renderAll();
   }
   else if (e.target.closest("[data-qdel]")){
@@ -1988,7 +2123,8 @@ document.getElementById("questArea").addEventListener("keydown", e=>{
   const card = inp.closest("[data-kid]"), k = state.kids[card.dataset.kid];
   const t = inp.value.trim(); if (!t) return;
   const p = +card.querySelector("[data-qpts]").value;
-  k.quests.push({id:uid(), t, p, done:false});
+  const multi = card.querySelector("[data-qmode]").value === "multi";
+  k.quests.push({id:uid(), t, p, done:false, multi, count:0});
   save(); renderAll();
 });
 
