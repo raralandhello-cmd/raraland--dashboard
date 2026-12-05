@@ -5,8 +5,8 @@
 <title>QA 미리보기 (임시)</title>
 <style>
   body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;margin:0;padding:18px;background:#efeaf8;}
-  h1{font-size:15px;margin:0 0 10px;}
-  #status{font-size:13px;font-weight:700;color:#6b5aa8;margin-bottom:12px;}
+  h1{font-size:15px;margin:0 0 8px;}
+  #status{font-size:13px;font-weight:700;color:#6b5aa8;margin-bottom:10px;}
   .phone{width:390px;height:844px;border:10px solid #3a2c64;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(60,40,110,.3);}
   iframe{width:390px;height:844px;border:0;display:block;}
 </style>
@@ -20,12 +20,31 @@ const KEY = "lalaland-dashboard-v1";
 const URL = "https://raraland-default-rtdb.firebaseio.com/lalaland-dashboard.json";
 const st = document.getElementById("status");
 const frame = document.getElementById("frame");
+const to = new URLSearchParams(location.search).get("to") || "top";
 fetch(URL, { cache: "no-store" })
   .then(r => r.json())
   .then(v => {
     localStorage.setItem(KEY, JSON.stringify(v));
-    st.textContent = "실시간 데이터로 화면을 채웠어요 (퀘스트 " +
-      Object.keys(v.kids || {}).map(k => k + " " + (v.kids[k].quests || []).length).join(" · ") + ")";
+    st.textContent = "실시간 데이터 (퀘스트 " +
+      Object.keys(v.kids || {}).map(k => k + " " + (v.kids[k].quests || []).length).join(" · ") + ") · 위치: " + to;
+    frame.onload = () => {
+      const d = frame.contentDocument, w = frame.contentWindow;
+      let y = 0;
+      try {
+        if (to === "stella") {
+          const card = d.querySelector('.kid-card[data-kid="stella"]');
+          y = card ? card.getBoundingClientRect().top + w.scrollY - 8 : 0;
+        } else if (to === "newquest") {
+          const items = Array.from(d.querySelectorAll('.kid-card[data-kid="stella"] li.quest'));
+          const hit = items.find(li => li.textContent.includes("신발 정리"));
+          y = hit ? hit.getBoundingClientRect().top + w.scrollY - 120 : 0;
+        } else if (to === "poke") {
+          const box = d.querySelector('.kid-card[data-kid="stella"] .poke-box');
+          y = box ? box.getBoundingClientRect().top + w.scrollY - 8 : 0;
+        }
+        w.scrollTo(0, y);
+      } catch(e) { st.textContent += " · scroll ERR " + e.message; }
+    };
     frame.src = "index.html?v=" + Date.now();
   })
   .catch(e => { st.textContent = "불러오기 실패: " + e.message; });
