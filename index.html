@@ -646,6 +646,7 @@
     <div class="card">
       <div class="card-head"><h2>📅 D-Day</h2><span class="count" id="ddayCount"></span></div>
       <ul id="ddayList"></ul>
+      <div class="note-pages" id="ddayPages"></div>
       <div class="add-form">
         <div class="row">
           <input type="date" id="ddayDate" aria-label="날짜">
@@ -1642,13 +1643,27 @@ function moveDday(id, dir){
   const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
   return true;
 }
+const DDAY_PER_PAGE = 5;
+let ddayPage = 1;              // 지금 보고 있는 페이지 (1부터)
 function renderDday(){
   const n = bkkNow();
   const items = ddaySorted();
   document.getElementById("ddayCount").textContent = `${items.length}개`;
   const ul = document.getElementById("ddayList");
-  if (!items.length){ ul.innerHTML = `<div class="empty">등록된 D-Day가 없어요<br>아래에서 새로 추가해 보세요 📅</div>`; return; }
-  ul.innerHTML = items.map((x,xi)=>{
+  const pagesBox = document.getElementById("ddayPages");
+  if (!items.length){
+    ul.innerHTML = `<div class="empty">등록된 D-Day가 없어요<br>아래에서 새로 추가해 보세요 📅</div>`;
+    if (pagesBox) pagesBox.innerHTML = "";
+    return;
+  }
+  /* 한 페이지에 5개씩 — 날짜순 정렬은 그대로 두고 페이지로만 나눕니다. */
+  const totalPages = Math.max(1, Math.ceil(items.length / DDAY_PER_PAGE));
+  if (!Number.isFinite(ddayPage) || ddayPage < 1) ddayPage = 1;
+  if (ddayPage > totalPages) ddayPage = totalPages;
+  const start = (ddayPage - 1) * DDAY_PER_PAGE;
+  const shown = items.slice(start, start + DDAY_PER_PAGE);
+  ul.innerHTML = shown.map((x,si)=>{
+    const xi = start + si;                       // 전체(날짜순) 목록에서의 자리
     const b = ddayBadge(x.date);
     const [,tm,td] = x.date.split("-").map(Number);
     const dow = ["일","월","화","수","목","금","토"][new Date(x.date+"T00:00:00").getDay()];
@@ -1664,7 +1679,18 @@ function renderDday(){
       <button class="del-x" data-dday="${x.id}" aria-label="삭제">✕</button>
     </li>`;
   }).join("");
+  if (pagesBox){
+    pagesBox.innerHTML = totalPages > 1
+      ? Array.from({length: totalPages}, (_, i) => i + 1)
+          .map(p => `<button class="${p===ddayPage?"on":""}" data-dpg="${p}" aria-label="${p}페이지">${p}</button>`).join("")
+      : "";
+  }
 }
+document.getElementById("ddayPages").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-dpg]"); if (!btn) return;
+  ddayPage = Number(btn.dataset.dpg) || 1;
+  renderDday();                    // 목록만 바뀌어 입력칸·포커스는 그대로
+});
 document.getElementById("ddayList").addEventListener("click", e=>{
   const mv = e.target.closest("[data-dmove]");
   if (mv){
@@ -1680,8 +1706,12 @@ document.getElementById("ddayAdd").onclick = ()=>{
   const date = document.getElementById("ddayDate").value;
   const title = document.getElementById("ddayTitle").value.trim();
   if (!date || !title) return;
-  state.dd.push({id:uid(), date, icon:"📌", title});
+  const item = {id:uid(), date, icon:"📌", title};
+  state.dd.push(item);
   document.getElementById("ddayTitle").value = "";
+  /* 방금 추가한 D-Day가 있는 페이지를 보여 줍니다 */
+  const at = ddaySorted().findIndex(x => x && x.id === item.id);
+  if (at >= 0) ddayPage = Math.floor(at / DDAY_PER_PAGE) + 1;
   save(); renderAll();
 };
 
