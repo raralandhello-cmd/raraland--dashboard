@@ -2604,6 +2604,9 @@ function layoutIpad3col(){
 }
 if (ipad3colMQ.addEventListener) ipad3colMQ.addEventListener("change", layoutIpad3col);
 else if (ipad3colMQ.addListener) ipad3colMQ.addListener(layoutIpad3col);
+/* 아이패드를 돌리거나 창 크기를 바꿀 때도 다시 배치 */
+window.addEventListener("resize", layoutIpad3col);
+window.addEventListener("orientationchange", layoutIpad3col);
 layoutIpad3col();
 
 Sync.init();
