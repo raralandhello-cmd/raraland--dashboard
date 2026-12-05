@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>QA · 🔢 퀘스트 순서 번호 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;background:#efeaf8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;}
+  #status{position:fixed;right:8px;bottom:6px;z-index:9;font-size:11px;font-weight:700;color:#6b5aa8;background:#fff;border-radius:8px;padding:4px 8px;box-shadow:0 2px 8px rgba(80,60,140,.2);}
+  iframe{border:0;display:block;background:#fff;}
+</style>
+</head>
+<body>
+<div id="status">불러오는 중…</div>
+<iframe id="frame" src="about:blank"></iframe>
+<script>
+const p = new URLSearchParams(location.search);
+const W = Number(p.get("w") || 0), H = Number(p.get("h") || 0);
+const frame = document.getElementById("frame"), st = document.getElementById("status");
+if (W){ frame.style.width = W + "px"; frame.style.height = (H || 844) + "px"; }
+else { frame.style.width = "100vw"; frame.style.height = "100vh"; }
+const KEY = "lalaland-dashboard-v1";
+const URL_DB = "https://raraland-default-rtdb.firebaseio.com/lalaland-dashboard.json";
+/* 실제 가족 데이터를 읽기(READ)만 해서 화면에 그대로 띄웁니다. 쓰기는 하지 않습니다. */
+fetch(URL_DB, { cache: "no-store" })
+  .then(r => r.json())
+  .then(v => {
+    localStorage.setItem(KEY, JSON.stringify(v));
+    st.textContent = "읽기 전용 데이터 주입 완료";
+    frame.src = "qa-num-app.html?v=" + Date.now();
+  })
+  .catch(e => { st.textContent = "불러오기 실패: " + e.message; frame.src = "qa-num-app.html?v=" + Date.now(); });
+frame.addEventListener("load", () => {
+  try{
+    const w = frame.contentWindow;
+    /* 저장 무력화 — 미리보기 중에는 DB·localStorage 로 아무것도 쓰지 않음 */
+    w.eval("save=function(){}; persistLocal=function(){}; Sync.push=function(){}; if(Sync.ref){try{Sync.ref.off();}catch(e){} Sync.ref=null;}");
+    st.textContent = "저장 무력화됨 (DB 무변경)";
+  }catch(e){ st.textContent = "저장 무력화 실패: " + e.message; }
+});
+</script>
+</body>
+</html>
