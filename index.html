@@ -266,6 +266,21 @@
   .quest.multi .q-ctrls{grid-area:m; margin-left:0; align-self:center;}
   /* 한 번이라도 하면 은은한 완료 배경만 (계속 누를 수 있으니 취소선은 없음) */
   .quest.multi.has-count{background:#f4fbf7; border-color:#ddf1e6;}
+
+  /* ---------- 😤 마이너스 항목(싸우면 -300원) ----------
+     깎이는 항목은 연한 코랄 톤으로, +100원 배지와 한눈에 구분되게 합니다. */
+  .quest.neg{background:#fff9f8; border-color:#ffe6e1;}
+  .quest.neg .pts{
+    color:#bd3b31; background:linear-gradient(135deg,#ffe5e1,#ffd3cd);
+    box-shadow:inset 0 0 0 1px #ffc7bf;
+  }
+  .quest.neg .ctr{background:#fff3f1; border-color:#ffdcd6;}
+  .quest.neg .ctr .minus{color:#d08b81; box-shadow:0 1px 4px rgba(200,90,70,.14);}
+  .quest.neg .ctr .minus:active{background:#ffebe7;}
+  .quest.neg .ctr .plus{background:linear-gradient(135deg,#ffa695,#ef6a54); box-shadow:0 3px 9px rgba(239,106,84,.38);}
+  .quest.neg .ctr .n{color:#cf8b80;}
+  .quest.neg .ctr .n.on{color:#c0392b;}
+  .quest.neg.has-count{background:#fff1ee; border-color:#ffcdc4;}
   .ctr{
     display:flex; align-items:center; gap:2px; flex:0 0 auto;
     background:#f6f3fe; border:2px solid #ece6f8; border-radius:999px; padding:2px;
@@ -756,7 +771,9 @@ const DEFAULT_STATE = () => ({
         { id:uid(), t:"👟 신발 정리", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"🛏️ 이불 정리", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"📚 책상 정리", p:100, done:false, multi:true, count:0 },
-        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 }
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 },
+        /* 😤 마이너스 항목 — 싸울 때마다 적립금·이용권이 300원씩 줄어요 */
+        { id:uid(), t:"😤 라희·라은 싸우면", p:-300, done:false, multi:true, count:0 }
       ]
     },
     ella: {
@@ -776,7 +793,9 @@ const DEFAULT_STATE = () => ({
         { id:uid(), t:"👟 신발 정리", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"🛏️ 이불 정리", p:100, done:false, multi:true, count:0 },
         { id:uid(), t:"📚 책상 정리", p:100, done:false, multi:true, count:0 },
-        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 }
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false, multi:true, count:0 },
+        /* 😤 마이너스 항목 — 싸울 때마다 적립금·이용권이 300원씩 줄어요 */
+        { id:uid(), t:"😤 라희·라은 싸우면", p:-300, done:false, multi:true, count:0 }
       ]
     }
   },
@@ -1017,7 +1036,8 @@ function normalizeState(s){
       return {
         id: q.id || uid(),
         t,
-        p: Math.max(0, Math.trunc(numOr(q.p, 100))),
+        /* 마이너스 항목(예: 싸우면 -300원)의 음수는 그대로 살립니다 */
+        p: Math.trunc(numOr(q.p, 100)),
         /* 여러 번 적립 퀘스트는 count 가 기준 (한 번이라도 했으면 오늘 완료) */
         done: multi ? count > 0 : done,
         multi,
@@ -1658,8 +1678,10 @@ function clsLabel(cls){
   return String(cls == null ? "" : cls).split("·")[0].replace(/\s+/g, " ").trim();
 }
 function kidProgress(k){
-  /* 여러 번 적립 퀘스트는 한 번이라도 했으면(count>0) 오늘 완료로 칩니다 */
-  const total = k.quests.length, done = k.quests.filter(isQuestDone).length;
+  /* 여러 번 적립 퀘스트는 한 번이라도 했으면(count>0) 오늘 완료로 칩니다.
+     😤 마이너스 항목(싸우면 -300원)은 오늘의 퀘스트 개수·올클리어 계산에서 뺍니다. */
+  const quests = (k.quests || []).filter(q => q && !(numOr(q.p, 0) < 0));
+  const total = quests.length, done = quests.filter(isQuestDone).length;
   return {total, done};
 }
 function isQuestDone(q){
@@ -1727,17 +1749,23 @@ function renderQuests(){
         </span>
       </div>
       <ul class="quest-list" data-qkey="${key}">
-        ${k.quests.length ? k.quests.map((q,qi)=>`
-          <li class="${q.multi ? `quest multi${questCount(q)>0?" has-count":""}` : `quest${q.done?" done":""}`}">
+        ${k.quests.length ? k.quests.map((q,qi)=>{
+          const neg = numOr(q.p, 0) < 0;
+          const ptsTxt = neg ? "-" + fmtWon(-q.p) : "+" + fmtWon(q.p);
+          const ptsTitle = neg
+            ? `한 번 기록할 때마다 적립금 ${fmtWon(-q.p)}씩 줄어요 (다이소 이용권도 함께)`
+            : `${q.multi ? "한 번 할 때마다" : "체크하면"} 적립금 +${fmtWon(q.p)} (다이소 이용권도 함께 쌓여요)`;
+          return `
+          <li class="${q.multi ? `quest multi${neg ? " neg" : ""}${questCount(q) > 0 ? " has-count" : ""}` : `quest${neg ? " neg" : ""}${q.done ? " done" : ""}`}">
             ${q.multi
               ? `<span class="ctr" role="group" aria-label="${esc(q.t)} 횟수">
-                  <button class="minus" data-qminus="${q.id}"${questCount(q)===0?" disabled":""} aria-label="하나 빼기" title="하나 빼기">−</button>
+                  <button class="minus" data-qminus="${q.id}"${questCount(q)===0?" disabled":""} aria-label="${neg ? "하나 되돌리기" : "하나 빼기"}" title="${neg ? "하나 되돌리기(적립금 복구)" : "하나 빼기"}">−</button>
                   <span class="n${questCount(q)>0?" on":""}" data-qcount>${questCount(q)}</span>
-                  <button class="plus" data-qplus="${q.id}" aria-label="하나 더 적립" title="한 번 더 하면 적립금 +${q.p}원">+</button>
+                  <button class="plus" data-qplus="${q.id}" aria-label="${neg ? "한 번 기록" : "하나 더 적립"}" title="${neg ? `한 번 기록하면 적립금 ${fmtWon(-q.p)} 차감` : `한 번 더 하면 적립금 +${fmtWon(q.p)}`}">+</button>
                 </span>`
               : `<input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">`}
             <span class="qt">${esc(q.t)}</span>
-            <span class="pts" title="${q.multi ? `한 번 할 때마다 적립금 +${q.p}원` : `체크하면 적립금 +${q.p}원`} (다이소 이용권도 함께 쌓여요)">+${fmtWon(q.p)}</span>
+            <span class="pts" title="${ptsTitle}">${ptsTxt}</span>
             <span class="q-ctrls">
               <span class="mv-pair">
                 <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
@@ -1745,13 +1773,14 @@ function renderQuests(){
               </span>
               <button class="del-x" data-qdel="${q.id}" aria-label="퀘스트 삭제">✕</button>
             </span>
-          </li>`).join("") : `<li class="empty">퀘스트를 추가해 보세요 ✏️</li>`}
+          </li>`;}).join("") : `<li class="empty">퀘스트를 추가해 보세요 ✏️</li>`}
       </ul>
       <div class="q-add">
         <input type="text" placeholder="퀘스트 추가" data-qnew aria-label="새 퀘스트">
         <select data-qpts aria-label="적립금 선택">
           <option value="100" selected>+100원</option><option value="200">+200원</option>
           <option value="300">+300원</option><option value="500">+500원</option>
+          <option value="-100">-100원</option><option value="-300">-300원</option><option value="-500">-500원</option>
         </select>
         <select class="mode" data-qmode aria-label="적립 방식" title="한 번만 하는 일은 1회, 여러 번 할 수 있는 일은 여러 번">
           <option value="once" selected>1회</option><option value="multi">여러 번</option>
@@ -1977,20 +2006,26 @@ function toggleQuest(key, qid, checked){
   if (q.multi) return;          // 여러 번 적립 퀘스트는 − N + 카운터로만 (bumpQuest)
   if (q.done === checked) return;
   q.done = checked;
+  const neg = numOr(q.p, 0) < 0;     // 😤 마이너스 항목은 체크하면 깎여요
   if (checked){
-    k.totalXp = getTotalXp(k) + q.p;
-    k.xp += wonToXp(q.p);
+    k.totalXp = Math.max(0, getTotalXp(k) + q.p);
     /* 퀘스트 하나 = 그 퀘스트의 적립금(q.p)만큼 보유 적립금과 누적 적립금이 함께 쌓여요 */
     k.points = Math.max(0, numOr(k.points, 0) + q.p);
-    while (k.xp >= 100){
-      k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
-      k._celebrate = true;
-      setTimeout(()=>{ renderQuests(); }, 10);
+    if (neg){
+      /* 레벨은 깎지 않고, 경험치도 0 아래로 내려가지 않게만 */
+      k.xp = Math.max(0, k.xp - wonToXp(-q.p));
+    } else {
+      k.xp += wonToXp(q.p);
+      while (k.xp >= 100){
+        k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
+        k._celebrate = true;
+        setTimeout(()=>{ renderQuests(); }, 10);
+      }
+      maybeDailyBonus(k);
     }
-    maybeDailyBonus(k);
   } else {
     k.totalXp = Math.max(0, getTotalXp(k) - q.p);
-    k.xp = Math.max(0, k.xp - wonToXp(q.p));
+    k.xp = neg ? Math.min(99, k.xp + wonToXp(-q.p)) : Math.max(0, k.xp - wonToXp(q.p));
     /* 체크를 풀면 받았던 적립금도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요)
        알은 시간으로 부화하므로 퀘스트 체크와 상관없습니다 */
     k.points = Math.max(0, numOr(k.points, 0) - q.p);
@@ -2009,25 +2044,31 @@ function bumpQuest(key, qid, dir){
   const k = state.kids[key]; if (!k) return;
   const q = k.quests.find(x => x.id === qid); if (!q || !q.multi) return;
   const cur = questCount(q);
+  const neg = numOr(q.p, 0) < 0;     // 😤 마이너스 항목(싸우면 -300원)
   if (dir > 0){
     q.count = cur + 1;
     q.done = true;
-    k.totalXp = getTotalXp(k) + q.p;
+    k.totalXp = Math.max(0, getTotalXp(k) + q.p);
     k.points = Math.max(0, numOr(k.points, 0) + q.p);
-    k.xp += wonToXp(q.p);
-    while (k.xp >= 100){
-      k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
-      k._celebrate = true;
-      setTimeout(()=>{ renderQuests(); }, 10);
+    if (neg){
+      /* 싸움 한 번 = 적립금·이용권 300원 차감. 레벨은 깎지 않고 경험치도 0 아래로는 안 내려감 */
+      k.xp = Math.max(0, k.xp - wonToXp(-q.p));
+    } else {
+      k.xp += wonToXp(q.p);
+      while (k.xp >= 100){
+        k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
+        k._celebrate = true;
+        setTimeout(()=>{ renderQuests(); }, 10);
+      }
+      maybeDailyBonus(k);
     }
-    maybeDailyBonus(k);
   } else {
     if (cur <= 0) return;
     q.count = cur - 1;
     q.done = q.count > 0;
     k.totalXp = Math.max(0, getTotalXp(k) - q.p);
     k.points = Math.max(0, numOr(k.points, 0) - q.p);
-    k.xp = Math.max(0, k.xp - wonToXp(q.p));
+    k.xp = neg ? Math.min(99, k.xp + wonToXp(-q.p)) : Math.max(0, k.xp - wonToXp(q.p));
   }
   save(); renderAll();
 }
