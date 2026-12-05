@@ -576,17 +576,23 @@
     main .quest-area{grid-column:2; display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;}
     main .wish-area{grid-column:1 / -1;}
   }
-  /* ---------- 아이패드 가로(≈1024×768) ~ 노트북: 4컬럼 유지 + 퀘스트 2줄 ----------
-     사이드바(달력/D-Day·위시)를 줄여 가운데 라희·라은 컬럼 폭을 넓히고,
+  /* ---------- 구형 아이패드 가로(≈1024×768) ~ 노트북: 3컬럼 ----------
+     1열에 사이드바를 한 줄로 세로 배치(달력 → D-Day → 하고 싶은 말 → 엄마 이거 사주세요),
+     2·3열에 라희·라은을 위에서부터 나란히 넓게 둡니다.
      퀘스트 한 줄은 1줄째 [체크/−0+] + 번호 + 이모지·제목 / 2줄째 [+100원] … [▲▼✕]
      로 나눠 제목이 여러 줄로 짜부라지지 않게 합니다. */
   @media (min-width:861px) and (max-width:1240px){
     main{
       padding:13px 13px 26px; gap:12px;
-      grid-template-columns:clamp(190px,20vw,210px) minmax(0,1fr) minmax(0,1fr) clamp(190px,20vw,210px);
+      grid-template-columns:240px minmax(0,1fr) minmax(0,1fr);
+      grid-template-rows:auto auto;
     }
-    main .quest-area{grid-column:2/4; grid-template-columns:1fr 1fr; gap:12px;}
-    main .wish-area{grid-column:4;}
+    /* 1열 1행: 달력 · D-Day · 하고 싶은 말 */
+    main > .col{grid-column:1; grid-row:1;}
+    /* 1열 2행: 엄마 이거 사주세요 — 하고 싶은 말 바로 밑에 붙임 */
+    main .wish-area{grid-column:1; grid-row:2;}
+    /* 2·3열: 라희 · 라은 — 달력 카드 높이에 밀리지 않고 꼭대기부터 나란히 */
+    main .quest-area{grid-column:2/4; grid-row:1; grid-template-columns:1fr 1fr; gap:12px;}
     .col{gap:12px;}
     .card{padding:12px;}
 
