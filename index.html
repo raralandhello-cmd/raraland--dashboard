@@ -361,18 +361,24 @@
     background:rgba(255,255,255,.15); color:#fff; font-size:14px; font-weight:700;
   }
 
-  /* ---------- 몬스터 친구 만나기 (포인트 → 포켓몬 도감) ---------- */
+  /* ---------- 몬스터 친구 만나기 (적립금 → 포켓몬 도감) ---------- */
   .poke-box{
     margin-top:12px; padding:12px 12px 11px; border-radius:18px;
     background:linear-gradient(150deg,#f8f3ff 0%,#eef6ff 55%,#f2fffa 100%);
     box-shadow:inset 0 0 0 1px #ece6fb;
   }
-  .poke-head{display:flex; align-items:center; gap:8px; margin-bottom:9px;}
+  .poke-head{display:flex; align-items:center; gap:6px; margin-bottom:9px; flex-wrap:wrap;}
   .poke-head .t{font-size:13.5px; font-weight:800; color:#6b5aa8; letter-spacing:-.2px;}
+  .ptot{
+    margin-left:auto; display:inline-flex; align-items:center; gap:3px;
+    font-size:11px; font-weight:800; color:#a8762c; font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#fff8e8,#ffeec9); border-radius:999px; padding:4px 9px;
+    box-shadow:inset 0 0 0 1px #ffe3b8; white-space:nowrap;
+  }
   .pcoin{
-    margin-left:auto; display:inline-flex; align-items:center; gap:4px;
-    font-size:13px; font-weight:900; color:#9a6a1c; font-variant-numeric:tabular-nums;
-    background:linear-gradient(135deg,#fff6dc,#ffe7b0); border-radius:999px; padding:5px 11px;
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:12px; font-weight:900; color:#9a6a1c; font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#fff6dc,#ffe7b0); border-radius:999px; padding:4px 10px;
     box-shadow:inset 0 0 0 1px #ffe0a0; white-space:nowrap;
   }
   .shop-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
@@ -696,58 +702,73 @@ const DEFAULT_STATE = () => ({
       name:"라희", cls:"Stella", avatar:0, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
       points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
-        { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:5, done:false },
-        { id:uid(), t:"👕 옷입기", p:5, done:false },
-        { id:uid(), t:"🍚 아침먹기", p:5, done:false },
-        { id:uid(), t:"🪥 세수&양치질하기", p:5, done:false },
-        { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:5, done:false },
-        { id:uid(), t:"🥤 물통 꺼내놓기", p:5, done:false },
-        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:5, done:false },
-        { id:uid(), t:"🎹 피아노/바이올린 10분", p:5, done:false },
-        { id:uid(), t:"🎒 내일 가방 준비하기", p:5, done:false },
-        { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:10, done:false }
+        { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:100, done:false },
+        { id:uid(), t:"👕 옷입기", p:100, done:false },
+        { id:uid(), t:"🍚 아침먹기", p:100, done:false },
+        { id:uid(), t:"🪥 세수&양치질하기", p:100, done:false },
+        { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:100, done:false },
+        { id:uid(), t:"🥤 물통 꺼내놓기", p:100, done:false },
+        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false },
+        { id:uid(), t:"🎹 피아노/바이올린 10분", p:100, done:false },
+        { id:uid(), t:"🎒 내일 가방 준비하기", p:100, done:false },
+        { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:100, done:false },
+        { id:uid(), t:"👟 신발 정리", p:100, done:false },
+        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false },
+        { id:uid(), t:"📚 책상 정리", p:100, done:false },
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false }
       ]
     },
     ella: {
       name:"라은", cls:"Ella", avatar:1, lv:1, xp:0, totalXp:0, dex:0, eggs:0,
       points:0, pokeEggs:[], pokemon:{}, bonusDate:"",
       quests:[
-        { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:5, done:false },
-        { id:uid(), t:"👕 옷입기", p:5, done:false },
-        { id:uid(), t:"🍚 아침먹기", p:5, done:false },
-        { id:uid(), t:"🪥 세수&양치질하기", p:5, done:false },
-        { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:5, done:false },
-        { id:uid(), t:"🥤 물통 꺼내놓기", p:5, done:false },
-        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:5, done:false },
-        { id:uid(), t:"🎨 그림그리기 10분", p:5, done:false },
-        { id:uid(), t:"🎒 내일 가방 준비하기", p:5, done:false },
-        { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:10, done:false }
+        { id:uid(), t:"😊 아침에 기분좋게 일어나기", p:100, done:false },
+        { id:uid(), t:"👕 옷입기", p:100, done:false },
+        { id:uid(), t:"🍚 아침먹기", p:100, done:false },
+        { id:uid(), t:"🪥 세수&양치질하기", p:100, done:false },
+        { id:uid(), t:"🤐 나쁜말 거친말 하지않기", p:100, done:false },
+        { id:uid(), t:"🥤 물통 꺼내놓기", p:100, done:false },
+        { id:uid(), t:"🧺 입었던 옷 빨래통에 넣기", p:100, done:false },
+        { id:uid(), t:"🎨 그림그리기 10분", p:100, done:false },
+        { id:uid(), t:"🎒 내일 가방 준비하기", p:100, done:false },
+        { id:uid(), t:"🛁 자기 전 8시 전 씻기", p:100, done:false },
+        { id:uid(), t:"👟 신발 정리", p:100, done:false },
+        { id:uid(), t:"🛏️ 이불 정리", p:100, done:false },
+        { id:uid(), t:"📚 책상 정리", p:100, done:false },
+        { id:uid(), t:"✏️ 공부 10분", p:100, done:false }
       ]
     }
   },
   notes: [],
   wish: [],
+  ver: 2,   // 데이터 버전 (2 = 적립금 원 단위)
   /* 마지막으로 화면을 본 날짜(방콕 기준 YYYY-MM-DD) — 0시가 지나면 퀘스트를 새로 시작해요 */
   lastDate: ""
 });
 
 /* ============================================================
-   🐣 몬스터 친구(포켓몬) — 포인트로 모으는 도감
+   🐣 몬스터 친구(포켓몬) — 적립금(원)으로 모으는 도감
    ------------------------------------------------------------
-   · 퀘스트 하나 체크 = 그 퀘스트의 점수(q.p)만큼 점수·포인트, 하루 퀘스트 올클리어 = +20P 보너스
-   · 별빛 구슬(30P)  : 바로 열어서 친구 한 마리 (희귀 10%)
-   · 몬스터 알(50P)  : 사면 30분 동안 따뜻하게 품고,
-                        30분이 지나면 부화 (희귀 35%)
-   · 같은 친구가 또 나오면 포인트를 돌려받고 ×2 로 기록
+   · 퀘스트 하나 체크 = 그 퀘스트의 적립금(q.p)만큼 보유 적립금이 쌓이고,
+     지금까지 모은 돈(누적 적립금)도 함께 늘어납니다.
+     하루 퀘스트 올클리어 = +200원 보너스
+   · 별빛 구슬(600원)  : 바로 열어서 친구 한 마리 (희귀 10%)
+   · 몬스터 알(1,000원) : 사면 30분 동안 따뜻하게 품고,
+                          30분이 지나면 부화 (희귀 35%)
+   · 포켓몬을 바꿔도 **보유 적립금만** 줄고, 누적 적립금은 그대로 쌓여 있어요.
+   · 같은 친구가 또 나오면 보유 적립금을 돌려받고 ×2 로 기록
    ============================================================ */
 const POKE_RULE = {
-  questP: 5,        // (예전값) 이제는 퀘스트마다 자기 점수(q.p)만큼 벌어요
-  bonusP: 20,       // 하루 올클리어 보너스 포인트
-  orb: { cost:30, rareChance:0.10 },
-  egg: { cost:50, rareChance:0.35, hatchMs:30*60*1000, max:2 },
-  refundCommon: 10, // 중복 보상(일반)
-  refundRare: 15    // 중복 보상(희귀)
+  bonusP: 200,        // 하루 올클리어 보너스 (원)
+  orb: { cost:600, rareChance:0.10 },
+  egg: { cost:1000, rareChance:0.35, hatchMs:30*60*1000, max:2 },
+  refundCommon: 200,  // 중복 보상(일반) — 보유 적립금으로 환급
+  refundRare: 300     // 중복 보상(희귀) — 보유 적립금으로 환급
 };
+/* 레벨 경험치는 적립금과 따로 움직여요. 100원 퀘스트 하나 = 10 XP
+   (예전처럼 퀘스트 10개쯤 모으면 한 레벨) */
+const XP_PER_WON = 0.1;
+function wonToXp(won){ return Math.max(1, Math.round(numOr(won, 0) * XP_PER_WON)); }
 const POKE_ART = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 const POKE_SPR = id => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 const POKEMON = [
@@ -853,10 +874,40 @@ let saveTimer = null;
 
 function numOr(v, d){ const n = Number(v); return Number.isFinite(n) ? n : d; }
 
+/* ============================================================
+   💰 적립금(원) 개편 — 예전 '점/P' 데이터를 한 번만 환산
+   ------------------------------------------------------------
+   · 예전 점수는 5P = 100원(×20)으로 보존: points 25 → 500원, totalXp 85 → 1700원
+   · 퀘스트 보상은 모두 100원으로 통일
+   · ver 이 이미 2 인 데이터는 건드리지 않아요(두 번 곱해지지 않게)
+   ============================================================ */
+const STATE_VER = 2;
+function migrateToWon(s){
+  if (Math.trunc(numOr(s.ver, 0)) >= STATE_VER) return s;
+  for (const key of Object.keys(s.kids || {})){
+    const k = s.kids[key];
+    if (!k || typeof k !== "object") continue;
+    if (k.points !== undefined && k.points !== null && k.points !== ""){
+      k.points = Math.max(0, Math.trunc(numOr(k.points, 0) * 20));
+    }
+    if (k.totalXp !== undefined && k.totalXp !== null && k.totalXp !== ""){
+      k.totalXp = Math.max(0, Math.trunc(numOr(k.totalXp, 0) * 20));
+    }
+    if (Array.isArray(k.quests)){
+      k.quests.forEach(q => { if (q && typeof q === "object") q.p = 100; });
+    }
+  }
+  s.ver = STATE_VER;
+  return s;
+}
+/* "1,700원" 처럼 보기 좋게 */
+function fmtWon(n){ return Math.max(0, Math.trunc(numOr(n, 0))).toLocaleString("ko-KR") + "원"; }
+
 /* 예전 데이터(localStorage·Firebase)에도 새 필드가 자연스럽게 붙도록
    읽어 들일 때마다 모자란 값을 채워 줍니다. (기존 기록은 그대로 유지) */
 function normalizeState(s){
   s = (s && typeof s === "object") ? s : {};
+  s = migrateToWon(s);
   /* 🗓 마지막 날짜 (없으면 비워 두고 checkMidnightReset 에서 오늘로 채움) */
   if (typeof s.lastDate !== "string") s.lastDate = "";
   if (!Array.isArray(s.dd)) s.dd = [];
@@ -883,14 +934,14 @@ function normalizeState(s){
     k.xp = Math.min(99, Math.max(0, Math.trunc(numOr(k.xp, 0))));
     k.dex = Math.max(0, Math.trunc(numOr(k.dex, 0)));
     k.eggs = Math.max(0, Math.trunc(numOr(k.eggs, 0)));
-    /* 🪙 포인트 */
+    /* 💰 보유 적립금(원) */
     k.points = Math.max(0, Math.trunc(numOr(k.points, 0)));
     /* ⭐ 퀘스트 */
     if (!Array.isArray(k.quests)) k.quests = [];
     k.quests = k.quests.filter(q => q && typeof q === "object").map(q => ({
       id: q.id || uid(),
       t: String(q.t === undefined || q.t === null ? "퀘스트" : q.t),
-      p: Math.max(0, Math.trunc(numOr(q.p, 5))),
+      p: Math.max(0, Math.trunc(numOr(q.p, 100))),
       done: !!q.done
     }));
     /* 🥚 품고 있는 몬스터 알 (사고 나서 30분 뒤 부화) */
@@ -957,7 +1008,7 @@ function save(){
 /* ============================================================
    🌙 자정(00:00 방콕 시간)이 지나면 오늘의 퀘스트를 새로 시작
    ------------------------------------------------------------
-   · 레벨·경험치 총점·포인트·알·도감·캐릭터는 그대로 두고,
+   · 레벨·경험치 총점·적립금·알·도감·캐릭터는 그대로 두고,
      퀘스트 체크와 오늘 경험치(xp)만 0으로 돌려놓습니다.
    · D-Day·하고 싶은 말·위시리스트는 건드리지 않습니다.
    · 여러 기기에서 동시에 켜져 있어도 state.lastDate 를 함께 저장해서
@@ -982,7 +1033,7 @@ function checkMidnightReset(){
   for (const key of orderedKidKeys(state.kids)){
     const k = state.kids[key];
     if (!k || !Array.isArray(k.quests)) continue;
-    const keepTotal = getTotalXp(k);   // 누적 점수는 그대로 이어서
+    const keepTotal = getTotalXp(k);   // 누적 적립금은 그대로 이어서
     k.quests.forEach(q => { q.done = false; });
     k.xp = 0;
     k.totalXp = keepTotal;
@@ -1023,7 +1074,11 @@ const Sync = {
           if (!v){ this.ref.set(cleanState(state)); return; }   // 처음: 로컬 상태를 클라우드로
           const json = JSON.stringify(v);
           if (json === this.lastJson) return;                   // 내가 방금 쓴 것
-          state = normalizeState(Object.assign(DEFAULT_STATE(), v));
+          const merged = Object.assign(DEFAULT_STATE(), v);
+          /* 예전 구름 데이터(ver 없음)는 기본값의 ver:2 를 물려받지 않게 해서
+             '점 → 원' 환산이 한 번 돌도록 합니다 */
+          if (v.ver === undefined || v.ver === null) merged.ver = 0;
+          state = normalizeState(merged);
           this.lastJson = json;
           this.gotSnapshot = true;
           persistLocal(state);
@@ -1526,7 +1581,7 @@ function kidProgress(k){
   const total = k.quests.length, done = k.quests.filter(q=>q.done).length;
   return {total, done};
 }
-/* 누적 점수 — totalXp가 아직 없는 예전 데이터(Firebase·localStorage)는
+/* 누적 적립금 — totalXp가 아직 없는 예전 데이터(Firebase·localStorage)는
    지금 레벨·경험치에서 자연스럽게 이어서 계산합니다. */
 function getTotalXp(k){
   if (!k) return 0;
@@ -1569,7 +1624,7 @@ function renderQuests(){
             <span class="lv">Lv.${k.lv}</span>
             <span class="dex" title="레벨업할 때마다 +1">⭐ 성장 ${k.dex}</span>
             <span class="egg-badge">올클리어 알 ${k.eggs}</span>
-            <span class="tot" title="지금까지 모은 점수">🏆 누적 ${getTotalXp(k)}점</span>
+            <span class="tot" title="지금까지 모은 돈 — 포켓몬을 바꿔도 줄지 않아요">💰 누적 ${fmtWon(getTotalXp(k))}</span>
             ${allDone ? `<span class="egg-badge" style="background:#e2f7ee;color:#1d7a52">🌟 올클리어!</span>` : ""}
           </div>
           <div class="xp-wrap">
@@ -1581,7 +1636,7 @@ function renderQuests(){
       <div class="q-head">
         <span class="t">⭐ 오늘의 퀘스트 <b>${prog.done}/${prog.total}</b></span>
         <span class="q-actions">
-          <button class="reset-total" data-act="resetTotal" title="누적 점수만 0점으로 초기화">누적 초기화</button>
+          <button class="reset-total" data-act="resetTotal" title="누적 적립금만 0원으로 초기화">누적 초기화</button>
           <button class="reset-day" data-act="resetDay">하루 초기화</button>
         </span>
       </div>
@@ -1590,7 +1645,7 @@ function renderQuests(){
           <li class="quest ${q.done?"done":""}">
             <input type="checkbox" data-q="${q.id}" ${q.done?"checked":""} aria-label="${esc(q.t)}">
             <span class="qt">${esc(q.t)}</span>
-            <span class="pts" title="체크하면 누적 점수·포인트가 함께 +${q.p}P">+${q.p}P</span>
+            <span class="pts" title="체크하면 적립금 +${q.p}원 (누적에도 함께 쌓여요)">+${fmtWon(q.p)}</span>
             <span class="q-ctrls">
               <span class="mv-pair">
                 <button class="mv" data-qmove="up" data-qid="${q.id}" ${qi===0?"disabled":""} aria-label="위로 이동" title="위로">▲</button>
@@ -1602,9 +1657,9 @@ function renderQuests(){
       </ul>
       <div class="q-add">
         <input type="text" placeholder="퀘스트 추가" data-qnew aria-label="새 퀘스트">
-        <select data-qpts aria-label="점수 선택">
-          <option value="5" selected>+5P</option><option value="10">+10P</option>
-          <option value="15">+15P</option><option value="20">+20P</option>
+        <select data-qpts aria-label="적립금 선택">
+          <option value="100" selected>+100원</option><option value="200">+200원</option>
+          <option value="300">+300원</option><option value="500">+500원</option>
         </select>
         <button class="add-btn" data-act="addQuest" aria-label="퀘스트 추가">+</button>
       </div>
@@ -1698,23 +1753,24 @@ function pokeBoxHTML(k){
   const eggs = k.pokeEggs || [];
   const full = eggs.length >= POKE_RULE.egg.max;
   return `<div class="poke-box">
-    ${k._bonus ? `<div class="poke-toast">🌟 오늘 퀘스트 올클리어! 보너스 +${POKE_RULE.bonusP}P</div>` : ""}
+    ${k._bonus ? `<div class="poke-toast">🌟 오늘 퀘스트 올클리어! 보너스 +${fmtWon(POKE_RULE.bonusP)}</div>` : ""}
     <div class="poke-head">
       <span class="t">🐣 몬스터 친구 만나기</span>
-      <span class="pcoin" title="지금 쓸 수 있는 포인트">🪙 ${k.points} P</span>
+      <span class="ptot" title="지금까지 모은 돈 — 포켓몬을 바꿔도 줄지 않아요">💰 누적 ${fmtWon(getTotalXp(k))}</span>
+      <span class="pcoin" title="지금 쓸 수 있는 적립금">🪙 보유 ${fmtWon(k.points)}</span>
     </div>
     <div class="shop-grid">
       <div class="shop">
         <span class="shop-ico">🔮</span>
         <span class="shop-name">별빛 구슬</span>
         <span class="shop-sub">바로 열어요</span>
-        <button class="shop-btn" data-act="orb" ${k.points < POKE_RULE.orb.cost ? "disabled" : ""}>${POKE_RULE.orb.cost}P</button>
+        <button class="shop-btn" data-act="orb" ${k.points < POKE_RULE.orb.cost ? "disabled" : ""}>${fmtWon(POKE_RULE.orb.cost)}</button>
       </div>
       <div class="shop">
         <span class="shop-ico egg">🥚</span>
         <span class="shop-name">몬스터 알</span>
         <span class="shop-sub">${Math.round(POKE_RULE.egg.hatchMs / 60000)}분 뒤 부화</span>
-        <button class="shop-btn egg" data-act="buyEgg" ${k.points < POKE_RULE.egg.cost || full ? "disabled" : ""}>${POKE_RULE.egg.cost}P</button>
+        <button class="shop-btn egg" data-act="buyEgg" ${k.points < POKE_RULE.egg.cost || full ? "disabled" : ""}>${fmtWon(POKE_RULE.egg.cost)}</button>
       </div>
     </div>
     ${full && !eggs.every(eggReady) ? `<div class="incub-head" style="margin-top:8px">알은 한 번에 ${POKE_RULE.egg.max}개까지 품을 수 있어요</div>` : ""}
@@ -1744,7 +1800,7 @@ function revealHTML(rv){
         <span class="rv-cnt">도감 ×${rv.count}</span>
       </div>
       <div class="rv-msg">${rv.refund
-        ? `이미 만난 친구라서 <b>+${rv.refund}P</b>를 돌려받았어요 🪙`
+        ? `이미 만난 친구라서 <b>+${fmtWon(rv.refund)}</b>를 돌려받았어요 🪙`
         : `도감에 새로 기록됐어요 📖`}</div>
       <button class="rv-ok" data-act="rvclose">좋아요!</button>
     </div>
@@ -1825,8 +1881,8 @@ function toggleQuest(key, qid, checked){
   q.done = checked;
   if (checked){
     k.totalXp = getTotalXp(k) + q.p;
-    k.xp += q.p;
-    /* 퀘스트 하나 = 그 퀘스트의 점수(q.p)만큼 포인트도 함께 (5점 퀘스트 = +5P) */
+    k.xp += wonToXp(q.p);
+    /* 퀘스트 하나 = 그 퀘스트의 적립금(q.p)만큼 보유 적립금과 누적 적립금이 함께 쌓여요 */
     k.points = Math.max(0, numOr(k.points, 0) + q.p);
     while (k.xp >= 100){
       k.xp -= 100; k.lv += 1; k.dex += 1; k.eggs += 1;
@@ -1836,8 +1892,8 @@ function toggleQuest(key, qid, checked){
     maybeDailyBonus(k);
   } else {
     k.totalXp = Math.max(0, getTotalXp(k) - q.p);
-    k.xp = Math.max(0, k.xp - q.p);
-    /* 체크를 풀면 받았던 포인트도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요)
+    k.xp = Math.max(0, k.xp - wonToXp(q.p));
+    /* 체크를 풀면 받았던 적립금도 같이 돌려놓습니다 (0 아래로는 내려가지 않아요)
        알은 시간으로 부화하므로 퀘스트 체크와 상관없습니다 */
     k.points = Math.max(0, numOr(k.points, 0) - q.p);
   }
@@ -1890,7 +1946,7 @@ document.getElementById("questArea").addEventListener("click", e=>{
   const act = e.target.closest("[data-act]")?.dataset.act;
   if (act === "avatar"){ openAvatarPicker(card); }
   else if (act === "resetDay"){
-    const keepTotal = getTotalXp(k);   // 오늘 번 점수도 누적에는 그대로 남깁니다
+    const keepTotal = getTotalXp(k);   // 오늘 번 돈도 누적에는 그대로 남깁니다
     k.quests.forEach(q=>q.done=false);
     k.xp = 0;
     k.totalXp = keepTotal;
@@ -1900,7 +1956,7 @@ document.getElementById("questArea").addEventListener("click", e=>{
     save(); renderAll();
   }
   else if (act === "resetTotal"){
-    if (!confirm(`${k.name}의 누적 점수를 0점으로 초기화할까요?`)) return;
+    if (!confirm(`${k.name}의 누적 적립금을 0원으로 초기화할까요?`)) return;
     k.totalXp = 0;
     save(); renderAll();
   }
