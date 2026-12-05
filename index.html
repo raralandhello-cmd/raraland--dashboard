@@ -869,6 +869,8 @@ function ddayBadge(dateStr){
 
 /* ---------- 상태 & 저장 ---------- */
 const LS_KEY = "lalaland-dashboard-v1";
+/* 데이터 버전 (2 = 적립금 원 단위) — load() 가 가장 먼저 쓰기 때문에 맨 위에 둡니다 */
+const STATE_VER = 2;
 let state = load();
 let saveTimer = null;
 
@@ -881,7 +883,6 @@ function numOr(v, d){ const n = Number(v); return Number.isFinite(n) ? n : d; }
    · 퀘스트 보상은 모두 100원으로 통일
    · ver 이 이미 2 인 데이터는 건드리지 않아요(두 번 곱해지지 않게)
    ============================================================ */
-const STATE_VER = 2;
 function migrateToWon(s){
   if (Math.trunc(numOr(s.ver, 0)) >= STATE_VER) return s;
   for (const key of Object.keys(s.kids || {})){
